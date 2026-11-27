@@ -1,4 +1,3 @@
-<p align="center"><img src="documentation/assets/atiaf-logo.png" width="380" alt="شعار أطياف"></p>
 <p align="center"><img src="documentation/assets/atiaf-banner.png" width="100%" alt="بانر توضيحي لخطوات أطياف"></p>
 
 # أطياف — ATIAF
