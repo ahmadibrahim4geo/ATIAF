@@ -71,3 +71,4 @@ create a linked revision or cancellation. This local hash chain is not a signatu
 | [#0064](reports/0064.md) | 2026-11-27T09:50:18+00:00 | handoff | in_progress | #0063 | PLAN-0021 remains Active with 13 partial acceptance criteria |
 | [#0065](reports/0065.md) | 2026-11-27T10:33:44+00:00 | revision | approved | #0064 | PLAN-0021 r2 direct-main publication authorized |
 | [#0066](reports/0066.md) | 2026-11-27T10:36:20+00:00 | verification | in_progress | #0065 | PLAN-0021 r2 README and portal preflight verified for direct-main publication |
+| [#0067](reports/0067.md) | 2026-11-27T10:40:00+00:00 | handoff | in_progress | #0066 | PLAN-0021 r2 direct-main publication verified; hosted link correction prepared |

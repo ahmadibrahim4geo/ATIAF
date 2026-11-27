@@ -58,8 +58,8 @@ Intermediate failures are preserved: baseline192 had an existing broken lifecycl
 
 ## Local artifacts, changes and provenance
 
-- [QGIS ZIP](../QGIS%20Tools/Distribution/ATIAF-QGIS-1.0.6.dev0.zip),3,664,233 bytes,SHA256 `7be18bbb68b840eec7f48ae4b6ca4abe8d3e8a91e96d8c6fa344269501f1c385`.
-- [Core wheel](../dist/atiaf-1.0.6.dev0-py3-none-any.whl),154,994 bytes,SHA256 `ea6a38985221b2df23b75194de284e06d46b389abfd6ea602c25b9724ecd536f`.
+- Local QGIS ZIP `QGIS Tools/Distribution/ATIAF-QGIS-1.0.6.dev0.zip` (ignored build artifact), 3,664,233 bytes, SHA256 `7be18bbb68b840eec7f48ae4b6ca4abe8d3e8a91e96d8c6fa344269501f1c385`.
+- Local core wheel `dist/atiaf-1.0.6.dev0-py3-none-any.whl` (ignored build artifact), 154,994 bytes, SHA256 `ea6a38985221b2df23b75194de284e06d46b389abfd6ea602c25b9724ecd536f`.
 - Earlier packages/results remain untouched.1.0.5 appears in historical CHANGELOG but was not the actual source/package version;1.0.6 avoids confusing or reusing it. No satellite imagery, extracted external ENVI catalog, GIS vendor runtime or credentials are included in either new artifact.
 - Core changes: `basic_composites.py`, shared `ui_schema.py`, `workflow.py`, composite engine, optical indices/geology/environment, NDVI retrieval, workspace/atomic/windowed writers, urban/temporal naming. Native adapters/panel, tests, runtime diagnostic and legacy verification helper updated. EN/AR composite/thermal/workspace/start/install help, READMEs, CHANGELOG, support registry and matching specification/decision D-034 updated. Lifecycle references in0029/0030/PLAN0020 repaired only; earlier evidence prose retained. Final code SHA manifest is in parent corroboration; [working tree list](evidence/PLAN-0019/r3/working_tree_delivery.txt) records exact changed paths.
 - Approved skills checkout6f1aecc1282ce301161477685daa048dd165116b verified, original source MIT. Formulas/primary sources are cited in synchronized EN/AR help; no third-party implementation vendored, no data/network upload, hidden download, new paid service or upstream skill modification.

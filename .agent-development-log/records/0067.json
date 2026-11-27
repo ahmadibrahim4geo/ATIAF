@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "sequence": 67,
+  "timestamp_utc": "2026-11-27T10:40:00+00:00",
+  "kind": "handoff",
+  "status": "in_progress",
+  "summary": "PLAN-0021 r2 direct-main publication verified; hosted link correction prepared",
+  "details": "Initial commit 23980d647c7d41b33da23de27b9660616a872e39 reached origin/main and remote SHA matched. Pages succeeded. Headless CI failed only because report 0035 linked ignored local ZIP/wheel files; changed those to plain names, retained hashes/sizes. Local 212 headless and structure pass after correction. Followup normal push and hosted CI check remain.",
+  "references": [
+    66
+  ],
+  "task_id": "PLAN-0021",
+  "plan_revision": "r2",
+  "changed_files": [
+    "Reports/0041_direct_main_publication_receipt.md",
+    "Reports/0035_usability_real_imagery_review_and_local_delivery.md"
+  ],
+  "tests": [
+    "CI first run failed broken local links; local 212+structure passed after fix"
+  ],
+  "test_result": "passed",
+  "commit": "23980d647c7d41b33da23de27b9660616a872e39",
+  "previous_hash": "0a22556e3188e976aa679a0af5eb3b7a33980c90b5f6068164d72ecef3558952",
+  "hash": "4ddcf5e74eaec8c30e7871782f3997390185705e2799db74aab8ab31132947e6"
+}

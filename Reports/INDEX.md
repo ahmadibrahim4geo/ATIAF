@@ -1,4 +1,5 @@
 # Development Reports — chronological index
+**Latest: [0041](0041_direct_main_publication_receipt.md) — PLAN-0021 r2 normal direct-main push verified by remote SHA; publication complete, scientific acceptance still PARTIAL.**
 **Latest: [0040](0040_scientific_readme_index_and_main_publication.md) — PLAN-0021 r2 EN/AR README and portal refresh, bounded defect report, publication preflight and direct-main handoff. Scientific acceptance remains PARTIAL.**
 **Latest: [0039](0039_qa_salinity_and_ndvi_scientific_remediation.md) — PLAN-0021 r1 bounded QA, salinity-formula and NDVI/fingerprint corrections; 212 headless and 12 QGIS native tests pass, full real L9 numeric oracle passes; Pro/field/other-sensor acceptance remains open.**
 **Latest: [0037](0037_scientific_portal_visual_redesign_and_validation.md) — Scientific portal visual redesign verified locally: EN/AR,4 viewport sizes for both indexes, library interactions/keyboard/reduced motion, screenshots and source preservation. User tool approval/publication still pending; broader runtime acceptance remains report0035 PARTIAL.**

@@ -4,6 +4,7 @@
 
 - Updated English and Arabic README and both generated documentation indexes to describe the bounded QA/formula fixes, latest 212 headless and 12 native QGIS checks, earlier Pro evidence, and remaining scientific/native limits. The owner explicitly authorized direct publication to `main`; this does not declare stable release or complete PLAN-0021 acceptance.
 - حُدثت ملفات القراءة والفهرسان بالعربية والإنجليزية بنتائج الإصلاحات المثبتة وحدود التحقق، مع تفويض صريح بالنشر على `main` دون إعلان إصدار مستقر أو إغلاق خطة التدقيق.
+- Replaced two broken links in historical report 0035 to ignored local ZIP/wheel builds with plain artifact names after the hosted structure check exposed them; retained their recorded hashes and sizes.
 
 ## Unreleased — 2026-11-27 PLAN-0021 QA audit correction
 

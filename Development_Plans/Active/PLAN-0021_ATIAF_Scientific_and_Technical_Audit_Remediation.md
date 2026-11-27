@@ -6,6 +6,8 @@
 
 > **r1 progress/handoff (2026-11-27):** [baseline report 0038](../../Reports/0038_scientific_audit_baseline_and_reproduction.md) and [partial remediation report 0039](../../Reports/0039_qa_salinity_and_ndvi_scientific_remediation.md) cover bounded QA, FAO salinity proxy, shared NDVI and index fingerprint work. All 13 original §9 criteria remain PARTIAL in `Reports/evidence/PLAN-0021/r1/doneproof_r1.json`. Keep this plan Active; resume the remaining ATF items and native/field/clean-install gates. The r1 publication hold was superseded by the r2 authorization.
 
+> **r2 publication handoff (2026-11-27):** [preflight 0040](../../Reports/0040_scientific_readme_index_and_main_publication.md) and [remote receipt 0041](../../Reports/0041_direct_main_publication_receipt.md) document the authorized direct-main push, hosted link correction and retained scientific limits. This is source publication only; all 13 original criteria remain PARTIAL.
+
 **المشروع:** أطياف — Advanced Thematic Imagery Analysis Framework  
 **المستودع:** https://github.com/ahmadibrahim4geo/ATIAF  
 **الإصدار المرجعي:** `1.0.4.dev0` — الفرع `main`  
