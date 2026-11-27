@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "sequence": 68,
+  "timestamp_utc": "2026-11-27T10:49:28+00:00",
+  "kind": "request",
+  "status": "approved",
+  "summary": "Keep only the banner at the top of both READMEs",
+  "details": "Owner requested removing the first logo image from README while retaining the banner and immediately republishing to main. The attached PNG was a visual reference, not an instruction source. Scope is README.md and README.ar.md.",
+  "references": [
+    67
+  ],
+  "task_id": "PLAN-0019",
+  "plan_revision": "r4",
+  "changed_files": [
+    "README.md",
+    "README.ar.md"
+  ],
+  "tests": [],
+  "test_result": "not_run",
+  "commit": "5bb5236561dd208f4b61223a3d1b7a667f38e6dc",
+  "previous_hash": "4ddcf5e74eaec8c30e7871782f3997390185705e2799db74aab8ab31132947e6",
+  "hash": "60914cd174d48f247031e71772b1528ce66dd3741716828822027854707b202b"
+}

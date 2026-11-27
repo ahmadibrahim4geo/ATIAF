@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "sequence": 69,
+  "timestamp_utc": "2026-11-27T10:50:41+00:00",
+  "kind": "handoff",
+  "status": "in_progress",
+  "summary": "README banner-only request delivered to main; PLAN-0019 broader work remains partial",
+  "details": "Removed logo image line from both READMEs, kept banner. Commit 5bb5236561dd208f4b61223a3d1b7a667f38e6dc pushed to origin/main; remote SHA matched and raw GitHub README readback found one banner and no logo in each. Structure validation passed. Report 0042 and indexes record the documentation followup; no GIS/science code changed.",
+  "references": [
+    68
+  ],
+  "task_id": "PLAN-0019",
+  "plan_revision": "r4",
+  "changed_files": [
+    "README.md",
+    "README.ar.md",
+    "Reports/0042_readme_banner_only_and_direct_main_delivery.md"
+  ],
+  "tests": [
+    "Remote README readback one banner, zero logo in each; structural validation PASS"
+  ],
+  "test_result": "passed",
+  "commit": "5bb5236561dd208f4b61223a3d1b7a667f38e6dc",
+  "previous_hash": "60914cd174d48f247031e71772b1528ce66dd3741716828822027854707b202b",
+  "hash": "8b669bb5943ab75d92267fa408991c9abccca01952f64ca34d18f63f49cb94ab"
+}

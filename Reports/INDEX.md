@@ -1,4 +1,5 @@
 # Development Reports — chronological index
+**Latest: [0042](0042_readme_banner_only_and_direct_main_delivery.md) — PLAN-0019 r4; opening logo removed from both READMEs, banner retained, direct-main push and remote readback verified. Broader plans remain partial.**
 **Latest: [0041](0041_direct_main_publication_receipt.md) — PLAN-0021 r2 normal direct-main push verified by remote SHA; publication complete, scientific acceptance still PARTIAL.**
 **Latest: [0040](0040_scientific_readme_index_and_main_publication.md) — PLAN-0021 r2 EN/AR README and portal refresh, bounded defect report, publication preflight and direct-main handoff. Scientific acceptance remains PARTIAL.**
 **Latest: [0039](0039_qa_salinity_and_ndvi_scientific_remediation.md) — PLAN-0021 r1 bounded QA, salinity-formula and NDVI/fingerprint corrections; 212 headless and 12 QGIS native tests pass, full real L9 numeric oracle passes; Pro/field/other-sensor acceptance remains open.**

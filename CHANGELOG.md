@@ -1,5 +1,10 @@
 # Change log
 
+## Unreleased — 2026-11-27 README banner-only presentation
+
+- Removed the opening logo image from both English and Arabic READMEs at the owner's request; retained the existing banner. No image asset, portal or analysis code was changed.
+- أزيلت صورة الشعار الأولى من ملفَي README، وبقي البانر وحده في بداية كل ملف.
+
 ## Unreleased — 2026-11-27 documentation and direct-main publication authorization
 
 - Updated English and Arabic README and both generated documentation indexes to describe the bounded QA/formula fixes, latest 212 headless and 12 native QGIS checks, earlier Pro evidence, and remaining scientific/native limits. The owner explicitly authorized direct publication to `main`; this does not declare stable release or complete PLAN-0021 acceptance.
