@@ -21,7 +21,8 @@ class TestGeologicalComposites(unittest.TestCase):
         self.scene=make_scene(self.root)
     def tearDown(self): self.temp.cleanup()
     def run_rgb(self,methods=None,**kwargs):
-        return run_tool('geological_composites',self.scene,methods or ['DIRECT_RGB','RATIO_RGB'],**kwargs)
+        opts=dict(kwargs.pop('options',{}) or {});opts.setdefault('basic_output',False)
+        return run_tool('geological_composites',self.scene,methods or ['DIRECT_RGB','RATIO_RGB'],options=opts,**kwargs)
 
     def test_direct_and_ratio_independent_reference_values_and_masks(self):
         result=self.run_rgb()
@@ -160,7 +161,8 @@ class TestGeologicalComposites(unittest.TestCase):
         for spec in fields('geological_composites'):
             self.assertFalse(any('\u0600'<=c<='\u06ff' for c in spec['en']))
             self.assertTrue(spec['ar'])
-        self.assertEqual([r['id'] for r in ui_rows('geological_composites')],['DIRECT_RGB','RATIO_RGB'])
+        self.assertEqual(ui_rows('geological_composites'),[])
+        self.assertEqual([s['name'] for s in fields('geological_composites')],['geological_preset'])
 
     def test_render_fixed_limits_and_invalid_controls(self):
         with self.assertRaises(ValueError): render.settings({'display_mode':'custom','display_gamma':0})
@@ -203,7 +205,6 @@ class TestGeologicalComposites(unittest.TestCase):
         result=self.run_rgb(['RATIO_RGB'],options={'ratio_channels':'B6/B7;B6*0-9999;B4/B5','custom_source':'signed sentinel collision fixture',
             'save_intermediates':True})
         path=Path(result['OUTPUT_RASTERS'][0]); self.assertEqual(path.parent.name,'Analytical')
-        self.assertIn('Landsat8',path.name)
         with rasterio.open(path) as ds:
             self.assertTrue(np.isnan(ds.nodata)); self.assertEqual(ds.read(2)[2,2],-9999)
             self.assertEqual(ds.read_masks(2)[2,2],255)

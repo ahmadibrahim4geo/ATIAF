@@ -96,7 +96,7 @@ class TestArcGISNativeWorkflow(unittest.TestCase):
         from test_consolidated_changes import ConsolidatedChanges
         fixture=ConsolidatedChanges(); fixture.setUp()
         try:
-            options,expected=fixture.thermal()
+            options,expected=fixture.thermal();options["thermal_advanced"]=True
             arcpy.atiaf.SurfaceTemperatureTool(input_folder=str(fixture.scene),calc_LST=True,temperature_unit='Kelvin',**options)
             paths=list((fixture.scene/'Results').rglob('*LST_NDVI_RTE_KELVIN*.tif'))
             self.assertEqual(len(paths),1)

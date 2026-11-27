@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "request_id": "LEGACY-IMAGERY-GEOLOGICAL-OUTPUTS-20261115",
+  "task_id": "PLAN-0019",
+  "revision": "r3",
+  "overall_status": "partial",
+  "criteria": [
+    {
+      "id": "AC01",
+      "statement": "**P0** اكتشاف صحيح للمشهد `LC81760392014234LGN00` بوصفه Landsat 8 Pre-Collection، مع تاريخ الالتقاط والمحطة والمسار والصف.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC02",
+      "statement": "**P0** التمييز بين Scene ID القديم وProduct ID الحديث، وقراءة نوع Level/Collection من Metadata لا من تخمين اسم الملف.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC03",
+      "statement": "**P0** تتبع المسار `source → calibration → ratio bands → RGB channels → stretch → exported raster` لكل ملف ناتج.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC04",
+      "statement": "**P0** تحديد وتوثيق معادلات `CRC1` وترتيب RGB بدقة ومقارنتها بالمرجع العلمي الصحيح.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC05",
+      "statement": "**P0** مقارنة حسابات بكسلات عينية بمسار مستقل، مع سماحية رقمية وملف نتيجة الاختبار.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC06",
+      "statement": "**P0** إثبات أن كل طريقة اختارها المستخدم قد نُفذت، أو إظهار سبب تخطيها بوضوح.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC07",
+      "statement": "**P0** رفض التحويلات غير الصحيحة مثل استعمال `B6` الحراري من TM بدل SWIR1، أو تطبيق `Collection 2 SR scale` على المنتج القديم.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC08",
+      "statement": "**P0** منع أخطاء القسمة على الصفر / NoData / No-finite / السحب والظلال / الفجوات.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC09",
+      "statement": "**P1** حفظ منتجات رقمية تحليلية مستقلة عن منتجات Display، مع Metadata وصيغ أسماء مفهومة.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC10",
+      "statement": "**P1** اختبار مشهد صخري مرجعي وآخر زراعي/ساحلي، وعدم ربط جودة الأداة بوضوح اللون وحده.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC11",
+      "statement": "**P1** حفظ جميع المصادر الأصلية وإخراج ملفات `Work` و`Results` بصورة منظمة.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC12",
+      "statement": "**P1** تساوي منطق النتائج بين تطبيقات المشروع (ArcGIS Pro / QGIS حيثما كانت مدعومة) وبين الواجهتين العربية والإنجليزية.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC13",
+      "statement": "**P1** مصفوفة معلنة لكل أداة × مستشعر × إصدار منتج × طريقة معالجة، مع نتائج قابلة للتكرار.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "AC14",
+      "statement": "**P2** شرح مرئي داخل الواجهة يبين معنى المنتج وألوانه وحدوده ومصدره العلمي.",
+      "status": "partial",
+      "reason": "Original scope retained verbatim, not closed by this usability revision. r3 verifies supplied Landsat numerical/QA/native subset; prior audit documents and all-sensor matrix are historical evidence, not fresh proof of all products, selected methods, live GUI or field reference.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine supplied-scene products independently checked; original plan source SHA unchanged; bounded coverage only",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "R3-01",
+      "statement": "Pro isolated imports/parameters correctly resolve compatible dependencies or show an environment-specific diagnostic; valid folder is not blamed for missing calculation/runtime. Actual live GUI state is separate evidence.",
+      "status": "partial",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "pro_invocation_paths_fix.txt",
+          "observed": "Isolated -s GP caller could not import Rasterio; actual EN/AR AUTO/CRC1 GP passed after invocation bootstrap. Actual supplied legacy GP passed. Open in-app executable/GUI not captured.",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ],
+      "reason": "Isolated -s GP caller could not import Rasterio; actual EN/AR AUTO/CRC1 GP passed after invocation bootstrap. Actual supplied legacy GP passed. Open in-app executable/GUI not captured."
+    },
+    {
+      "id": "R3-02",
+      "statement": "Simple sensor-appropriate geological preset selector, documented AUTO choice, calibrated analytical RGB only; no enhancement/gamma/saturation/stretch/temporary-before-after controls or generated enhanced display products in the simple workflow. Preserve core compatibility without forcing unsupported sensors/formulas.",
+      "status": "verified",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "native_qgis_simple_final.txt",
+          "observed": "Basic recipe controls and queued RGB renderer EN/AR pass; no enhanced output or preview; Pro corresponding 2 native tests pass, 203 headless regressions pass.",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    },
+    {
+      "id": "R3-03",
+      "statement": "Optional study-area name in all seven tools, both hosts/languages, output folder last; short acquisition-date filenames with safe collision handling, independent AOI and full metadata provenance.",
+      "status": "partial",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "native_pro_regression_final.txt",
+          "observed": "All seven study/output-last parameters verified in Pro; real short names and synthetic native outputs across tools plus collision/Unicode regression checks pass. Full interactive seven-tool bilingual journeys/concurrent report-index recovery not run.",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ],
+      "reason": "All seven study/output-last parameters verified in Pro; real short names and synthetic native outputs across tools plus collision/Unicode regression checks pass. Full interactive seven-tool bilingual journeys/concurrent report-index recovery not run."
+    },
+    {
+      "id": "R3-04",
+      "statement": "Simplified temperature workflow, NDVI first/default eligible driver; automatic calibrated NDVI computation AND saved reusable result. Read thermal coefficients from actual metadata, never synthesize missing atmospheric parameters or apply official ST twice. Extra vegetation drivers need independent models, not arbitrary substitution.",
+      "status": "partial",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "headless_final.txt",
+          "observed": "Saved auto-NDVI equals standalone NDVI and independent RTE scalar; metadata K values/no guessed atmosphere/official-ST gates pass. Native synthetic thermal pass; no real ancillary inputs or field truth for legacy retrieval.",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ],
+      "reason": "Saved auto-NDVI equals standalone NDVI and independent RTE scalar; metadata K values/no guessed atmosphere/official-ST gates pass. Native synthetic thermal pass; no real ancillary inputs or field truth for legacy retrieval."
+    },
+    {
+      "id": "R3-05",
+      "statement": "No undocumented changes to calibrated band values. Independent NDVI/ratio/ST references, QA/NoData/grid checks, source preservation and literal arithmetic before real-product success claims; unavailable ancillary/field evidence explicitly partial/not-run.",
+      "status": "partial",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "parent_corroboration.json",
+          "observed": "Nine actual independent arithmetic/readback products and complete RGB source masks pass; no source stat/MTL changes; full60,616,171 legacy QA oracle pass after fix. Other real products/field reference remain unavailable.",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ],
+      "reason": "Nine actual independent arithmetic/readback products and complete RGB source masks pass; no source stat/MTL changes; full60,616,171 legacy QA oracle pass after fix. Other real products/field reference remain unavailable."
+    },
+    {
+      "id": "R3-06",
+      "statement": "Appropriate regression/native/bilingual/package/docs checks; new versioned local artifacts only after source finalized, no imagery in packages.",
+      "status": "partial",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "built_package_identity.txt",
+          "observed": "203 headless, Pro2+8, QGIS2+11, relocated ZIP and isolated wheel/source/help identity; desktop/mobile bilingual offline portal pass. Clean-machine installation and live GIS GUI remain not run.",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ],
+      "reason": "203 headless, Pro2+8, QGIS2+11, relocated ZIP and isolated wheel/source/help identity; desktop/mobile bilingual offline portal pass. Clean-machine installation and live GIS GUI remain not run."
+    },
+    {
+      "id": "R3-07",
+      "statement": "After implementation, spawn independent reviewer agent to test actual local scenes, examine code/results and produce new evidence; address material findings and report observed limits. No claim of lithological/field accuracy from raster creation or plausible min/max alone.",
+      "status": "verified",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "reviewer/review_20261122_155038_afb415/review_results.json",
+          "observed": "Independent post-implementation agent ran9 real products and followup QA/orphan tests; fixes corroborated. Agent hit usage limit before narrative REVIEW.md; parent read receipts and wrote delivery report, no fabricated agent sign-off.",
+          "result": "pass",
+          "revision": "r3"
+        }
+      ]
+    }
+  ]
+}

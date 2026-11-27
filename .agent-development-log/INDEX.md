@@ -65,6 +65,9 @@ create a linked revision or cancellation. This local hash chain is not a signatu
 | [#0058](reports/0058.md) | 2026-11-16T20:22:17+00:00 | request | proposed | #0057 | Comprehensive plan discussion: Pro environment, short naming, simple LST and geological composites |
 | [#0059](reports/0059.md) | 2026-11-16T20:57:00+00:00 | implementation | in_progress | #0058 | Execute PLAN-0019 r2: usability, geological composites, legacy support, ENVI integration and dual-scene testing |
 | [#0060](reports/0060.md) | 2026-11-16T21:32:01+00:00 | verification | completed | #0059 | Deliver PLAN-0019 r2: 8-pillar usability, geological presets, multi-generation support, ENVI indices and dual-scene validation report 0031 |
-| [#0061](reports/0061.md) | 2026-11-16T22:10:00+00:00 | proposal | active | #0060 | Intaking PLAN-0020: Advanced ENVI & geoscience indices integration and intelligent QA mask engine |
-| [#0062](reports/0062.md) | 2026-11-16T22:18:00+00:00 | implementation | in_progress | #0061 | Executing PLAN-0020: Granular QA masks, negative reflectance safety, and ENVI/geoscience indices |
-| [#0063](reports/0063.md) | 2026-11-16T22:42:00+00:00 | delivery | completed | #0061, #0062 | Deliver PLAN-0020: Intelligent QA mask engine, elimination of white holes, ENVI indices, and dual-scene validation report 0032 |
+| [#0061](reports/0061.md) | 2026-11-27T09:20:28+00:00 | request | approved | — | Intake PLAN-0021 scientific and technical audit remediation |
+| [#0062](reports/0062.md) | 2026-11-27T09:23:14+00:00 | verification | in_progress | #0061 | PLAN-0021 baseline and source defect matrix recorded |
+| [#0063](reports/0063.md) | 2026-11-27T09:50:18+00:00 | implementation | in_progress | #0061, #0062 | PLAN-0021 bounded QA, FAO proxy, NDVI and fingerprint remediation |
+| [#0064](reports/0064.md) | 2026-11-27T09:50:18+00:00 | handoff | in_progress | #0063 | PLAN-0021 remains Active with 13 partial acceptance criteria |
+| [#0065](reports/0065.md) | 2026-11-27T10:33:44+00:00 | revision | approved | #0064 | PLAN-0021 r2 direct-main publication authorized |
+| [#0066](reports/0066.md) | 2026-11-27T10:36:20+00:00 | verification | in_progress | #0065 | PLAN-0021 r2 README and portal preflight verified for direct-main publication |

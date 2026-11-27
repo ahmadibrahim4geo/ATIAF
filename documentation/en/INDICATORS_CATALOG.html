@@ -320,12 +320,21 @@
 <p><strong>Classification:</strong> No verified universal classification standard; optional local schemes must be justified and recorded.</p>
 <p><a href="https://science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi/">Source</a></p>
 <p><a href="https://www.usgs.gov/landsat-missions/landsat-surface-reflectance-derived-spectral-indices">Source</a></p>
-<h3 id="NDSI_SALINITY">NDSI_SALINITY — Normalized Difference Salinity Index (NDSI_Salinity)</h3>
+<h3 id="NDSI_SALINITY">NDSI_SALINITY — NDSI salinity legacy variant (unverified; unavailable)</h3>
 <p><code>(SWIR1 - NIR) / (SWIR1 + NIR)</code></p>
 <p>Band roles: swir_1, nir</p>
-<p>Reference: Major et al. (1990) / Tripathy et al. (2012), Remote sensing of soil salinity in agricultural lands</p>
-<p><a href="https://doi.org/10.1016/j.rse.2012.03.018">Method source</a></p>
-<p><strong>Meaning:</strong> Normalized difference salinity index from SWIR1 and NIR; highlights salt-affected bare soils and crusts.</p>
+<p>Reference: ATIAF legacy formula retained for old-output interpretation; primary scientific method attribution unresolved (PLAN-0021 ATF-05)</p>
+<p><strong>Meaning:</strong> Legacy SWIR1/NIR contrast; its salinity interpretation and scientific attribution are unverified. New runs are gated pending method review; old values are not electrical conductivity.</p>
+<p><strong>Units:</strong> dimensionless</p>
+<p><strong>Range:</strong> [-1,1] for nonnegative calibrated operands and a nonzero denominator; QA may expose exceptions</p>
+<p><strong>Limitations:</strong> Interpret with sensor, product level, season, land cover, soil, atmosphere, moisture and resolution. Indicative ranges are not a universal class standard. Local independent validation is required; NoData/QA are not a land-cover class.</p>
+<p><strong>Classification:</strong> No verified universal classification standard; optional local schemes must be justified and recorded.</p>
+<h3 id="NDSI_SALINITY_FAO_V1">NDSI_SALINITY_FAO_V1 — FAO Red/NIR salinity proxy v1 (equals -NDVI)</h3>
+<p><code>(Red - NIR) / (Red + NIR)</code></p>
+<p>Band roles: red, nir</p>
+<p>Reference: FAO Global Soil Partnership, GSSmap Technical Manual, Table 3.2 (Red/NIR example); no universal electrical-conductivity calibration</p>
+<p><a href="https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf">Method source</a></p>
+<p><strong>Meaning:</strong> FAO Red/NIR example equals negative NDVI on the same calibrated pixels. It is a candidate salinity covariate, not a measured salt concentration or electrical conductivity; local field calibration is required.</p>
 <p><strong>Units:</strong> dimensionless</p>
 <p><strong>Range:</strong> [-1,1] for nonnegative calibrated operands and a nonzero denominator; QA may expose exceptions</p>
 <p><strong>Limitations:</strong> Interpret with sensor, product level, season, land cover, soil, atmosphere, moisture and resolution. Indicative ranges are not a universal class standard. Local independent validation is required; NoData/QA are not a land-cover class.</p>

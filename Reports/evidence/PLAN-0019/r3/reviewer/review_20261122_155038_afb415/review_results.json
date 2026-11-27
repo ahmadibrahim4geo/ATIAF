@@ -1,0 +1,1292 @@
+{
+  "status": "pass",
+  "date": "2026-11-22",
+  "execution": "Independent reviewer, standalone Python; no field/host GUI accuracy claim",
+  "results_directory": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415",
+  "evidence_directory": "{LOCAL_WORKSPACE}\\ATIAF\\Reports\\evidence\\PLAN-0019\\r3\\reviewer\\review_20261122_155038_afb415",
+  "source_stat_unchanged": true,
+  "source_files_before": {
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B1.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723689000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B10.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723712000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B11.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723714000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B2.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723690000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B3.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723691000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B4.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723692000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B5.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723694000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B6.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723695000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B7.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723696000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B8.TIF": {
+      "size": 484993198,
+      "mtime_ns": 1408723708000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B9.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723710000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_BQA.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723716000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_MTL.txt": {
+      "size": 7748,
+      "mtime_ns": 1408723716000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ANG.txt": {
+      "size": 117122,
+      "mtime_ns": 1794344442000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_MTL.txt": {
+      "size": 15288,
+      "mtime_ns": 1794344552000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_MTL.xml": {
+      "size": 22513,
+      "mtime_ns": 1794344552000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_QA_PIXEL.TIF": {
+      "size": 534284,
+      "mtime_ns": 1794344443000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_QA_RADSAT.TIF": {
+      "size": 222872,
+      "mtime_ns": 1794344445000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B1.TIF": {
+      "size": 86897524,
+      "mtime_ns": 1794344451000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B2.TIF": {
+      "size": 87485528,
+      "mtime_ns": 1794344458000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B3.TIF": {
+      "size": 90431634,
+      "mtime_ns": 1794344465000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B4.TIF": {
+      "size": 93251710,
+      "mtime_ns": 1794344471000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B5.TIF": {
+      "size": 94483178,
+      "mtime_ns": 1794344477000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B6.TIF": {
+      "size": 95981191,
+      "mtime_ns": 1794344483000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B7.TIF": {
+      "size": 95138734,
+      "mtime_ns": 1794344488000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_QA_AEROSOL.TIF": {
+      "size": 4245386,
+      "mtime_ns": 1794344491000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_ATRAN.TIF": {
+      "size": 27343297,
+      "mtime_ns": 1794344518000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_B10.TIF": {
+      "size": 82111947,
+      "mtime_ns": 1794344542000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_CDIST.TIF": {
+      "size": 15922256,
+      "mtime_ns": 1794344546000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_DRAD.TIF": {
+      "size": 17826847,
+      "mtime_ns": 1794344535000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_EMIS.TIF": {
+      "size": 16796414,
+      "mtime_ns": 1794344496000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_EMSD.TIF": {
+      "size": 14251285,
+      "mtime_ns": 1794344501000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_QA.TIF": {
+      "size": 15417412,
+      "mtime_ns": 1794344552000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_TRAD.TIF": {
+      "size": 73726409,
+      "mtime_ns": 1794344508000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_URAD.TIF": {
+      "size": 27438466,
+      "mtime_ns": 1794344527000000000
+    }
+  },
+  "source_files_after": {
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B1.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723689000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B10.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723712000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B11.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723714000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B2.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723690000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B3.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723691000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B4.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723692000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B5.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723694000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B6.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723695000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B7.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723696000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B8.TIF": {
+      "size": 484993198,
+      "mtime_ns": 1408723708000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_B9.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723710000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_BQA.TIF": {
+      "size": 121295578,
+      "mtime_ns": 1408723716000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_MTL.txt": {
+      "size": 7748,
+      "mtime_ns": 1408723716000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ANG.txt": {
+      "size": 117122,
+      "mtime_ns": 1794344442000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_MTL.txt": {
+      "size": 15288,
+      "mtime_ns": 1794344552000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_MTL.xml": {
+      "size": 22513,
+      "mtime_ns": 1794344552000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_QA_PIXEL.TIF": {
+      "size": 534284,
+      "mtime_ns": 1794344443000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_QA_RADSAT.TIF": {
+      "size": 222872,
+      "mtime_ns": 1794344445000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B1.TIF": {
+      "size": 86897524,
+      "mtime_ns": 1794344451000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B2.TIF": {
+      "size": 87485528,
+      "mtime_ns": 1794344458000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B3.TIF": {
+      "size": 90431634,
+      "mtime_ns": 1794344465000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B4.TIF": {
+      "size": 93251710,
+      "mtime_ns": 1794344471000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B5.TIF": {
+      "size": 94483178,
+      "mtime_ns": 1794344477000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B6.TIF": {
+      "size": 95981191,
+      "mtime_ns": 1794344483000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_B7.TIF": {
+      "size": 95138734,
+      "mtime_ns": 1794344488000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_SR_QA_AEROSOL.TIF": {
+      "size": 4245386,
+      "mtime_ns": 1794344491000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_ATRAN.TIF": {
+      "size": 27343297,
+      "mtime_ns": 1794344518000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_B10.TIF": {
+      "size": 82111947,
+      "mtime_ns": 1794344542000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_CDIST.TIF": {
+      "size": 15922256,
+      "mtime_ns": 1794344546000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_DRAD.TIF": {
+      "size": 17826847,
+      "mtime_ns": 1794344535000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_EMIS.TIF": {
+      "size": 16796414,
+      "mtime_ns": 1794344496000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_EMSD.TIF": {
+      "size": 14251285,
+      "mtime_ns": 1794344501000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_QA.TIF": {
+      "size": 15417412,
+      "mtime_ns": 1794344552000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_TRAD.TIF": {
+      "size": 73726409,
+      "mtime_ns": 1794344508000000000
+    },
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_ST_URAD.TIF": {
+      "size": 27438466,
+      "mtime_ns": 1794344527000000000
+    }
+  },
+  "metadata_hashes": {
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC81760392014234LGN00\\LC81760392014234LGN00_MTL.txt": "d89a2c2cacac32810f57a58e8a74efe0e6e564928f7dc891590b86778105cf4f",
+    "{LOCAL_WORKSPACE}\\ATIAF\\Testing Data\\LC09_L2SP_174043_20261105_20261110_02_T1\\LC09_L2SP_174043_20261105_20261110_02_T1_MTL.txt": "4629dbe6cf203a73aa62eb138efcea9ed6125d8e8b90d19a623a6db88f931e35"
+  },
+  "results": [
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_DIRECT\\LC81760392014234LGN00\\Results\\Geological_Color_Composites\\Direct_RGB\\L89_753\\Analytical\\ReviewLegacy_753_20140822.tif",
+      "kind": "DIRECT",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7711,
+        "height": 7861,
+        "transform": [
+          30.0,
+          0.0,
+          282885.0,
+          0.0,
+          -30.0,
+          3470715.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 3,
+      "description": [
+        "B7",
+        "B5",
+        "B3"
+      ],
+      "nodata": "NaN",
+      "full_statistics": {
+        "valid_per_channel": 40394219,
+        "nodata_per_channel": 20221952,
+        "unmasked_nonfinite": 0,
+        "min": [
+          -0.005369395017623901,
+          0.00856383889913559,
+          0.0495932474732399
+        ],
+        "max": [
+          1.2444757223129272,
+          1.0888313055038452,
+          0.7363317012786865
+        ],
+        "mean": [
+          0.2885654543298769,
+          0.3600183919079726,
+          0.20159580528821436
+        ],
+        "std_population": [
+          0.17099169465970404,
+          0.12039218254594122,
+          0.08379494969594893
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": 0,
+      "stable_native_samples": 2679,
+      "max_abs_error": [
+        5.057496399452077e-08,
+        5.035661754249077e-08,
+        4.778152029594196e-08
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            0.005935780704021454,
+            0.012591557204723358,
+            0.02443095773458481,
+            0.09404366463422775,
+            0.3428708016872406,
+            0.42470306158065796,
+            0.5398980641365051,
+            0.5511569917201994,
+            0.6146934628486633
+          ],
+          [
+            0.01995963603258133,
+            0.04012091547250748,
+            0.05219502240419388,
+            0.2909553498029709,
+            0.37850818037986755,
+            0.4374695122241974,
+            0.5417141199111939,
+            0.5518466830253601,
+            0.6448028683662415
+          ],
+          [
+            0.06341319531202316,
+            0.07409488826990128,
+            0.07836865574121475,
+            0.10735385864973068,
+            0.22734957933425903,
+            0.27157342433929443,
+            0.32828508138656615,
+            0.34328676342964154,
+            0.4760861396789551
+          ]
+        ]
+      },
+      "source_policy": "Exact per-band L1T MTL REFLECTANCE_MULT/ADD divided by sin(SUN_ELEVATION)",
+      "scene": "LC81760392014234LGN00",
+      "tool": "geological_composites",
+      "elapsed_seconds": 20.21020750000025,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_DIRECT",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_DIRECT\\LC81760392014234LGN00\\Results\\Geological_Color_Composites\\Direct_RGB\\L89_753\\Analytical\\ReviewLegacy_753_20140822.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_DIRECT\\LC81760392014234LGN00\\Results\\Reports\\Runs\\RUN_20261122_135052_2244790f"
+        ],
+        "PREVIEWS": [],
+        "DISPLAY_RASTERS": [],
+        "PREVIEW_ONLY": false
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_CRC1\\LC81760392014234LGN00\\Results\\Geological_Color_Composites\\Band_Ratio_RGB\\L89_CRC1\\Analytical\\ReviewLegacy_CRC1_20140822.tif",
+      "kind": "CRC1",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7711,
+        "height": 7861,
+        "transform": [
+          30.0,
+          0.0,
+          282885.0,
+          0.0,
+          -30.0,
+          3470715.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 3,
+      "description": [
+        "B6/B7",
+        "B6/B2",
+        "(B4/B5)*(B6/B5)"
+      ],
+      "nodata": "NaN",
+      "full_statistics": {
+        "valid_per_channel": 40394219,
+        "nodata_per_channel": 20221952,
+        "unmasked_nonfinite": 0,
+        "min": [
+          -75.79976654052734,
+          -0.03457019478082657,
+          -0.26278743147850037
+        ],
+        "max": [
+          19.619237899780273,
+          8.118956565856934,
+          6.237547874450684
+        ],
+        "mean": [
+          1.4104407425910819,
+          1.9307521117780653,
+          0.7063205789536634
+        ],
+        "std_population": [
+          0.3465893165123582,
+          0.6620503260337169,
+          0.3428783756610457
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": 0,
+      "stable_native_samples": 2679,
+      "max_abs_error": [
+        1.3850575730778303e-06,
+        4.824364796540692e-07,
+        7.584860306497632e-07
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            1.0531160831451416,
+            1.1380747604370116,
+            1.1467099714279174,
+            1.189634919166565,
+            1.2430601119995117,
+            1.4863392114639282,
+            2.3535453987121584,
+            2.41051905632019,
+            2.552394390106201
+          ],
+          [
+            0.077205128967762,
+            0.16780717998743058,
+            0.2658247816562653,
+            1.451059103012085,
+            2.1207642555236816,
+            2.4246256351470947,
+            2.8557126045227053,
+            2.915086827278137,
+            3.0563132762908936
+          ],
+          [
+            0.02592563070356846,
+            0.040633943676948545,
+            0.047231276482343675,
+            0.43038448691368103,
+            0.9117036461830139,
+            0.9497706890106201,
+            1.034752492904663,
+            1.0593534421920776,
+            1.7766622304916382
+          ]
+        ]
+      },
+      "source_policy": "Exact per-band L1T MTL REFLECTANCE_MULT/ADD divided by sin(SUN_ELEVATION)",
+      "scene": "LC81760392014234LGN00",
+      "tool": "geological_composites",
+      "elapsed_seconds": 25.09972469999957,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_CRC1",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_CRC1\\LC81760392014234LGN00\\Results\\Geological_Color_Composites\\Band_Ratio_RGB\\L89_CRC1\\Analytical\\ReviewLegacy_CRC1_20140822.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_CRC1\\LC81760392014234LGN00\\Results\\Reports\\Runs\\RUN_20261122_135113_65386279"
+        ],
+        "PREVIEWS": [],
+        "DISPLAY_RASTERS": [],
+        "PREVIEW_ONLY": false
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_NDVI\\LC81760392014234LGN00\\Results\\Spectral_Indices\\Vegetation\\NDVI_TOA\\ReviewLegacy_NDVI_20140822.tif",
+      "kind": "NDVI",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7711,
+        "height": 7861,
+        "transform": [
+          30.0,
+          0.0,
+          282885.0,
+          0.0,
+          -30.0,
+          3470715.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 1,
+      "description": [
+        null
+      ],
+      "nodata": -9999.0,
+      "full_statistics": {
+        "valid_per_channel": 40394219,
+        "nodata_per_channel": 20221952,
+        "unmasked_nonfinite": 0,
+        "min": [
+          -0.6921824812889099
+        ],
+        "max": [
+          0.8538724184036255
+        ],
+        "mean": [
+          0.2272888430184256
+        ],
+        "std_population": [
+          0.2270796023948667
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": "not_full_tested",
+      "stable_native_samples": 2679,
+      "max_abs_error": [
+        1.612491058455845e-07
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            -0.3856087923049927,
+            -0.20938052594661713,
+            -0.12972314774990082,
+            0.10515017807483673,
+            0.1214287132024765,
+            0.3066960275173187,
+            0.7526336860656738,
+            0.7689785933494566,
+            0.819521963596344
+          ]
+        ]
+      },
+      "source_policy": "Exact per-band L1T MTL REFLECTANCE_MULT/ADD divided by sin(SUN_ELEVATION)",
+      "scene": "LC81760392014234LGN00",
+      "tool": "spectral_indices",
+      "elapsed_seconds": 5.06509399999959,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_NDVI",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_NDVI\\LC81760392014234LGN00\\Results\\Spectral_Indices\\Vegetation\\NDVI_TOA\\ReviewLegacy_NDVI_20140822.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_NDVI\\LC81760392014234LGN00\\Results\\Reports\\Runs\\RUN_20261122_135128_a3201b82"
+        ]
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_IRON\\LC81760392014234LGN00\\Results\\Geological_Analysis\\Iron_Oxide\\ReviewLegacy_Iron_Oxide_20140822.tif",
+      "kind": "IRON",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7711,
+        "height": 7861,
+        "transform": [
+          30.0,
+          0.0,
+          282885.0,
+          0.0,
+          -30.0,
+          3470715.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 1,
+      "description": [
+        null
+      ],
+      "nodata": -9999.0,
+      "full_statistics": {
+        "valid_per_channel": 40394219,
+        "nodata_per_channel": 20221952,
+        "unmasked_nonfinite": 0,
+        "min": [
+          0.3140466511249542
+        ],
+        "max": [
+          2.8320417404174805
+        ],
+        "mean": [
+          1.257989481481707
+        ],
+        "std_population": [
+          0.4431400986391521
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": "not_full_tested",
+      "stable_native_samples": 2679,
+      "max_abs_error": [
+        3.811076796367274e-07
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            0.34243226051330566,
+            0.48131066024303437,
+            0.5130225133895874,
+            0.7832033336162567,
+            1.4428790807724,
+            1.5997112393379211,
+            1.9101688146591187,
+            1.9557769799232465,
+            2.0818681716918945
+          ]
+        ]
+      },
+      "source_policy": "Exact per-band L1T MTL REFLECTANCE_MULT/ADD divided by sin(SUN_ELEVATION)",
+      "scene": "LC81760392014234LGN00",
+      "tool": "geological_analysis",
+      "elapsed_seconds": 4.665818500001478,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_IRON",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_IRON\\LC81760392014234LGN00\\Results\\Geological_Analysis\\Iron_Oxide\\ReviewLegacy_Iron_Oxide_20140822.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_IRON\\LC81760392014234LGN00\\Results\\Reports\\Runs\\RUN_20261122_135132_466b3c2a"
+        ]
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_DIRECT\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Geological_Color_Composites\\Direct_RGB\\L89_753\\Analytical\\ReviewModern_753_20261105.tif",
+      "kind": "DIRECT",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7611,
+        "height": 7751,
+        "transform": [
+          30.0,
+          0.0,
+          443685.0,
+          0.0,
+          -30.0,
+          2831415.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 3,
+      "description": [
+        "B7",
+        "B5",
+        "B3"
+      ],
+      "nodata": "NaN",
+      "full_statistics": {
+        "valid_per_channel": 40616290,
+        "nodata_per_channel": 18376571,
+        "unmasked_nonfinite": 0,
+        "min": [
+          0.000970005989074707,
+          0.0033074915409088135,
+          -0.07223500311374664
+        ],
+        "max": [
+          1.3250399827957153,
+          0.8500874638557434,
+          0.5381275415420532
+        ],
+        "mean": [
+          0.33815832063694196,
+          0.3128449142174469,
+          0.19714271327982605
+        ],
+        "std_population": [
+          0.0966558070931454,
+          0.08516350428053168,
+          0.05467045890267663
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": 0,
+      "stable_native_samples": 2755,
+      "max_abs_error": [
+        4.629135125222561e-08,
+        4.6634674066847737e-08,
+        4.522323610034462e-08
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            0.008587494492530823,
+            0.0819299966096878,
+            0.11331961095333098,
+            0.27997127175331116,
+            0.35541749000549316,
+            0.4072825014591217,
+            0.5001280236244202,
+            0.5224305164813996,
+            0.601294994354248
+          ],
+          [
+            0.009330004453659058,
+            0.11429144024848938,
+            0.14350909054279326,
+            0.2550012469291687,
+            0.3206850290298462,
+            0.37158751487731934,
+            0.47028833627700806,
+            0.49307043194770817,
+            0.5844374895095825
+          ],
+          [
+            0.017662495374679565,
+            0.0709789502620697,
+            0.08146248757839203,
+            0.16202375292778015,
+            0.19943751394748688,
+            0.23496749997138977,
+            0.3127771377563477,
+            0.34048391342163087,
+            0.41000503301620483
+          ]
+        ]
+      },
+      "source_policy": "C2L2 DN*.0000275-.2; ST DN*.00341802+149-273.15",
+      "scene": "LC09_L2SP_174043_20261105_20261110_02_T1",
+      "tool": "geological_composites",
+      "elapsed_seconds": 22.18336409999938,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_DIRECT",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_DIRECT\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Geological_Color_Composites\\Direct_RGB\\L89_753\\Analytical\\ReviewModern_753_20261105.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_DIRECT\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Reports\\Runs\\RUN_20261122_135147_27d233d1"
+        ],
+        "PREVIEWS": [],
+        "DISPLAY_RASTERS": [],
+        "PREVIEW_ONLY": false
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_CRC1\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Geological_Color_Composites\\Band_Ratio_RGB\\L89_CRC1\\Analytical\\ReviewModern_CRC1_20261105.tif",
+      "kind": "CRC1",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7611,
+        "height": 7751,
+        "transform": [
+          30.0,
+          0.0,
+          443685.0,
+          0.0,
+          -30.0,
+          2831415.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 3,
+      "description": [
+        "B6/B7",
+        "B6/B2",
+        "(B4/B5)*(B6/B5)"
+      ],
+      "nodata": "NaN",
+      "full_statistics": {
+        "valid_per_channel": 40616288,
+        "nodata_per_channel": 18376573,
+        "unmasked_nonfinite": 0,
+        "min": [
+          0.19802044332027435,
+          -2576.090087890625,
+          0.024515027180314064
+        ],
+        "max": [
+          6.840158939361572,
+          5702.58642578125,
+          33.35009002685547
+        ],
+        "mean": [
+          1.1511890803671596,
+          2.989061947448795,
+          1.0496403964186496
+        ],
+        "std_population": [
+          0.1077449819944246,
+          3.3596593787792592,
+          0.17343338102306477
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": 0,
+      "stable_native_samples": 2754,
+      "max_abs_error": [
+        1.2828446540602556e-06,
+        1.3994033052355803e-06,
+        3.18603108651061e-06
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            0.9490575194358826,
+            1.0082557308673858,
+            1.0290739297866822,
+            1.0987169742584229,
+            1.1348868608474731,
+            1.1749365627765656,
+            1.4074535608291627,
+            1.645298724174499,
+            2.1467928886413574
+          ],
+          [
+            0.5064669847488403,
+            1.8320429289340974,
+            2.0189718866348265,
+            2.6322640776634216,
+            2.930449604988098,
+            3.319820463657379,
+            4.240350875854492,
+            4.430516119003294,
+            5.4531569480896
+          ],
+          [
+            0.0446159765124321,
+            0.1582506124675274,
+            0.44046944141387945,
+            1.0069123208522797,
+            1.0686348676681519,
+            1.12832310795784,
+            1.2873642706871034,
+            1.3250382196903228,
+            1.5711183547973633
+          ]
+        ]
+      },
+      "source_policy": "C2L2 DN*.0000275-.2; ST DN*.00341802+149-273.15",
+      "scene": "LC09_L2SP_174043_20261105_20261110_02_T1",
+      "tool": "geological_composites",
+      "elapsed_seconds": 30.688297099999545,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_CRC1",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_CRC1\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Geological_Color_Composites\\Band_Ratio_RGB\\L89_CRC1\\Analytical\\ReviewModern_CRC1_20261105.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_CRC1\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Reports\\Runs\\RUN_20261122_135214_6dc6342b"
+        ],
+        "PREVIEWS": [],
+        "DISPLAY_RASTERS": [],
+        "PREVIEW_ONLY": false
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_NDVI\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Spectral_Indices\\Vegetation\\NDVI\\ReviewModern_NDVI_20261105.tif",
+      "kind": "NDVI",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7611,
+        "height": 7751,
+        "transform": [
+          30.0,
+          0.0,
+          443685.0,
+          0.0,
+          -30.0,
+          2831415.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 1,
+      "description": [
+        null
+      ],
+      "nodata": -9999.0,
+      "full_statistics": {
+        "valid_per_channel": 40616289,
+        "nodata_per_channel": 18376572,
+        "unmasked_nonfinite": 0,
+        "min": [
+          -0.7453325986862183
+        ],
+        "max": [
+          0.8663437366485596
+        ],
+        "mean": [
+          0.08955959269325536
+        ],
+        "std_population": [
+          0.07707408370681977
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": "not_full_tested",
+      "stable_native_samples": 2755,
+      "max_abs_error": [
+        4.810778538033578e-07
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            -0.19054585695266724,
+            0.023155847936868666,
+            0.03341581061482429,
+            0.06785234063863754,
+            0.07983514666557312,
+            0.09239358082413673,
+            0.28903613805770917,
+            0.5733032786846162,
+            0.782523512840271
+          ]
+        ]
+      },
+      "source_policy": "C2L2 DN*.0000275-.2; ST DN*.00341802+149-273.15",
+      "scene": "LC09_L2SP_174043_20261105_20261110_02_T1",
+      "tool": "spectral_indices",
+      "elapsed_seconds": 7.169316299999991,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_NDVI",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_NDVI\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Spectral_Indices\\Vegetation\\NDVI\\ReviewModern_NDVI_20261105.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_NDVI\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Reports\\Runs\\RUN_20261122_135231_01729eaf"
+        ]
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_IRON\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Geological_Analysis\\Iron_Oxide\\ReviewModern_Iron_Oxide_20261105.tif",
+      "kind": "IRON",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7611,
+        "height": 7751,
+        "transform": [
+          30.0,
+          0.0,
+          443685.0,
+          0.0,
+          -30.0,
+          2831415.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 1,
+      "description": [
+        null
+      ],
+      "nodata": -9999.0,
+      "full_statistics": {
+        "valid_per_channel": 40616288,
+        "nodata_per_channel": 18376573,
+        "unmasked_nonfinite": 0,
+        "min": [
+          -1924.254150390625
+        ],
+        "max": [
+          7089.45703125
+        ],
+        "mean": [
+          2.0144721886467396
+        ],
+        "std_population": [
+          3.1970708623804844
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": "not_full_tested",
+      "stable_native_samples": 2754,
+      "max_abs_error": [
+        1.1633893799434247e-06
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            0.9046171307563782,
+            1.660460526943207,
+            1.693838930130005,
+            1.8410873115062714,
+            1.9555840492248535,
+            2.16509747505188,
+            2.6265810155868534,
+            2.7038890290260316,
+            3.1998138427734375
+          ]
+        ]
+      },
+      "source_policy": "C2L2 DN*.0000275-.2; ST DN*.00341802+149-273.15",
+      "scene": "LC09_L2SP_174043_20261105_20261110_02_T1",
+      "tool": "geological_analysis",
+      "elapsed_seconds": 7.04210410000087,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_IRON",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_IRON\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Geological_Analysis\\Iron_Oxide\\ReviewModern_Iron_Oxide_20261105.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_IRON\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Reports\\Runs\\RUN_20261122_135238_3bc65e0d"
+        ]
+      }
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_ST\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Surface_Temperature\\LST_CELSIUS\\ReviewModern_LST_CELSIUS_20261105.tif",
+      "kind": "ST",
+      "status": "pass",
+      "grid": {
+        "crs": "EPSG:32636",
+        "width": 7611,
+        "height": 7751,
+        "transform": [
+          30.0,
+          0.0,
+          443685.0,
+          0.0,
+          -30.0,
+          2831415.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "resolution": [
+          30.0,
+          30.0
+        ]
+      },
+      "channels": 1,
+      "description": [
+        null
+      ],
+      "nodata": -9999.0,
+      "full_statistics": {
+        "valid_per_channel": 40616290,
+        "nodata_per_channel": 18376571,
+        "unmasked_nonfinite": 0,
+        "min": [
+          23.857086181640625
+        ],
+        "max": [
+          59.377166748046875
+        ],
+        "mean": [
+          45.89767815591433
+        ],
+        "std_population": [
+          3.5426583098444366
+        ]
+      },
+      "full_rgb_source_mask_disagreement_pixels": "not_full_tested",
+      "stable_native_samples": 2755,
+      "max_abs_error": [
+        2.7631328066490823e-05
+      ],
+      "tolerance": "1e-5+2e-5*abs(Float64 reference)",
+      "sampled_quantiles": {
+        "percentiles": [
+          0,
+          1,
+          2,
+          25,
+          50,
+          75,
+          98,
+          99,
+          100
+        ],
+        "channels": [
+          [
+            24.16815185546875,
+            32.02232543945313,
+            35.59170288085937,
+            44.5634765625,
+            46.491241455078125,
+            48.128448486328125,
+            51.01587280273438,
+            51.530960693359376,
+            55.801910400390625
+          ]
+        ]
+      },
+      "source_policy": "C2L2 DN*.0000275-.2; ST DN*.00341802+149-273.15",
+      "scene": "LC09_L2SP_174043_20261105_20261110_02_T1",
+      "tool": "surface_temperature",
+      "elapsed_seconds": 5.489052299999457,
+      "result": {
+        "OUTPUT_FOLDER": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_ST",
+        "OUTPUT_RASTERS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_ST\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Surface_Temperature\\LST_CELSIUS\\ReviewModern_LST_CELSIUS_20261105.tif"
+        ],
+        "RUN_MANIFESTS": [
+          "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\modern_ST\\LC09_L2SP_174043_20261105_20261110_02_T1\\Results\\Reports\\Runs\\RUN_20261122_135245_350cf04b"
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "legacy_without_atmosphere": {
+    "status": "pass",
+    "rejection": "LC81760392014234LGN00 / LST: NDVI retrieval requires explicit finite input: transmittance",
+    "no_rasters": true
+  },
+  "legacy_cloud_counts": {
+    "total": 60616171,
+    "nonfill": 40560839,
+    "cloud_medium_or_high": 160963,
+    "cloud_high": 78714
+  },
+  "coverage_limits": [
+    "No real Sentinel2/ASTER or independent rocky field reference",
+    "No licensed-host live GUI interaction here",
+    "No atmospheric/field truth validating legacy LST"
+  ],
+  "command": "{LOCAL_USER}/AppData/Local/Python/pythoncore-3.14-64/python.exe Reports/evidence/PLAN-0019/r3/reviewer/review_real_data.py"
+}

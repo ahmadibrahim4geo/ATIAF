@@ -1,0 +1,70 @@
+{
+  "scope": "Portal visual redesign only; broader PLAN-0019 remains Active/partial",
+  "status": "verified",
+  "browser": [
+    {
+      "log": "browser_design_retry.txt",
+      "viewports": [
+        {
+          "width": 1400,
+          "height": 1100,
+          "scrollWidth": 1385
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390
+        },
+        {
+          "width": 375,
+          "height": 812,
+          "scrollWidth": 360
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "scrollWidth": 829
+        }
+      ],
+      "all_pass": true
+    },
+    {
+      "log": "browser_root_final.txt",
+      "viewports": [
+        {
+          "width": 1400,
+          "height": 1100,
+          "scrollWidth": 1385
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "scrollWidth": 390
+        },
+        {
+          "width": 375,
+          "height": 812,
+          "scrollWidth": 360
+        },
+        {
+          "width": 844,
+          "height": 390,
+          "scrollWidth": 829
+        }
+      ],
+      "all_pass": true
+    }
+  ],
+  "targeted_text_contrast_ratios": {
+    "body": 13.22,
+    "muted": 5.51,
+    "button": 14.36,
+    "link": 7.63,
+    "gated": 5.84,
+    "dark-secondary": 9.59
+  },
+  "runtime_and_packages_unchanged": true,
+  "visuals": "Parent inspected Arabic/English hero, tools, library and evidence screenshots; owner images unchanged, no scientific result invented",
+  "accessibility_limits": "Targeted keyboard/focus/labels/reduced-motion/contrast/reflow checks, not a full WCAG or screen-reader certification. Browser text enlargement beyond tested viewport reflow not separately measured.",
+  "publication": "Not performed; explicit owner approval/publication hold unchanged"
+}

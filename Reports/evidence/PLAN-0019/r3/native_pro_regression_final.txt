@@ -1,0 +1,34 @@
+test_all_six_native_parameters (__main__.TestArcGISNativeWorkflow.test_all_six_native_parameters) ... ERROR 1: Unable to load CF-1 standard name database C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Library\share\gdal\cf_standard_name_table.db. CF-1 lookups will fail.
+ok
+test_arabic_toolbox_parameter_labels (__main__.TestArcGISNativeWorkflow.test_arabic_toolbox_parameter_labels) ... ok
+ERROR: Select at least one calculation; nothing is selected by default
+test_empty_and_mismatch_are_errors (__main__.TestArcGISNativeWorkflow.test_empty_and_mismatch_are_errors) ... ok
+no_header
+{LOCAL_USER}\AppData\Local\Temp\atiaf_r6_getvwy4t\no_header\Results\Spectral_Indices\Vegetation\NDVI\NDVI_20230520.tif
+{LOCAL_USER}\AppData\Local\Temp\atiaf_r6_getvwy4t\no_header\Results\Spectral_Indices\Vegetation\NDVI\NDVI_20230520_LOCAL_CLASSES.tif
+{LOCAL_USER}\AppData\Local\Temp\atiaf_r6_getvwy4t\no_header\Results\Spectral_Indices\Vegetation\EVI2\EVI2_20230520.tif
+{LOCAL_USER}\AppData\Local\Temp\atiaf_r6_getvwy4t\no_header\Results\Spectral_Indices\Vegetation\NIRv\NIRv_20230520.tif
+test_manual_inputs_groups_and_optional_classes (__main__.TestArcGISNativeWorkflow.test_manual_inputs_groups_and_optional_classes) ... ok
+LC08_L2SP_176039_20230520_20230527_02_T1
+{LOCAL_USER}\AppData\Local\Temp\atiaf_r6_ezexj0ra\scene\Results\Surface_Temperature\LST_NDVI_RTE_KELVIN\LST_NDVI_RTE_KELVIN_20230520.tif
+test_ndvi_assisted_temperature (__main__.TestArcGISNativeWorkflow.test_ndvi_assisted_temperature) ... ok
+LC08_L2SP_176039_20230520_20230527_02_T1
+{LOCAL_USER}\AppData\Local\Temp\atiaf_pro_ix6jufd8\scene\Results\Spectral_Indices\Vegetation\NDVI\NDVI_20230520.tif
+test_spectral_execution_and_crs (__main__.TestArcGISNativeWorkflow.test_spectral_execution_and_crs) ... ok
+LC08_L2SP_176039_20230520_20230527_02_T1
+{LOCAL_USER}\AppData\Local\Temp\atiaf_pro_1v8jc5pg\scene\Results\Surface_Temperature\LST_CELSIUS\LST_CELSIUS_20230520.tif
+LC08_L2SP_176039_20230520_20230527_02_T1
+{LOCAL_USER}\AppData\Local\Temp\atiaf_pro_1v8jc5pg\scene\Results\Geological_Analysis\Iron_Oxide\Iron_Oxide_20230520.tif
+test_temperature_and_geology_execution (__main__.TestArcGISNativeWorkflow.test_temperature_and_geology_execution) ... ok
+LC08_L2SP_176039_20230520_20230527_02_T1
+{LOCAL_USER}\AppData\Local\Temp\atiaf_pro_gfrk55ax\scene\Results\Thermal_Analysis\THERMAL_HOTSPOTS_20230520.tif
+LE07_L2SP_176039_20230520_20230527_02_T1
+{LOCAL_USER}\AppData\Local\Temp\atiaf_pro_gfrk55ax\l7\Results\Environmental_Analysis\ALBEDO_20230520.tif
+LC08_L2SP_176039_20230520_20230527_02_T1
+{LOCAL_USER}\AppData\Local\Temp\atiaf_pro_gfrk55ax\scene\Results\Temporal_Change\NDVI\Delta_NDVI_20230520_20230620.tif
+test_urban_environment_and_temporal_execution (__main__.TestArcGISNativeWorkflow.test_urban_environment_and_temporal_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.750s
+
+OK

@@ -122,7 +122,7 @@ class ThermalUrbanEngine:
 
         if "UTFVI" in selected_calculations:
             # A. Continuous UTFVI
-            utfvi_file = WorkspaceManager.unique_path(urban_results_dir / f"UTFVI_{scene.metadata.scene_id}_FULL.tif")
+            utfvi_file = WorkspaceManager.named_output(urban_results_dir,"UTFVI",scene.metadata.scene_id,is_clip=False)
             out_prof = profile.copy()
             out_prof.update({"dtype": "float32", "nodata": -9999.0})
             utfvi_nodata = np.where(np.isnan(utfvi), -9999.0, utfvi).astype(np.float32)
@@ -131,7 +131,7 @@ class ThermalUrbanEngine:
 
             utfvi_clip = None
             if aoi_geometry is not None:
-                utfvi_clip_file = WorkspaceManager.unique_path(urban_results_dir / f"UTFVI_{scene.metadata.scene_id}_AOI_CLIP.tif")
+                utfvi_clip_file = WorkspaceManager.named_output(urban_results_dir,"UTFVI",scene.metadata.scene_id,is_clip=True)
                 PolygonClipEngine.clip_raster_file(
                     src_raster_path=utfvi_file, dst_raster_path=utfvi_clip_file, aoi_geometry=aoi_geometry, aoi_crs=aoi_crs, crop=True, nodata=-9999.0
                 )
@@ -154,7 +154,7 @@ class ThermalUrbanEngine:
             })
 
             # B. UTFVI Classification
-            class_file = WorkspaceManager.unique_path(urban_results_dir / f"UTFVI_CLASSIFICATION_{scene.metadata.scene_id}_FULL.tif")
+            class_file = WorkspaceManager.named_output(urban_results_dir,"UTFVI_CLASSIFICATION",scene.metadata.scene_id,is_clip=False)
             class_prof = profile.copy()
             class_prof.update({"dtype": "uint8", "nodata": 0})
             with atomic_raster(class_file, "w", **class_prof) as dst:
@@ -162,7 +162,7 @@ class ThermalUrbanEngine:
 
             class_clip = None
             if aoi_geometry is not None:
-                class_clip_file = WorkspaceManager.unique_path(urban_results_dir / f"UTFVI_CLASSIFICATION_{scene.metadata.scene_id}_AOI_CLIP.tif")
+                class_clip_file = WorkspaceManager.named_output(urban_results_dir,"UTFVI_CLASSIFICATION",scene.metadata.scene_id,is_clip=True)
                 PolygonClipEngine.clip_raster_file(
                     src_raster_path=class_file, dst_raster_path=class_clip_file, aoi_geometry=aoi_geometry, aoi_crs=aoi_crs, crop=True, nodata=0
                 )
@@ -178,7 +178,7 @@ class ThermalUrbanEngine:
 
         if "HOTSPOTS" in selected_calculations:
             # C. Hotspots
-            hotspot_file = WorkspaceManager.unique_path(urban_results_dir / f"THERMAL_HOTSPOTS_{scene.metadata.scene_id}_FULL.tif")
+            hotspot_file = WorkspaceManager.named_output(urban_results_dir,"THERMAL_HOTSPOTS",scene.metadata.scene_id,is_clip=False)
             hotspot_prof = profile.copy()
             hotspot_prof.update({"dtype": "uint8", "nodata": 255})
             hotspots[np.isnan(lst_k)] = 255
@@ -187,7 +187,7 @@ class ThermalUrbanEngine:
 
             hotspot_clip = None
             if aoi_geometry is not None:
-                hotspot_clip_file = WorkspaceManager.unique_path(urban_results_dir / f"THERMAL_HOTSPOTS_{scene.metadata.scene_id}_AOI_CLIP.tif")
+                hotspot_clip_file = WorkspaceManager.named_output(urban_results_dir,"THERMAL_HOTSPOTS",scene.metadata.scene_id,is_clip=True)
                 PolygonClipEngine.clip_raster_file(
                     src_raster_path=hotspot_file, dst_raster_path=hotspot_clip_file, aoi_geometry=aoi_geometry, aoi_crs=aoi_crs, crop=True, nodata=255
                 )

@@ -6,8 +6,8 @@ from atiaf_core.execution_context import RUN_OPTIONS
 
 
 class QualityMaskEngine:
-    """Interprets and applies sensor QA bitmasks and categorical masks (Landsat C2 QA_PIXEL, Sentinel-2 SCL)
-    with support for intelligent granular modes (Arid / Cloud Only, Full Strict, Water Protected, None).
+    """Interprets sensor QA bitmasks and categorical masks (Landsat C2 QA_PIXEL, Sentinel-2 SCL)
+    with explicit quality policies and invariant structural exclusions.
     """
 
     LEGACY_SCHEMAS = ('BQA_PRECOLLECTION', 'BQA_C1_L8', 'BQA_C1_TM', 'PIXEL_QA_C1_L8', 'PIXEL_QA_C1_TM')
@@ -36,8 +36,14 @@ class QualityMaskEngine:
     def clear_for_schema(cls, qa, schema, mode: Optional[str] = None):
         """Explicit generation-bound QA; never decode a BQA by filename alone."""
         resolved_mode = cls.resolve_mode(mode)
+        if schema == 'QA_RADSAT':
+            q=np.asarray(qa,dtype='uint16')
+            # None disables optional scene-quality exclusions, never saturation.
+            return q==0
         if resolved_mode in (cls.MODE_NONE, 'none'):
             q = np.asarray(qa, dtype='uint16')
+            if schema == 'SCL':
+                return (q != cls.S2_SCL_NODATA) & (q != cls.S2_SCL_SATURATED)
             return (q & 1) == 0 if schema.startswith(('QA_', 'BQA_', 'PIXEL_QA_')) else q != 0
 
         q = np.asarray(qa, dtype='uint16')
@@ -49,18 +55,24 @@ class QualityMaskEngine:
             return q == 0
         if schema == 'BQA_PRECOLLECTION':
             clear = (q & 7) == 0
-            if resolved_mode not in (cls.MODE_CLOUD_ONLY_ARID, 'arid', 'cloud_only'):
-                for shift in (10, 12, 14):
-                    clear &= ((q >> shift) & 3) < 2
+            # Arid relaxation may omit cirrus, never the actual cloud/snow confidence.
+            shifts=(10,14) if resolved_mode in (cls.MODE_CLOUD_ONLY_ARID,'arid','cloud_only') else (10,12,14)
+            for shift in shifts: clear &= ((q >> shift) & 3) < 2
             return clear
         if schema in ('BQA_C1_L8', 'BQA_C1_TM'):
             clear = (q & 31) == 0  # fill, dropped/terrain, saturation pair and cloud flag
+            for shift in (5,9): clear &= ((q >> shift) & 3) < 2
             if resolved_mode not in (cls.MODE_CLOUD_ONLY_ARID, 'arid', 'cloud_only'):
                 for shift in ((5, 7, 9, 11) if schema.endswith('L8') else (5, 7, 9)):
                     clear &= ((q >> shift) & 3) < 2
             return clear
         if schema in ('PIXEL_QA_C1_L8', 'PIXEL_QA_C1_TM'):
-            clear = (q & ((1 << 0) | (1 << 3) | (1 << 4) | (1 << 5))) == 0
+            clear = (q & ((1 << 0) | (1 << 4) | (1 << 5))) == 0
+            clear &= ((q >> 6) & 3) < 2
+            if resolved_mode not in (cls.MODE_CLOUD_ONLY_ARID,'arid','cloud_only'):
+                shadow=(q & (1<<3))!=0
+                if resolved_mode==cls.MODE_WATER_PROTECTED: shadow &= (q & (1<<2))==0
+                clear &= ~shadow
             if resolved_mode not in (cls.MODE_CLOUD_ONLY_ARID, 'arid', 'cloud_only'):
                 clear &= ((q >> 6) & 3) < 2
                 if schema.endswith('L8'):
@@ -105,8 +117,8 @@ class QualityMaskEngine:
     ) -> np.ndarray:
         """Returns boolean mask where True = clear/valid pixel, False = masked out.
         qa_array is uint16 array of Landsat Collection 2 QA_PIXEL.
-        In Cloud_Only_Arid mode, cirrus, terrain shadows, and dilation false-positives
-        are bypassed to protect desert mountains and river water bodies.
+        Cloud_Only_Arid is an exploratory policy that bypasses cirrus, cloud
+        shadow and dilation flags; it must not be used as evidence of clear data.
         """
         resolved_mode = cls.resolve_mode(mode)
 
@@ -135,23 +147,21 @@ class QualityMaskEngine:
             m_shadow = True if mask_shadow is None else mask_shadow
             m_snow = True if mask_snow is None else mask_snow
 
+        is_water = (qa_array & (1 << cls.LANDSAT_BIT_WATER)) > 0
+        water_protected = resolved_mode in (cls.MODE_WATER_PROTECTED, 'water_protected')
         invalid_mask = is_fill.copy()
         if m_dilated:
-            invalid_mask |= (qa_array & (1 << cls.LANDSAT_BIT_DILATED_CLOUD)) > 0
+            dilated = (qa_array & (1 << cls.LANDSAT_BIT_DILATED_CLOUD)) > 0
+            invalid_mask |= dilated & ~is_water if water_protected else dilated
         if m_cirrus:
             invalid_mask |= (qa_array & (1 << cls.LANDSAT_BIT_CIRRUS)) > 0
         if m_cloud:
             invalid_mask |= (qa_array & (1 << cls.LANDSAT_BIT_CLOUD)) > 0
         if m_shadow:
-            invalid_mask |= (qa_array & (1 << cls.LANDSAT_BIT_CLOUD_SHADOW)) > 0
+            shadow = (qa_array & (1 << cls.LANDSAT_BIT_CLOUD_SHADOW)) > 0
+            invalid_mask |= shadow & ~is_water if water_protected else shadow
         if m_snow:
             invalid_mask |= (qa_array & (1 << cls.LANDSAT_BIT_SNOW)) > 0
-
-        # In water protected mode, unmask water pixels that are NOT real clouds
-        if resolved_mode in (cls.MODE_WATER_PROTECTED, 'water_protected'):
-            is_water = (qa_array & (1 << cls.LANDSAT_BIT_WATER)) > 0
-            is_cloud = (qa_array & (1 << cls.LANDSAT_BIT_CLOUD)) > 0
-            invalid_mask &= ~(is_water & ~is_cloud)
 
         return ~invalid_mask
 
@@ -172,7 +182,7 @@ class QualityMaskEngine:
         """
         resolved_mode = cls.resolve_mode(mode)
         if resolved_mode in (cls.MODE_NONE, 'none'):
-            return scl_array != cls.S2_SCL_NODATA
+            return (scl_array != cls.S2_SCL_NODATA) & (scl_array != cls.S2_SCL_SATURATED)
 
         if resolved_mode in (cls.MODE_CLOUD_ONLY_ARID, 'arid', 'cloud_only'):
             m_shadow = False if mask_cloud_shadow is None else mask_cloud_shadow
@@ -220,7 +230,7 @@ class QualityMaskEngine:
         valid_max: Optional[float] = None,
         nodata: Optional[float] = None,
         external_mask: Optional[np.ndarray] = None,
-        clamp_negative: bool = True,
+        clamp_negative: bool = False,
         min_positive_epsilon: float = 0.0001,
     ) -> np.ndarray:
         """Applies valid min/max ranges, NoData, external QA mask, and safe negative reflectance clamping.

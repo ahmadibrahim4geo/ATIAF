@@ -22,7 +22,8 @@ GREEN = {
  'CIGREEN': ('Chlorophyll index green; related to total chlorophyll content in leaves and canopies based on green and NIR reflectance.', 'مؤشر الكلوروفيل الأخضر؛ يرتبط بالمحتوى الكلي للكلوروفيل في الأوراق والغطاء بناءً على انعكاس الأخضر والقريب.'),
  'CIREDEDGE': ('Chlorophyll index red-edge; sensitive to chlorophyll concentration across moderate to high canopy densities.', 'مؤشر الكلوروفيل لحافة الأحمر؛ حساس لتركيز الكلوروفيل في الكثافات النباتية المتوسطة إلى العالية.')}
 OTHER = {
- 'NDSI_SALINITY': ('Normalized difference salinity index from SWIR1 and NIR; highlights salt-affected bare soils and crusts.', 'مؤشر الفرق المعياري للملوحة من القصير الأول والقريب؛ يبرز الترب المتملحة والقشور الملحية المكشوفة.'),
+ 'NDSI_SALINITY': ('Legacy SWIR1/NIR contrast; its salinity interpretation and scientific attribution are unverified. New runs are gated pending method review; old values are not electrical conductivity.', 'تباين قديم بين القصير الأول والقريب؛ لم توثق دلالته على الملوحة أو نسبته العلمية. توقف التشغيل الجديد حتى مراجعة الطريقة، والقيم القديمة ليست توصيلًا كهربائيًا.'),
+ 'NDSI_SALINITY_FAO_V1': ('FAO Red/NIR example equals negative NDVI on the same calibrated pixels. It is a candidate salinity covariate, not a measured salt concentration or electrical conductivity; local field calibration is required.', 'صيغة الفاو للأحمر والقريب تساوي سالب NDVI على الخلايا المعايرة نفسها. هي متغير استرشادي محتمل للملوحة وليست تركيز ملح أو توصيلًا كهربائيًا مقاسًا؛ يلزم ربط محلي بقياسات حقلية.'),
  'DIRECT_RGB': ('Three calibrated scientific bands assigned to red, green and blue. Spectral colors retain continuous terrain detail; they do not identify rock classes.', 'ثلاثة باندات علمية معايرة تسند إلى الأحمر والأخضر والأزرق. تحتفظ الألوان الطيفية بتفاصيل التضاريس المستمرة ولا تحدد فئات الصخور.'),
  'RATIO_RGB': ('Three independently calculated spectral expressions displayed as RGB; ratio contrast is not a confirmed rock/mineral classification.', 'ثلاث معادلات طيفية محسوبة بصورة مستقلة تعرض بقنوات RGB؛ تباين النسب ليس تصنيفًا مؤكدًا للصخور أو المعادن.'),
  'NDWI_MCFEETERS': ('Green/NIR open-water contrast; larger values can favor open water but shadows/built surfaces can confuse it.', 'تباين الأخضر والقريب للمياه المفتوحة؛ قد ترجح القيم الأعلى المياه لكن الظلال والعمران قد يتداخلان.'),
@@ -70,7 +71,7 @@ OTHER = {
  'S2_12114': ('Sentinel-2 12-11-4 Direct RGB: assigns B12, B11 and B4 to RGB; highlights rock units and soil discrimination.', 'تركيب 12-11-4 مباشر لـ Sentinel-2: يسند B12 و B11 و B4 لقنوات RGB؛ يبرز التمييز الصخري والتربة.'),
  'ASTER_468': ('ASTER 4-6-8 Direct RGB: assigns SWIR bands B4, B6 and B8 to RGB; highlights mineral alteration zones.', 'تركيب 4-6-8 مباشر لـ ASTER: يسند باندات SWIR لقنوات RGB؛ يبرز نطاقات التحور المعدني.'),
  'ASTER_FAWAKHEIR': ('ASTER Fawakheir Ratio RGB: assigns band ratios (B2+B4)/B3N, (B5+B7)/B6, (B7+B9)/B8 to RGB; highlights hydrothermal mineralization.', 'تركيب نسب الفواخير لـ ASTER: يسند نسب الباندات لقنوات RGB؛ يبرز التمعدنات والتحورات الحرارية المائية.')}
-NORMALIZED = {'NDVI','GNDVI','NDRE1','NDRE2','NDWI_MCFEETERS','NDWI_GAO','MNDWI','NDBI','UI','NBR','NBR2','NDSI','NDSI_SALINITY','BSI','NDMI','GLI'}
+NORMALIZED = {'NDVI','GNDVI','NDRE1','NDRE2','NDWI_MCFEETERS','NDWI_GAO','MNDWI','NDBI','UI','NBR','NBR2','NDSI','NDSI_SALINITY','NDSI_SALINITY_FAO_V1','BSI','NDMI','GLI'}
 
 def describe(tool, row):
     key = row['id']

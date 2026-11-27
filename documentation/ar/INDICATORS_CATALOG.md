@@ -655,17 +655,36 @@
 [المصدر](https://www.usgs.gov/landsat-missions/landsat-surface-reflectance-derived-spectral-indices)
 
 
-### NDSI_SALINITY — مؤشر ملوحة التربة الفارق المعياري
+### NDSI_SALINITY — صيغة قديمة لمؤشر الملوحة (غير موثقة؛ غير متاحة)
 
 `(SWIR1 - NIR) / (SWIR1 + NIR)`
 
 أدوار الباندات: swir_1, nir
 
-المرجع: Major et al. (1990) / Tripathy et al. (2012), Remote sensing of soil salinity in agricultural lands
+المرجع: ATIAF legacy formula retained for old-output interpretation; primary scientific method attribution unresolved (PLAN-0021 ATF-05)
 
-[مصدر الطريقة](https://doi.org/10.1016/j.rse.2012.03.018)
+**المعنى:** تباين قديم بين القصير الأول والقريب؛ لم توثق دلالته على الملوحة أو نسبته العلمية. توقف التشغيل الجديد حتى مراجعة الطريقة، والقيم القديمة ليست توصيلًا كهربائيًا.
 
-**المعنى:** مؤشر الفرق المعياري للملوحة من القصير الأول والقريب؛ يبرز الترب المتملحة والقشور الملحية المكشوفة.
+**الوحدات:** بلا وحدة
+
+**المدى:** من −1 إلى 1 للمدخلات المعايرة غير السالبة والمقام غير الصفري؛ تُراجع الاستثناءات بالجودة
+
+**حدود التفسير:** يُفسر الناتج حسب المستشعر ومستوى المنتج والموسم والغطاء والتربة والغلاف الجوي والرطوبة والدقة. النطاقات الاسترشادية ليست معيار فئات عالميًا. يلزم تحقق محلي مستقل، وغياب البيانات وأقنعة الجودة ليست فئة غطاء أرضي.
+
+**التصنيف:** لم يثبت معيار تصنيف عالمي منطبق؛ أي فئات محلية اختيارية تحتاج مبررًا وتسجيلًا.
+
+
+### NDSI_SALINITY_FAO_V1 — مؤشر ملوحة استرشادي حسب الفاو 1 (يساوي سالب NDVI)
+
+`(Red - NIR) / (Red + NIR)`
+
+أدوار الباندات: red, nir
+
+المرجع: FAO Global Soil Partnership, GSSmap Technical Manual, Table 3.2 (Red/NIR example); no universal electrical-conductivity calibration
+
+[مصدر الطريقة](https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf)
+
+**المعنى:** صيغة الفاو للأحمر والقريب تساوي سالب NDVI على الخلايا المعايرة نفسها. هي متغير استرشادي محتمل للملوحة وليست تركيز ملح أو توصيلًا كهربائيًا مقاسًا؛ يلزم ربط محلي بقياسات حقلية.
 
 **الوحدات:** بلا وحدة
 

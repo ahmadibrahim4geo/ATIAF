@@ -199,7 +199,8 @@ class WindowedRasterEngine:
 
         # Atomic swap
         if tmp_output_path.exists():
-            tmp_output_path.replace(output_path)
+            from atiaf_core.raster.safe_io import commit_new_file
+            commit_new_file(tmp_output_path,output_path)
 
         mean_val = (sum_val / valid_count) if valid_count > 0 else None
         variance = (sum_sq_val / valid_count - (mean_val ** 2)) if valid_count > 0 and mean_val is not None else None

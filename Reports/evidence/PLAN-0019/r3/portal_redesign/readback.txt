@@ -1,0 +1,2 @@
+PASS: both portals, eight browser viewport runs, selected contrast ratios, no external runtime assets; original tool/package hashes unchanged
+{"body": 13.22, "muted": 5.51, "button": 14.36, "link": 7.63, "gated": 5.84, "dark-secondary": 9.59}

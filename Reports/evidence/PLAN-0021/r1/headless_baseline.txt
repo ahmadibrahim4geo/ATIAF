@@ -1,0 +1,44 @@
+..............................................{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+..{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+.{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+.{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+.{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+......{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+.{LOCAL_WORKSPACE}\ATIAF\atiaf_core\composites\engine.py:324: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+  transform=transform*transform.scale(width/small_width,height/small_height)
+{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+..{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+.{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+.{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+.{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\rasterio\io.py:144: NotGeoreferencedWarning: Dataset has no geotransform, gcps, or rpcs. The identity matrix will be returned.
+  rd = writer(
+..............................F.............................................................................................................
+======================================================================
+FAIL: test_no_broken_local_markdown_links (test_package_and_registries.TestRepositoryStructure.test_no_broken_local_markdown_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_package_and_registries.py", line 53, in test_no_broken_local_markdown_links
+    self.assertEqual(broken_links(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Reports\\evidence\\PLAN-0021\\r1\\journa[5497 chars].md'] != []
+
+First list contains 63 additional elements.
+First extra element 0:
+'Reports\\evidence\\PLAN-0021\\r1\\journal_derived_prior\\INDEX.md -> reports/0001.md'
+
+Diff is 6116 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 203 tests in 22.308s
+
+FAILED (failures=1)

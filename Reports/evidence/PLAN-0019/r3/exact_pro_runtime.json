@@ -1,0 +1,14 @@
+{
+  "executable": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
+  "version": "3.13.7 | packaged by Anaconda, Inc. | (main, Sep 11 2025, 16:13:29) [MSC v.1938 64 bit (AMD64)]",
+  "prefix": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3",
+  "user_site": "{LOCAL_USER}\\AppData\\Roaming\\Python\\Python313\\site-packages",
+  "user_site_enabled": true,
+  "modules": {
+    "rasterio": "{LOCAL_USER}\\AppData\\Roaming\\Python\\Python313\\site-packages\\rasterio\\__init__.py",
+    "shapely": "{LOCAL_USER}\\AppData\\Roaming\\Python\\Python313\\site-packages\\shapely\\__init__.py",
+    "pyproj": "{LOCAL_USER}\\AppData\\Roaming\\Python\\Python313\\site-packages\\pyproj\\__init__.py",
+    "numpy": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\Lib\\site-packages\\numpy\\__init__.py",
+    "arcpy": "C:\\Program Files\\ArcGIS\\Pro\\Resources\\ArcPy\\arcpy\\__init__.py"
+  }
+}

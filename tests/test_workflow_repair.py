@@ -234,7 +234,7 @@ from atiaf_core.tool_contract import TITLES
 for key in TITLES:
     tool=NativeTool.__new__(NativeTool);tool.tool_id=key
     params=tool.getParameterInfo()
-    assert any(p.name.startswith('calc_') for p in params),key
+    assert any(p.name.startswith('calc_') or p.name=='geological_preset' for p in params),key
 print('Six calculation lists remain visible without scientific libraries')
 '''
         result = subprocess.run([sys.executable, '-c', script], cwd=ROOT, capture_output=True, text=True, timeout=20)
@@ -273,7 +273,7 @@ class TestNativeDialogContractWithDouble(unittest.TestCase):
                     self.assertEqual(params[1].name, 'input_folder')
                     self.assertEqual(params[-1].name, 'output_folder')
                     checks = [p for p in params if p.name.startswith('calc_')]
-                    self.assertTrue(checks)
+                    self.assertTrue(checks or cls.tool_id=="geological_composites")
                     self.assertTrue(all(p.value is False for p in checks))
                     self.assertEqual(cls().label, title(cls.tool_id, lang))
         sys.modules.pop('atiaf_arcgis', None)

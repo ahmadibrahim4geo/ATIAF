@@ -12,7 +12,7 @@ Current support correction (PLAN-0015 r6): legacy formulas below are reference d
 
 ## 1. Physical Units & Scaling Standards
 All analytical operations in ATIAF operate strictly on true physical surface values:
-1. **Surface Reflectance ($\rho$):** Floating-point values normalized to $[0.0, 1.0]$.
+1. **Surface Reflectance ($\rho$):** Calibrated floating-point values. Landsat atmospheric correction can yield negative values (especially over water); ATIAF preserves them before each method's domain checks and never replaces them with a positive display floor.
    - Landsat Collection 2 Level-2 Surface Reflectance is scaled by:
      $$\rho = \text{DN} \times 0.0000275 - 0.2$$
    - Sentinel-2 Level-2A BOA Reflectance is scaled by:
@@ -63,6 +63,7 @@ All analytical operations in ATIAF operate strictly on true physical surface val
   $$\text{NBR} = \frac{\rho_{\text{NIR}} - \rho_{\text{SWIR2}}}{\rho_{\text{NIR}} + \rho_{\text{SWIR2}}}, \quad \text{NBR2} = \frac{\rho_{\text{SWIR1}} - \rho_{\text{SWIR2}}}{\rho_{\text{SWIR1}} + \rho_{\text{SWIR2}}}$$
 - **NDSI (Normalized Difference Snow Index):**
   $$\text{NDSI} = \frac{\rho_{\text{Green}} - \rho_{\text{SWIR1}}}{\rho_{\text{Green}} + \rho_{\text{SWIR1}}}$$
+- **NDSI_SALINITY_FAO_V1 (FAO Red/NIR salinity proxy):** $$(\rho_{\text{Red}}-\rho_{\text{NIR}})/(\rho_{\text{Red}}+\rho_{\text{NIR}}) = -\text{NDVI}$$ on the same valid inputs. Supported only for Landsat 8/9 C2 L2 SR with nonnegative operands and nonzero sum; no field salinity or electrical-conductivity calibration. The older `NDSI_SALINITY` SWIR1/NIR variant remains unavailable for new runs. [FAO GSSmap Technical Manual, Table 3.2](https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf).
 - **Tasseled Cap Transformations (TCB, TCG, TCW):** Orthogonal rotation matrices specific to Landsat 8-9 (Baig et al. 2014), Landsat 7 (Huang et al. 2002), Landsat 4-5 (Crist & Cicone 1984), and Sentinel-2 (Nedkov 2017).
 
 ---

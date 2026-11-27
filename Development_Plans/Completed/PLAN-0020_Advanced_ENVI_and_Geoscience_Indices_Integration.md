@@ -8,7 +8,7 @@
 > **تقرير الإنجاز والتسليم:** [Report 0032](../../Reports/0032_advanced_envi_indices_and_qa_mask_engine.md)  
 > **تاريخ الإنجاز:** 17 نوفمبر 2026  
 > **المصدر المباشر:** طلب المستخدم في المحادثة الحالية بتاريخ 16-17 نوفمبر 2026، متضمناً صور الفحص البصري للخلايا المفقودة ورابط استعراض مؤشرات NV5 ENVI 6.3.  
-> **المرجعيات والخطط السابقة المرتبطة:** [PLAN-0019 r2 (Completed)](../Completed/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md)، والتقرير [0031](../../Reports/0031_comprehensive_usability_geological_and_envi_integration.md).
+> **المرجعيات والخطط السابقة المرتبطة:** [PLAN-0019 r2 (Completed)](../Active/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md)، والتقرير [0031](../../Reports/0031_comprehensive_usability_geological_and_envi_integration.md).
 
 ---
 

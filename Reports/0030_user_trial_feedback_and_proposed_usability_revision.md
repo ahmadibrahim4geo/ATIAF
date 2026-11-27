@@ -2,7 +2,7 @@
 
 2026-11-16. **INSPECTED / DISCUSSED; implementation NOT RUN.** PLAN-0019 r2 proposal appended to the same Active working plan; r1 delivered status/evidence retained. Related PLAN-0015 r6 thermal UI. Branch main, HEAD1d15bad, prior dirty work preserved. Version remains1.0.4.dev0; no source algorithm, installer, live environment or old output changed.
 
-User requests discussion of actual Pro trials, shorter everyday result names with acquisition date/optional Study Area Name in every toolbox, clearer geological validation, and automatic vegetation-index computation/save/use in thermal retrieval. Clarification confirms a vegetation-index dropdown with NDVI first/default. Original messages and external screenshot references are preserved in [plan annex](../Development_Plans/Completed/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md). No duplicate root plan created; source archive/hash unchanged.
+User requests discussion of actual Pro trials, shorter everyday result names with acquisition date/optional Study Area Name in every toolbox, clearer geological validation, and automatic vegetation-index computation/save/use in thermal retrieval. Clarification confirms a vegetation-index dropdown with NDVI first/default. Original messages and external screenshot references are preserved in [plan annex](../Development_Plans/Active/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md). No duplicate root plan created; source archive/hash unchanged.
 
 ## Observed evidence and distinctions
 

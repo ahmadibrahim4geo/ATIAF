@@ -93,6 +93,8 @@ class ChangeDetectionEngine:
         results_dir.mkdir(parents=True, exist_ok=True)
         reports_dir = output_root / "Results" / "Reports"
 
+        date_tag=str(t1_date)[:10].replace("-","")+"_"+str(t2_date)[:10].replace("-","")
+
         # 2. Read T1 as reference geometry
         with rasterio.open(t1_raster_path) as ref_ds:
             ref_meta = ref_ds.meta.copy()
@@ -137,7 +139,7 @@ class ChangeDetectionEngine:
         executed_products: List[Dict[str, Any]] = []
 
         # Write Absolute Delta GeoTIFF
-        delta_file = WorkspaceManager.unique_path(results_dir / f"{change_slug}_DIFF_FULL.tif")
+        delta_file = WorkspaceManager.named_output(results_dir, "Delta_"+metric_name, t1_scene_id, is_clip=False,date_str=date_tag)
         out_profile = {
             "driver": "GTiff",
             "width": width,
@@ -154,7 +156,7 @@ class ChangeDetectionEngine:
 
         delta_clipped = None
         if aoi_geometry is not None:
-            delta_clip_file = WorkspaceManager.unique_path(results_dir / f"{change_slug}_DIFF_AOI_CLIP.tif")
+            delta_clip_file = WorkspaceManager.named_output(results_dir, "Delta_"+metric_name, t1_scene_id, is_clip=True,date_str=date_tag)
             PolygonClipEngine.clip_raster_file(
                 src_raster_path=delta_file,
                 dst_raster_path=delta_clip_file,
@@ -190,14 +192,14 @@ class ChangeDetectionEngine:
                 rel_change = np.where(denom < 1e-4, np.nan, (delta_arr / denom) * 100.0)
             rel_change[~valid_mask] = np.nan
 
-            rel_file = WorkspaceManager.unique_path(results_dir / f"{change_slug}_REL_PCT_FULL.tif")
+            rel_file = WorkspaceManager.named_output(results_dir, "Relative_"+metric_name, t1_scene_id, is_clip=False,date_str=date_tag)
             rel_nodata = np.where(np.isnan(rel_change), -9999.0, rel_change).astype(np.float32)
             with atomic_raster(rel_file, "w", **out_profile) as dst:
                 dst.write(rel_nodata, 1)
 
             rel_clipped = None
             if aoi_geometry is not None:
-                rel_clip_file = WorkspaceManager.unique_path(results_dir / f"{change_slug}_REL_PCT_AOI_CLIP.tif")
+                rel_clip_file = WorkspaceManager.named_output(results_dir, "Relative_"+metric_name, t1_scene_id, is_clip=True,date_str=date_tag)
                 PolygonClipEngine.clip_raster_file(
                     src_raster_path=rel_file,
                     dst_raster_path=rel_clip_file,
@@ -219,7 +221,7 @@ class ChangeDetectionEngine:
         # 7. Burn Severity Classification (if metric is NBR)
         if metric_name.upper() == "NBR" and classify_severity:
             burn_arr = cls.classify_burn_severity(delta_arr)
-            burn_file = WorkspaceManager.unique_path(results_dir / f"{change_slug}_BURN_SEVERITY_FULL.tif")
+            burn_file = WorkspaceManager.named_output(results_dir, "Burn_Severity", t1_scene_id, is_clip=False,date_str=date_tag)
             burn_profile = out_profile.copy()
             burn_profile.update({"dtype": "uint8", "nodata": 0})
 
@@ -228,7 +230,7 @@ class ChangeDetectionEngine:
 
             burn_clipped = None
             if aoi_geometry is not None:
-                burn_clip_file = WorkspaceManager.unique_path(results_dir / f"{change_slug}_BURN_SEVERITY_AOI_CLIP.tif")
+                burn_clip_file = WorkspaceManager.named_output(results_dir, "Burn_Severity", t1_scene_id, is_clip=True,date_str=date_tag)
                 PolygonClipEngine.clip_raster_file(
                     src_raster_path=burn_file,
                     dst_raster_path=burn_clip_file,

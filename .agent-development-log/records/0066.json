@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "sequence": 66,
+  "timestamp_utc": "2026-11-27T10:36:20+00:00",
+  "kind": "verification",
+  "status": "in_progress",
+  "summary": "PLAN-0021 r2 README and portal preflight verified for direct-main publication",
+  "details": "EN/AR README and indexes updated; 212 headless and 12 native QGIS checks pass; structure passes. Browser endpoint unavailable at four viewports; Pro import remains unavailable. Staged scan excludes imagery, local outputs, packages and added personal paths. Remote main matched local base 234dd61 before push.",
+  "references": [
+    65
+  ],
+  "task_id": "PLAN-0021",
+  "plan_revision": "r2",
+  "changed_files": [
+    "Reports/0040_scientific_readme_index_and_main_publication.md",
+    "Development_Plans/INDEX.md",
+    "Reports/INDEX.md"
+  ],
+  "tests": [
+    "212 headless; 12 QGIS native; structure PASS; browser FAILED endpoint"
+  ],
+  "test_result": "passed",
+  "commit": "",
+  "previous_hash": "3d75750e6c477acb5d5a9916dff2451b9f82d33c079a3d6922e9c03582cc16f9",
+  "hash": "0a22556e3188e976aa679a0af5eb3b7a33980c90b5f6068164d72ecef3558952"
+}

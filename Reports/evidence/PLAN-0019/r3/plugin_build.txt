@@ -1,0 +1,1 @@
+{LOCAL_WORKSPACE}\ATIAF\QGIS Tools\Distribution\ATIAF-QGIS-1.0.6.dev0.zip

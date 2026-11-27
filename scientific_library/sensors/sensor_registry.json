@@ -2,6 +2,7 @@
   "schema_version": "0.1",
   "status": "candidate_planning_only",
   "composites_support_reference": "scientific_library/composites/support.json",
+  "method_runtime_support_reference": "scientific_library/runtime_support.json",
   "sensors": [
     {
       "id": "LANDSAT_MSS_1_3",

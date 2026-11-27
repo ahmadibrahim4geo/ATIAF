@@ -1,0 +1,15 @@
+{
+  "status": "verified",
+  "scope": "README/portal documentation only; scientific/native plan remains partial",
+  "readback": {
+    "README.md": "pass",
+    "README.ar.md": "pass",
+    "index.html": "pass",
+    "documentation/index.html": "pass"
+  },
+  "runtime_source_unchanged": true,
+  "existing_package_hashes_unchanged": true,
+  "publication": "Not performed; owner approval AND separate explicit publish-to-main instruction required",
+  "browser": "Existing offline desktop/mobile EN/AR portal check exit0; browser.txt",
+  "structure": "Existing local file/JSON/link validation exit0; structure.txt"
+}

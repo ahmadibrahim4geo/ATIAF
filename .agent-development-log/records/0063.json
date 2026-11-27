@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "sequence": 63,
+  "timestamp_utc": "2026-11-27T09:50:18+00:00",
+  "kind": "implementation",
+  "status": "in_progress",
+  "summary": "PLAN-0021 bounded QA, FAO proxy, NDVI and fingerprint remediation",
+  "details": "Report 0039 documents RED/GREEN QA, salinity and NDVI tests, conservative defaults, versioned FAO Red/NIR method, full real Landsat 9 numeric oracle, QGIS native fixture, partial acceptance and remaining Pro/field/sensor blockers. Original images and prior outputs preserved. No publication.",
+  "references": [
+    61,
+    62
+  ],
+  "task_id": "PLAN-0021",
+  "plan_revision": "r1",
+  "changed_files": [
+    "Reports/0039_qa_salinity_and_ndvi_scientific_remediation.md",
+    "atiaf_core/raster/masks.py",
+    "atiaf_core/indices/registry.py",
+    "atiaf_core/workflow.py"
+  ],
+  "tests": [
+    "python -m unittest discover tests: 212 OK; QGIS provider native: 12 OK; full L9 oracle: zero mask/numeric disagreements; Pro arcpy import stalled; browser endpoint failed"
+  ],
+  "test_result": "passed",
+  "commit": "",
+  "previous_hash": "933c98d1fb8c0194d9655f259cd352e626616669f6779450b41c25683e3de1bc",
+  "hash": "511a16c93c9f39bd8b7e4b07c2b2b7f97c8cfc717eff3e82e1987f95352bb5c0"
+}

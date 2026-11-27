@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "request_id": "ATIAF-SCIENTIFIC-TECHNICAL-AUDIT-20261127",
+  "task_id": "PLAN-0021",
+  "revision": "r1",
+  "overall_status": "partial",
+  "review_mode": "SELF_REVIEW",
+  "criteria": [
+    {
+      "id": "AC01",
+      "statement": "إعادة إنتاج العيوب المؤكدة، أو بيان موثق لسبب عدم إعادة الإنتاج في النسخة الحالية.",
+      "status": "partial",
+      "reason": "Confirmed defects reproduced; other ATF issues remain under audit.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/0038_scientific_audit_baseline_and_reproduction.md",
+          "observed": "Source defects and baseline recorded",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC02",
+      "statement": "معالجة ATF-01 إلى ATF-07 وفق المراجع العلمية وسياسات بيانات موثقة، لا بالتحايل البصري.",
+      "status": "partial",
+      "reason": "QA and salinity corrections are bounded; other ATF-01–07 checks remain.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/qa_red.txt",
+          "observed": "QA hard-invalid defects reproduced before correction",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC03",
+      "statement": "عدم وجود تغيير صامت للمدخلات العلمية أو إعادة صلاحية Fill/NoData غير صالح.",
+      "status": "partial",
+      "reason": "Synthetic and L9 checks cover selected inputs, not every engine/sensor.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/real_qa_comparison.json",
+          "observed": "L8/L9 QA coverage and bit-oracle readback",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC04",
+      "statement": "استخراج معاملات الحرارة من المنتج الصحيح أو مدخلات موثقة، وفصل الرسمي والتقريبي والمصحح.",
+      "status": "partial",
+      "reason": "FAO proxy is versioned and numerically verified; thermal and field checks remain.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/fao_real_readback.json",
+          "observed": "L9 full-raster FAO numeric and mask parity",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC05",
+      "statement": "توافق المعادلات المنفذة مع سجلها العلمي وتوثيقها باللغتين.",
+      "status": "partial",
+      "reason": "EN/AR salinity descriptions corrected; full formula catalog audit remains.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/scientific_methods_initial_matrix.csv",
+          "observed": "Initial method formulas/statuses recorded",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC06",
+      "statement": "توحيد NDVI الأساسي وتوثيق أقنعة النموذج الحراري منفصلة.",
+      "status": "partial",
+      "reason": "Base NDVI shares formula; full Tool01/Tool02 real QA parity and external-input checks remain.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/ndvi_green.txt",
+          "observed": "Shared base NDVI edge fixture passed",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC07",
+      "statement": "معالجة حالات الفشل بدون إخفاء، وتحديث البصمات بما يؤثر في النتائج.",
+      "status": "partial",
+      "reason": "Selected failures and index fingerprint verified; other engines/recovery checks remain.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/fingerprint_green.txt",
+          "observed": "QA policy fingerprint distinction passed",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC08",
+      "statement": "اجتياز اختبارات regression الحالية والجديدة أو توثيق الفشل/العوائق؛ لا يكفي رقم الاختبارات وحده.",
+      "status": "partial",
+      "reason": "212 headless and 12 QGIS native checks pass; missing scientific/native scenarios remain.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/headless_fao_final.txt",
+          "observed": "212 headless tests passed",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC09",
+      "statement": "إثبات تطابق النتائج بين Pro/QGIS داخل النطاق المختبر؛ إظهار القيود عند غياب مضيف.",
+      "status": "partial",
+      "reason": "QGIS native fixture passes; ArcPy import stalled, and full cross-host real parity remains.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/native_qgis_fao.txt",
+          "observed": "12 QGIS native fixture tests passed; Pro unavailable",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC10",
+      "statement": "مصفوفة دعم محدثة، وعدم ترقية ASTER/Sentinel/غيرهما إلى verified بلا دليل فعلي.",
+      "status": "partial",
+      "reason": "Initial support matrix is bounded to tested Landsat cases; other sensors lack real data.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/support_matrix_initial.csv",
+          "observed": "Bounded sensor/product/method/host statuses",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC11",
+      "statement": "فصل البيانات الصناعية عن الحقيقية والـ native وعن التحقق الميداني في كل ادعاء.",
+      "status": "partial",
+      "reason": "Synthetic, real numeric and native fixture evidence are separated; field proof absent.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/fao_real_readback.json",
+          "observed": "Real L9 arithmetic readback distinct from field truth",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC12",
+      "statement": "الحفاظ على الوظائف السليمة والهوية واللغتين والمخرجات السابقة والمصادر الأصلية.",
+      "status": "partial",
+      "reason": "Source/output preservation checked for this phase; full seven-tool regression and clean install remain.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/headless_fao_final.txt",
+          "observed": "Existing and new headless regressions passed",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    },
+    {
+      "id": "AC13",
+      "statement": "توثيق جميع التغييرات والقرارات والمعاملات والمراجع وحالات القبول؛ لا نشر دون تفويض.",
+      "status": "partial",
+      "reason": "Reports/docs/registries updated for this phase; method catalog and release gates remain open.",
+      "evidence": [
+        {
+          "type": "artifact_readback",
+          "reference": "Reports/evidence/PLAN-0021/r1/structure_fao.txt",
+          "observed": "Bilingual package structure checked",
+          "result": "pass",
+          "revision": "r1"
+        }
+      ]
+    }
+  ]
+}

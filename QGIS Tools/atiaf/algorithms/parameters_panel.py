@@ -5,7 +5,7 @@ Depends on the separately installed QGIS Processing GUI; no host source is bundl
 from processing.gui.ParametersPanel import ParametersPanel
 from qgis.PyQt.QtWidgets import QGroupBox, QVBoxLayout
 from qgis.PyQt.QtCore import Qt
-from atiaf_core.ui_schema import fields, ui_rows, group_name
+from atiaf_core.ui_schema import fields, ui_rows, group_name, condition_keys
 
 
 class ATIAFParametersPanel(ParametersPanel):
@@ -19,7 +19,7 @@ class ATIAFParametersPanel(ParametersPanel):
         super().__init__(parent, alg)
         if self._language == 'ar':
             self.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
-        for name in {s['when'] for s in self._specs.values() if s['when']}:
+        for name in {k for s in self._specs.values() for k in condition_keys(s['when'])}:
             wrapper = self.wrappers[name]
             signal = getattr(wrapper, 'widgetValueHasChanged', None)
             if signal is not None:
@@ -27,11 +27,6 @@ class ATIAFParametersPanel(ParametersPanel):
             elif hasattr(wrapper, 'widget'):
                 wrapper.widget.toggled.connect(self.refresh_visibility)
         self.refresh_visibility()
-        if alg.tool_id == 'geological_composites':
-            from qgis.PyQt.QtWidgets import QPushButton
-            self._preview_button = QPushButton('معاينة RGB قبل وبعد' if self._language == 'ar' else 'Preview RGB before / after',self)
-            self._preview_button.clicked.connect(self.preview_composite)
-            super().addParameterWidget(alg.parameterDefinition('preview_only'),self._preview_button,0)
 
     def preview_composite(self):
         """Bounded source sampling runs on a native background task; widgets stay on UI thread."""
@@ -121,15 +116,18 @@ class ATIAFParametersPanel(ParametersPanel):
     def refresh_visibility(self, *unused):
         for name, spec in self._specs.items():
             visible = True
-            if spec['when']:
-                wrapper = self.wrappers[spec['when']]
-                value = wrapper.parameterValue() if hasattr(wrapper, 'parameterValue') else wrapper.value()
-                visible = bool(value)
+            for key in condition_keys(spec['when']):
+                wrapper=self.wrappers[key]
+                value=wrapper.parameterValue() if hasattr(wrapper,'parameterValue') else wrapper.value()
+                visible = visible and bool(value)
             for mapping in (self._field_widgets, self._field_labels):
                 if name in mapping:
                     mapping[name].setVisible(visible)
-        for category in ('Manual', 'Retrieval'):
+        for category,parents in {'Manual':('manual_mode',),'Retrieval':('ndvi_assisted',),
+                                 'ThermalAdvanced':('ndvi_assisted','thermal_advanced')}.items():
             if category in self._group_boxes:
-                parent = 'manual_mode' if category == 'Manual' else 'ndvi_assisted'
-                wrapper = self.wrappers[parent]
-                self._group_boxes[category].setVisible(bool(wrapper.parameterValue() if hasattr(wrapper, 'parameterValue') else wrapper.value()))
+                visible=True
+                for parent in parents:
+                    wrapper=self.wrappers[parent]
+                    visible = visible and bool(wrapper.parameterValue() if hasattr(wrapper,'parameterValue') else wrapper.value())
+                self._group_boxes[category].setVisible(visible)

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "sequence": 65,
+  "timestamp_utc": "2026-11-27T10:33:44+00:00",
+  "kind": "revision",
+  "status": "approved",
+  "summary": "PLAN-0021 r2 direct-main publication authorized",
+  "details": "Owner explicitly requested updated report, README and indexes describing verified fixes, and direct push to main. This supersedes the earlier publication hold only; all 13 scientific criteria remain partial.",
+  "references": [
+    64
+  ],
+  "task_id": "PLAN-0021",
+  "plan_revision": "r2",
+  "changed_files": [
+    "README.md",
+    "README.ar.md",
+    "documentation/site_template.html",
+    "Reports/0040_scientific_readme_index_and_main_publication.md"
+  ],
+  "tests": [],
+  "test_result": "not_run",
+  "commit": "",
+  "previous_hash": "9ea86a157051e2bcecb87908163a92c411dd22e2fd37f0a35dc2afe17dc9f622",
+  "hash": "3d75750e6c477acb5d5a9916dff2451b9f82d33c079a3d6922e9c03582cc16f9"
+}

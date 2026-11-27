@@ -13,7 +13,8 @@ GROUPS = {
     'Calculations': ('Calculations', 'الحسابات'),
     'Temperature': ('Surface temperature', 'درجة حرارة السطح'),
     'Manual': ('Manual band mapping', 'تعيين الباندات يدويًا'),
-    'Retrieval': ('NDVI-assisted thermal retrieval', 'اشتقاق الحرارة بمساعدة NDVI'),
+    'Retrieval': ('Local atmospheric inputs', 'مدخلات الغلاف الجوي المحلية'),
+    'ThermalAdvanced': ('Advanced thermal inputs (optional overrides)', 'مدخلات حرارية متقدمة (تجاوزات اختيارية)'),
     'Classification': ('Optional local classification', 'التصنيف المحلي الاختياري'),
     'Composites': ('RGB composition methods', 'طرق التراكيب اللونية'),
     'CompositeSettings': ('RGB channels and presets', 'قنوات RGB والتركيبات المحفوظة'),
@@ -39,7 +40,7 @@ def ui_rows(tool):
     if tool == 'surface_temperature':
         return [dict(id='LST', en='Land surface temperature', ar='درجة حرارة سطح الأرض', category='Temperature')]
     if tool == 'geological_composites':
-        return [r for r in CATALOG[tool] if r['id'] in ('DIRECT_RGB', 'RATIO_RGB')]
+        return []  # One ready-made recipe selector; no scientific-mode checkboxes.
     return CATALOG[tool]
 
 def fields(tool):
@@ -52,41 +53,9 @@ def fields(tool):
         from atiaf_core.composites.registry import PRESETS
         def field(name,kind,en,ar,default=None,choices=None,group='CompositeSettings',when=None):
             add(name,kind,en,ar,default,choices,group,when)
-        field('direct_preset','enum','Direct RGB preset','التركيب المباشر المحفوظ','AUTO',
-            [('AUTO','Sensor default','افتراضي حسب المستشعر')]+[(p['id'],p['en'],p['ar']) for p in PRESETS if p['method']=='DIRECT_RGB'])
-        field('ratio_preset','enum','Ratio RGB preset','تركيب النسب المحفوظ','AUTO',
-            [('AUTO','Sensor default','افتراضي حسب المستشعر')]+[(p['id'],p['en'],p['ar']) for p in PRESETS if p['method']=='RATIO_RGB'])
-        field('direct_channels','str','Manual direct R;G;B (e.g. B7;B5;B3)','الباندات المباشرة للقنوات R;G;B (مثل B7;B5;B3)')
-        field('ratio_channels','str','Custom ratio R;G;B expressions','معادلات النسب المخصصة للقنوات R;G;B')
-        field('custom_source','str','Custom preset reference / local justification','مرجع التركيب المخصص أو مبرره المحلي')
-        field('preset_file','file','Import saved composite preset JSON (optional)','استيراد تركيب محفوظ بصيغة JSON (اختياري)')
-        field('restore_preset_display','bool','Restore saved display bounds and settings','استعادة حدود العرض وإعداداته المحفوظة',False)
-        field('allow_experimental','bool','Allow clearly labeled experimental presets','السماح بالتركيبات الموسومة تجريبية',False)
-        field('allow_toa','bool','Allow calibrated TOA (no atmospheric correction)','السماح بانعكاس TOA المعاير (دون تصحيح جوي)',False)
-        field('ratio_epsilon','float','Minimum absolute ratio denominator','أصغر قيمة مطلقة لمقام النسبة',1e-8)
-        field('display_mode','enum','Color enhancement','تحسين العرض اللوني','balanced',[
-            ('quiet','Quiet','هادئ'),('balanced','Balanced','متوازن'),('enhanced','Enhanced','قوي'),('custom','Custom','مخصص')],group='Display')
-        field('display_clip','float','Custom percent clip per tail','نسبة القص المخصصة لكل طرف',2.,group='Display')
-        field('stretch_method','enum','Display stretch method','طريقة تمديد العرض','percentile',[
-            ('percentile','Percentile','المئينات'),('linear','Linear minimum to maximum','خطي من الأدنى إلى الأعلى'),
-            ('stddev','Mean plus/minus standard deviations','المتوسط وعدد الانحرافات المعيارية')],group='Display')
-        field('display_stddev','float','Standard deviation multiplier','عدد الانحرافات المعيارية',2.,group='Display')
-        field('display_gamma','float','Custom gamma','جاما المخصصة',1.,group='Display')
-        field('display_saturation','float','Custom saturation (0 to 3)','التشبع المخصص (من 0 إلى 3)',1.,group='Display')
-        field('display_limits','str','Fixed Rmin,Rmax,Gmin,Gmax,Bmin,Bmax (optional)','حدود ثابتة Rmin,Rmax,Gmin,Gmax,Bmin,Bmax (اختياري)',group='Display')
-        field('save_display','bool','Save separate display RGB GeoTIFF','حفظ GeoTIFF منفصل للعرض الملون',True,group='Display')
-        field('save_intermediates','bool','Save individual analytical channels in Work','حفظ القنوات التحليلية منفردة في Work',False,group='Display')
-        field('preview_only','bool','Temporary before/after preview only (no final rasters)','معاينة مؤقتة قبل وبعد فقط (دون راستر نهائي)',False,group='Display')
-        field('stack_mode','bool','Use an explicitly mapped multiband raster','استخدام راستر متعدد الباندات بتعيين صريح',False,group=None)
-        for name,en,ar in [('stack_raster','Multiband raster','الراستر متعدد الباندات'),
-            ('stack_band_ids','Scientific IDs in file order, comma-separated','معرفات الباندات العلمية بترتيب الملف وبفواصل'),
-            ('stack_scales','Explicit scale(s), comma-separated','معاملات القياس الصريحة مفصولة بفواصل'),
-            ('stack_offsets','Explicit offset(s), comma-separated','الإزاحات الصريحة مفصولة بفواصل'),
-            ('stack_date','Acquisition date (YYYY-MM-DD)','تاريخ الالتقاط (YYYY-MM-DD)'),
-            ('stack_provenance','Calibration / sensor / product provenance','توثيق المعايرة والمستشعر ومستوى المنتج')]:
-            field(name,'file' if name=='stack_raster' else 'str',en,ar,group='Stack',when='stack_mode')
-        field('stack_level','enum','Physical reflectance level','مستوى الانعكاس الفيزيائي','surface_reflectance',[
-            ('surface_reflectance','Surface reflectance','انعكاسية سطحية'),('toa_reflectance','TOA reflectance','انعكاسية أعلى الغلاف الجوي')],group='Stack',when='stack_mode')
+        field('geological_preset','enum','Geological composition','التركيب الجيولوجي','AUTO',
+            [('AUTO','Automatic reviewed sensor recipe','وصفة المستشعر المراجعة تلقائيًا')]+
+            [(p['id'],p['en'],p['ar']) for p in PRESETS])
         return result
     add('manual_mode', 'bool', 'Assign available bands manually', 'تعيين الباندات المتاحة يدويًا', False, group=None, when=None)
     add('expert_mapping', 'file', 'Import saved mapping JSON (optional)', 'استيراد تعيين محفوظ بصيغة JSON (اختياري)')
@@ -105,10 +74,13 @@ def fields(tool):
             [('Celsius', 'Celsius', 'مئوية'), ('Kelvin', 'Kelvin', 'كلفن')], 'Temperature', None)
         add('ndvi_assisted', 'bool', 'Derive LST using NDVI emissivity and local atmospheric inputs',
             'اشتقاق الحرارة بانبعاثية NDVI ومدخلات غلاف جوي محلية', False, group='Temperature', when=None)
-        add('ndvi_file', 'file', 'Existing NDVI raster (optional; otherwise compute red/NIR)',
-            'ملف NDVI موجود (اختياري؛ وإلا يحسب من الأحمر والقريب)', group='Retrieval', when='ndvi_assisted')
+        add('vegetation_index','enum','Vegetation index used for emissivity','المؤشر النباتي المستخدم للانبعاثية','NDVI',
+            [('NDVI','NDVI (supported emissivity input)','NDVI (مدخل الانبعاثية المدعوم)')],group='Temperature',when='ndvi_assisted')
+        add('thermal_advanced','bool','Show advanced thermal inputs','إظهار المدخلات الحرارية المتقدمة',False,group='Temperature',when='ndvi_assisted')
+        add('ndvi_file' , 'file', 'Existing NDVI raster (optional; otherwise compute red/NIR)',
+            'ملف NDVI موجود (اختياري؛ وإلا يحسب من الأحمر والقريب)', group='ThermalAdvanced', when='ndvi_assisted&thermal_advanced')
         add('radiance_file', 'file', 'Calibrated at-sensor thermal radiance raster',
-            'راستر الإشعاع الحراري المعاير عند المستشعر', group='Retrieval', when='ndvi_assisted')
+            'راستر الإشعاع الحراري المعاير عند المستشعر', group='ThermalAdvanced', when='ndvi_assisted&thermal_advanced')
         for name, en, ar in [
             ('planck_k1', 'Band Planck K1 (radiance units)', 'ثابت الباند K1 (بوحدات الإشعاع)'),
             ('planck_k2', 'Band Planck K2 (Kelvin)', 'ثابت الباند K2 (كلفن)'),
@@ -119,7 +91,9 @@ def fields(tool):
             ('ndvi_vegetation', 'Full-vegetation NDVI threshold', 'حد NDVI للنبات الكامل'),
             ('emissivity_soil', 'Band soil emissivity (0 < epsilon <= 1)', 'انبعاثية التربة للباند (أكبر من صفر وحتى 1)'),
             ('emissivity_vegetation', 'Band vegetation emissivity (0 < epsilon <= 1)', 'انبعاثية النبات للباند (أكبر من صفر وحتى 1)')]:
-            add(name, 'float', en, ar, group='Retrieval', when='ndvi_assisted')
+            advanced=name not in ('transmittance','upwelling','downwelling')
+            add(name, 'float', en, ar, group='ThermalAdvanced' if advanced else 'Retrieval',
+                when='ndvi_assisted&thermal_advanced' if advanced else 'ndvi_assisted')
         add('retrieval_provenance', 'str', 'Thermal, NDVI, atmospheric and emissivity sources / assumptions',
             'مصادر وافتراضات الحرارة وNDVI والغلاف الجوي والانبعاثية', group='Retrieval', when='ndvi_assisted')
     if tool in ('spectral_indices', 'geological_analysis'):
@@ -136,3 +110,11 @@ def fields(tool):
 
 def selected_ui(tool, values):
     return [r['id'] for r in ui_rows(tool) if values.get('calc_' + r['id'])]
+
+
+def condition_keys(condition):
+    return condition.split('&') if condition else []
+
+
+def field_active(spec, values):
+    return all(bool(values.get(k)) for k in condition_keys(spec.get('when')))

@@ -1,0 +1,9 @@
+Processing .\.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: atiaf
+  Building wheel for atiaf (pyproject.toml): started
+  Building wheel for atiaf (pyproject.toml): finished with status 'done'
+  Created wheel for atiaf: filename=atiaf-1.0.6.dev0-py3-none-any.whl size=154994 sha256=ea6a38985221b2df23b75194de284e06d46b389abfd6ea602c25b9724ecd536f
+  Stored in directory: {LOCAL_USER}\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{1941f8c3-b809-431d-8b00-6c02aa659fe5}\Temp\pip-ephem-wheel-cache-6oot0fck\wheels\ea\41\89\9f67314dc718a4588f6216f65c0a689f939815c6636204dbdb
+Successfully built atiaf

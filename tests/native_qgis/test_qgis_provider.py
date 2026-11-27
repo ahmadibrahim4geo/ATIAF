@@ -192,6 +192,23 @@ END_GROUP = L1_METADATA_FILE
         index_reports = list(self.output_dir.rglob("index.html"))
         self.assertTrue(len(index_reports) > 0, "Results/Reports/index.html was not created")
 
+    def test_12_fao_salinity_proxy_native_formula_and_raster(self):
+        """The versioned FAO Red/NIR method is reachable through the real provider."""
+        alg = SpectralIndicesAlgorithm()
+        alg.language = 'en'
+        alg.initAlgorithm()
+        self.assertIn('NDSI_SALINITY_FAO_V1', alg.index_keys)
+        result = alg.processAlgorithm({
+            'INPUT_FOLDER': str(self.scene_dir),
+            'APPLY_QA': True,
+            'calc_NDSI_SALINITY_FAO_V1': True,
+            'OUTPUT_FOLDER': str(self.output_dir),
+        }, QgsProcessingContext(), QgsProcessingFeedback())
+        raster = Path(result['OUTPUT_RASTERS'][0])
+        self.assertTrue(QgsRasterLayer(str(raster), 'FAO_proxy').isValid())
+        with rasterio.open(raster) as ds:
+            self.assertAlmostEqual(float(ds.read(1)[2, 2]), -2.0 / 3.0, places=3)
+
     def test_04_enforce_decision_d007_crs_rejection(self):
         """Verifies that passing unprojected geographic CRS (EPSG:4326) raises QgsProcessingException."""
         alg = SpectralIndicesAlgorithm()
@@ -354,7 +371,7 @@ END_GROUP = L1_METADATA_FILE
         from atiaf.algorithms.surface_temperature import SurfaceTemperatureAlgorithm
         fixture=ConsolidatedChanges(); fixture.setUp()
         try:
-            options,expected=fixture.thermal()
+            options,expected=fixture.thermal();options["thermal_advanced"]=True
             alg=SurfaceTemperatureAlgorithm(); alg.language='en'; alg.initAlgorithm()
             params=dict(INPUT_FOLDER=str(fixture.scene),calc_LST=True,temperature_unit=1,**options)
             result=alg.processAlgorithm(params,QgsProcessingContext(),QgsProcessingFeedback())

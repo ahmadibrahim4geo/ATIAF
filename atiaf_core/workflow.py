@@ -87,12 +87,23 @@ def discover(folder, sensor='AUTO', expert_mapping=None, manual_options=None):
     return scenes
 
 
-def unavailable_reason(tool, calculation, scene, options=None):
+def unavailable_reason(tool, calculation, scene, options=None, language='en'):
     from atiaf_core.discovery.models import BandRole
     rows = {row['id']: row for row in CATALOG[tool]}
     if calculation not in rows:
         return 'Unknown calculation ID'
+    if tool == 'spectral_indices' and calculation == 'NDSI_SALINITY':
+        return ('unverified formula: this legacy SWIR1/NIR variant conflicts with the prior report and published NDSI salinity definitions; existing outputs are preserved, new runs are gated pending method review'
+                if language != 'ar' else
+                'معادلة غير موثقة: صيغة القصير الأول/القريب القديمة تختلف عن التقرير السابق وتعريفات منشورة لمؤشر الملوحة؛ تُحفظ النتائج القديمة ويوقف التشغيل الجديد حتى مراجعة الطريقة')
     m = scene.metadata
+    if tool == 'spectral_indices' and calculation == 'NDSI_SALINITY_FAO_V1':
+        if (m.platform.upper().replace(' ', '_') not in ('LANDSAT_8', 'LANDSAT_9') or
+                m.collection != '02' or m.product_level.value != 'L2_SR' or
+                m.radiometric_unit != 'surface_reflectance'):
+            return ('FAO Red/NIR proxy is currently limited to Landsat 8/9 Collection 2 Level-2 surface reflectance; other products need separate validation'
+                    if language != 'ar' else
+                    'تقتصر صيغة الفاو الاسترشادية للأحمر والقريب حاليًا على انعكاس السطح Landsat 8/9 Collection 2 Level-2؛ تتطلب المنتجات الأخرى تحققًا مستقلًا')
     if m.sensor_family.value in ('Sentinel-1', 'ALOS PALSAR'):
         return 'Radar cannot be processed with optical/thermal equations'
     if tool == 'surface_temperature' and calculation in ('LST', 'LST_CELSIUS', 'LST_KELVIN') and (options or {}).get('ndvi_assisted'):
@@ -111,15 +122,14 @@ def unavailable_reason(tool, calculation, scene, options=None):
                 'EMISSIVITY_NDVI': 'Emissivity method and scene-wide thresholds require review'}[calculation]
     if tool == 'temporal_change':
         return unavailable_reason('surface_temperature' if calculation == 'LST' else 'spectral_indices',
-                                  'LST_CELSIUS' if calculation == 'LST' else calculation, scene)
+                                  'LST_CELSIUS' if calculation == 'LST' else calculation, scene, language=language)
     thermal = tool in ('surface_temperature', 'thermal_urban')
     if thermal:
         band = scene.bands.get(BandRole.THERMAL_1)
         if not band or not band.file_path.is_file():
             return 'Thermal infrared band is required; optical-only imagery cannot provide LST'
-        if band.unit != 'Kelvin' and m.product_level.value not in ('L2_SR', 'L2_ST', 'AST_08'):
-            if not (options or {}).get('allow_toa') and not (options or {}).get('ndvi_assisted'):
-                return 'Official L2 surface temperature product required; for legacy L1 imagery enable allow_toa or ndvi_assisted for calibrated thermal retrieval'
+        if band.unit != 'Kelvin' or m.product_level.value not in ('L2_SR','L2_ST','AST_08'):
+            return 'Official surface temperature band in Kelvin is required; choose NDVI-assisted retrieval with its required local inputs for calibrated L1 thermal data'
     if tool == 'environmental_drought':
         if m.platform.upper().replace(' ', '_') not in ('LANDSAT_4', 'LANDSAT_5', 'LANDSAT_7'):
             return 'Current albedo coefficients are restricted to Landsat TM/ETM+; other sensors require review'
@@ -145,7 +155,7 @@ def unavailable_reason(tool, calculation, scene, options=None):
     return ''
 
 
-def preflight(tool, scenes, selected, apply_qa=True, mosaic=False, output_crs=None, options=None):
+def preflight(tool, scenes, selected, apply_qa=True, mosaic=False, output_crs=None, options=None, language='en'):
     import rasterio
     import numpy as np
     from pyproj import CRS
@@ -163,7 +173,7 @@ def preflight(tool, scenes, selected, apply_qa=True, mosaic=False, output_crs=No
         if not re.fullmatch(r'[\w.-]{1,160}', scene.metadata.scene_id, re.ASCII) or '..' in scene.metadata.scene_id:
             raise ValueError('Scene ID contains unsafe filename characters')
         for calc in selected:
-            reason = unavailable_reason(tool, calc, scene, options)
+            reason = unavailable_reason(tool, calc, scene, options, language=language)
             if reason:
                 raise ValueError(f'{scene.metadata.scene_id} / {calc}: {reason}')
         if apply_qa:
@@ -227,7 +237,7 @@ def run_tool(tool, input_folder, selected, sensor='AUTO', expert_mapping=None, a
     if aoi_geometry is not None:
         options['aoi_geometry'] = True
     scenes = discover(folder, sensor, expert_mapping, manual_options=options)
-    preflight(tool, scenes, selected, apply_qa, mosaic, output_crs, options)
+    preflight(tool, scenes, selected, apply_qa, mosaic, output_crs, options, language=language)
     if aoi_geometry is not None and (not aoi_crs or aoi_geometry.is_empty or not aoi_geometry.is_valid or aoi_geometry.geom_type not in ('Polygon', 'MultiPolygon')):
         raise ValueError('AOI requires valid, nonempty polygon geometry and a known source CRS')
     destination = Path(output_folder).resolve() if output_folder else None
@@ -240,7 +250,7 @@ def run_tool(tool, input_folder, selected, sensor='AUTO', expert_mapping=None, a
         if not second_folder:
             raise ValueError('Select the second epoch folder')
         epochs = discover(second_folder, sensor, expert_mapping)
-        preflight(tool, epochs, selected, apply_qa, mosaic, output_crs)
+        preflight(tool, epochs, selected, apply_qa, mosaic, output_crs, language=language)
         if len(scenes) != 1 or len(epochs) != 1:
             raise ValueError('Temporal comparison currently requires one scene per epoch; parent mosaics are gated')
         a, b = scenes[0].metadata, epochs[0].metadata
@@ -254,8 +264,8 @@ def run_tool(tool, input_folder, selected, sensor='AUTO', expert_mapping=None, a
             raise InterruptedError('ATIAF run canceled; already saved outputs are preserved')
         progress(scene.metadata.scene_id)
         token = RUN_OPTIONS.set(dict(output_crs=output_crs, source_scene=scene.to_dict(),
-                                     quality_masks=scene.quality_masks if apply_qa else {},
-                                     qa_mask_mode=options.get('qa_mask_mode', 'Cloud_Only_Arid') if apply_qa else 'None',
+                                     quality_masks=scene.quality_masks,
+                                     qa_mask_mode=options.get('qa_mask_mode', 'Full_Strict') if apply_qa else 'None',
                                      sensor_family=scene.metadata.sensor_family.value, selected=list(selected), language=language,
                                      user_options=options, study_area_name=options.get('study_area_name'),
                                      canceled=canceled, scientific_definitions=[r for r in CATALOG[tool] if r['id'] in selected]))

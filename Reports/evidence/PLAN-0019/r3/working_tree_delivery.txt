@@ -1,0 +1,74 @@
+ M "ArcGIS Pro Tools/atiaf_arcgis.py"
+ M CHANGELOG.md
+ D Development_Plans/Completed/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md
+ M Development_Plans/Completed/PLAN-0020_Advanced_ENVI_and_Geoscience_Indices_Integration.md
+ M Development_Plans/INDEX.md
+ M PROJECT_STATE.md
+ M "QGIS Tools/Distribution/README.md"
+ M "QGIS Tools/atiaf/algorithms/common.py"
+ M "QGIS Tools/atiaf/algorithms/parameters_panel.py"
+ M "QGIS Tools/atiaf/metadata.txt"
+ M README.ar.md
+ M README.md
+ M Reports/0029_legacy_imagery_audit_fixes_and_validation.md
+ M Reports/0030_user_trial_feedback_and_proposed_usability_revision.md
+ M Reports/INDEX.md
+ M atiaf_core/__init__.py
+ M atiaf_core/composites/engine.py
+ M atiaf_core/environment/engine.py
+ M atiaf_core/geology/engine.py
+ M atiaf_core/indices/engine.py
+ M atiaf_core/raster/masks.py
+ M atiaf_core/raster/safe_io.py
+ M atiaf_core/raster/windowed.py
+ M atiaf_core/raster/workspace.py
+ M atiaf_core/temperature/ndvi_retrieval.py
+ M atiaf_core/temporal/engine.py
+ M atiaf_core/ui_schema.py
+ M atiaf_core/urban/engine.py
+ M atiaf_core/workflow.py
+ M documentation/ar/GEOLOGICAL_COLOR_COMPOSITES.html
+ M documentation/ar/GEOLOGICAL_COLOR_COMPOSITES.md
+ M documentation/ar/INSTALLATION.html
+ M documentation/ar/INSTALLATION.md
+ M documentation/ar/QUICK_START.html
+ M documentation/ar/QUICK_START.md
+ M documentation/ar/SURFACE_TEMPERATURE.html
+ M documentation/ar/SURFACE_TEMPERATURE.md
+ M documentation/ar/TOOL_UI_AND_WORKSPACE.html
+ M documentation/ar/TOOL_UI_AND_WORKSPACE.md
+ M documentation/en/GEOLOGICAL_COLOR_COMPOSITES.html
+ M documentation/en/GEOLOGICAL_COLOR_COMPOSITES.md
+ M documentation/en/INSTALLATION.html
+ M documentation/en/INSTALLATION.md
+ M documentation/en/QUICK_START.html
+ M documentation/en/QUICK_START.md
+ M documentation/en/SURFACE_TEMPERATURE.html
+ M documentation/en/SURFACE_TEMPERATURE.md
+ M documentation/en/TOOL_UI_AND_WORKSPACE.html
+ M documentation/en/TOOL_UI_AND_WORKSPACE.md
+ M documentation/index.html
+ M documentation/project/DECISIONS.md
+ M documentation/project/PROJECT_SPECIFICATION.md
+ M documentation/project/PROJECT_SPECIFICATION_AR.md
+ M index.html
+ M pyproject.toml
+ M scientific_library/composites/support.json
+ M tests/native_arcgis/test_arcgis_workflow.py
+ M tests/native_arcgis/test_composites.py
+ M tests/native_qgis/test_composites.py
+ M tests/native_qgis/test_packaged_plugin.py
+ M tests/native_qgis/test_qgis_provider.py
+ M tests/test_geological_composites.py
+ M tests/test_legacy_profiles_and_audit.py
+ M tests/test_workflow_repair.py
+ M tools/verify_legacy_ndvi.py
+?? Development_Plans/Active/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md
+?? Reports/0033_authorized_usability_execution_inspection.md
+?? Reports/0034_usability_implementation_ready_for_independent_review.md
+?? Reports/0035_usability_real_imagery_review_and_local_delivery.md
+?? Reports/evidence/PLAN-0019/r3/
+?? atiaf_core/basic_composites.py
+?? tests/native_arcgis/test_simple_user_workflow.py
+?? tests/test_simple_user_workflow.py
+?? tools/diagnose_pro_runtime.py

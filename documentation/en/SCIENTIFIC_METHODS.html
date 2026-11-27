@@ -7,7 +7,7 @@
 <p>---</p>
 <h2 id="1--physical-units---scaling-standards">1. Physical Units &amp; Scaling Standards</h2>
 <p>All analytical operations in ATIAF operate strictly on true physical surface values:</p>
-<p>1. <strong>Surface Reflectance ($\rho$):</strong> Floating-point values normalized to $[0.0, 1.0]$.</p>
+<p>1. <strong>Surface Reflectance ($\rho$):</strong> Calibrated floating-point values. Landsat atmospheric correction can yield negative values (especially over water); ATIAF preserves them before each method&#x27;s domain checks and never replaces them with a positive display floor.</p>
 <p>   - Landsat Collection 2 Level-2 Surface Reflectance is scaled by:</p>
 <p>     $$\rho = \text{DN} \times 0.0000275 - 0.2$$</p>
 <p>   - Sentinel-2 Level-2A BOA Reflectance is scaled by:</p>
@@ -55,6 +55,7 @@
 <p>  $$\text{NBR} = \frac{\rho_{\text{NIR}} - \rho_{\text{SWIR2}}}{\rho_{\text{NIR}} + \rho_{\text{SWIR2}}}, \quad \text{NBR2} = \frac{\rho_{\text{SWIR1}} - \rho_{\text{SWIR2}}}{\rho_{\text{SWIR1}} + \rho_{\text{SWIR2}}}$$</p>
 <p>- <strong>NDSI (Normalized Difference Snow Index):</strong></p>
 <p>  $$\text{NDSI} = \frac{\rho_{\text{Green}} - \rho_{\text{SWIR1}}}{\rho_{\text{Green}} + \rho_{\text{SWIR1}}}$$</p>
+<p>- <strong>NDSI_SALINITY_FAO_V1 (FAO Red/NIR salinity proxy):</strong> $$(\rho_{\text{Red}}-\rho_{\text{NIR}})/(\rho_{\text{Red}}+\rho_{\text{NIR}}) = -\text{NDVI}$$ on the same valid inputs. Supported only for Landsat 8/9 C2 L2 SR with nonnegative operands and nonzero sum; no field salinity or electrical-conductivity calibration. The older <code>NDSI_SALINITY</code> SWIR1/NIR variant remains unavailable for new runs. <a href="https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf">FAO GSSmap Technical Manual, Table 3.2</a>.</p>
 <p>- <strong>Tasseled Cap Transformations (TCB, TCG, TCW):</strong> Orthogonal rotation matrices specific to Landsat 8-9 (Baig et al. 2014), Landsat 7 (Huang et al. 2002), Landsat 4-5 (Crist &amp; Cicone 1984), and Sentinel-2 (Nedkov 2017).</p>
 <p>---</p>
 <h3 id="tool-02--land-surface-temperature---emissivity">Tool 02: Land Surface Temperature &amp; Emissivity</h3>

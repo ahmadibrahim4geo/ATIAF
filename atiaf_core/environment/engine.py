@@ -85,7 +85,7 @@ class EnvironmentalDroughtEngine:
         if calculate_albedo:
             required_roles = [BandRole.BLUE, BandRole.RED, BandRole.NIR, BandRole.SWIR_1, BandRole.SWIR_2]
             if all(scene.has_role(r) for r in required_roles):
-                albedo_file = WorkspaceManager.unique_path(env_results_dir / f"ALBEDO_{scene.metadata.scene_id}_FULL.tif")
+                albedo_file = WorkspaceManager.named_output(env_results_dir,"ALBEDO",scene.metadata.scene_id,is_clip=False)
                 band_inputs = {
                     "blue": scene.bands[BandRole.BLUE].file_path,
                     "red": scene.bands[BandRole.RED].file_path,
@@ -106,8 +106,6 @@ class EnvironmentalDroughtEngine:
                             scaled[raw < asset.valid_min] = np.nan
                         if asset.valid_max is not None:
                             scaled[raw > asset.valid_max] = np.nan
-                        valid_px = np.isfinite(scaled)
-                        scaled[valid_px & (scaled < 0.0001)] = 0.0001
                         scaled_blocks[k] = scaled
                     return cls.calc_broadband_albedo(scaled_blocks)
 
@@ -121,7 +119,7 @@ class EnvironmentalDroughtEngine:
 
                 albedo_clip = None
                 if aoi_geometry is not None:
-                    albedo_clip_file = WorkspaceManager.unique_path(env_results_dir / f"ALBEDO_{scene.metadata.scene_id}_AOI_CLIP.tif")
+                    albedo_clip_file = WorkspaceManager.named_output(env_results_dir,"ALBEDO",scene.metadata.scene_id,is_clip=True)
                     PolygonClipEngine.clip_raster_file(
                         src_raster_path=albedo_file, dst_raster_path=albedo_clip_file, aoi_geometry=aoi_geometry, aoi_crs=aoi_crs, crop=True, nodata=-9999.0
                     )
@@ -160,7 +158,7 @@ class EnvironmentalDroughtEngine:
 
                 tvdi_arr = cls.calc_tvdi(lst_arr, ndvi_arr)
 
-                tvdi_file = WorkspaceManager.unique_path(env_results_dir / f"TVDI_{scene.metadata.scene_id}_FULL.tif")
+                tvdi_file = WorkspaceManager.named_output(env_results_dir,"TVDI",scene.metadata.scene_id,is_clip=False)
                 tvdi_prof = profile.copy()
                 tvdi_prof.update({"dtype": "float32", "nodata": -9999.0})
                 tvdi_nodata = np.where(np.isnan(tvdi_arr), -9999.0, tvdi_arr).astype(np.float32)
@@ -169,7 +167,7 @@ class EnvironmentalDroughtEngine:
 
                 tvdi_clip = None
                 if aoi_geometry is not None:
-                    tvdi_clip_file = WorkspaceManager.unique_path(env_results_dir / f"TVDI_{scene.metadata.scene_id}_AOI_CLIP.tif")
+                    tvdi_clip_file = WorkspaceManager.named_output(env_results_dir,"TVDI",scene.metadata.scene_id,is_clip=True)
                     PolygonClipEngine.clip_raster_file(
                         src_raster_path=tvdi_file, dst_raster_path=tvdi_clip_file, aoi_geometry=aoi_geometry, aoi_crs=aoi_crs, crop=True, nodata=-9999.0
                     )

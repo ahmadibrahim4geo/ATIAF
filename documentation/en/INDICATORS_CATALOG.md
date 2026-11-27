@@ -655,17 +655,36 @@ Reference: Gitelson et al. (2005), Remote estimation of chlorophyll content in h
 [Source](https://www.usgs.gov/landsat-missions/landsat-surface-reflectance-derived-spectral-indices)
 
 
-### NDSI_SALINITY — Normalized Difference Salinity Index (NDSI_Salinity)
+### NDSI_SALINITY — NDSI salinity legacy variant (unverified; unavailable)
 
 `(SWIR1 - NIR) / (SWIR1 + NIR)`
 
 Band roles: swir_1, nir
 
-Reference: Major et al. (1990) / Tripathy et al. (2012), Remote sensing of soil salinity in agricultural lands
+Reference: ATIAF legacy formula retained for old-output interpretation; primary scientific method attribution unresolved (PLAN-0021 ATF-05)
 
-[Method source](https://doi.org/10.1016/j.rse.2012.03.018)
+**Meaning:** Legacy SWIR1/NIR contrast; its salinity interpretation and scientific attribution are unverified. New runs are gated pending method review; old values are not electrical conductivity.
 
-**Meaning:** Normalized difference salinity index from SWIR1 and NIR; highlights salt-affected bare soils and crusts.
+**Units:** dimensionless
+
+**Range:** [-1,1] for nonnegative calibrated operands and a nonzero denominator; QA may expose exceptions
+
+**Limitations:** Interpret with sensor, product level, season, land cover, soil, atmosphere, moisture and resolution. Indicative ranges are not a universal class standard. Local independent validation is required; NoData/QA are not a land-cover class.
+
+**Classification:** No verified universal classification standard; optional local schemes must be justified and recorded.
+
+
+### NDSI_SALINITY_FAO_V1 — FAO Red/NIR salinity proxy v1 (equals -NDVI)
+
+`(Red - NIR) / (Red + NIR)`
+
+Band roles: red, nir
+
+Reference: FAO Global Soil Partnership, GSSmap Technical Manual, Table 3.2 (Red/NIR example); no universal electrical-conductivity calibration
+
+[Method source](https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf)
+
+**Meaning:** FAO Red/NIR example equals negative NDVI on the same calibrated pixels. It is a candidate salinity covariate, not a measured salt concentration or electrical conductivity; local field calibration is required.
 
 **Units:** dimensionless
 

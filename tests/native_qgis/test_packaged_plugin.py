@@ -35,8 +35,9 @@ alg=provider.algorithm('spectral_indices').createInstance();alg.language='en';al
 result=alg.processAlgorithm({'INPUT_FOLDER':sys.argv[2],'INDICES':[0]},QgsProcessingContext(),QgsProcessingFeedback())
 assert QgsRasterLayer(result['OUTPUT_RASTERS'][0],'NDVI').isValid()
 rgb=provider.algorithm('geological_composites').createInstance();rgb.language='en';rgb.initAlgorithm()
-composite=rgb.processAlgorithm({'INPUT_FOLDER':sys.argv[2],'calc_DIRECT_RGB':True},QgsProcessingContext(),QgsProcessingFeedback())
+composite=rgb.processAlgorithm({'INPUT_FOLDER':sys.argv[2],'geological_preset':0},QgsProcessingContext(),QgsProcessingFeedback())
 assert QgsRasterLayer(composite['OUTPUT_RASTERS'][0],'RGB').bandCount()==3
+assert not composite.get('DISPLAY_RASTERS') and not composite.get('PREVIEWS')
 print('PACKAGED PLUGIN PASS: relocated core, seven algorithms, native synthetic NDVI and RGB readback')
 QgsApplication.processingRegistry().removeProvider(provider);app.exitQgis()
 '''

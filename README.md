@@ -4,7 +4,7 @@
 # ATIAF
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-075f9c.svg)](LICENSE)
-[![Development version](https://img.shields.io/badge/version-1.0.4.dev0-d99b26.svg)](CHANGELOG.md)
+[![Development version](https://img.shields.io/badge/version-1.0.6.dev0-d99b26.svg)](CHANGELOG.md)
 [![Headless checks](https://github.com/ahmadibrahim4geo/ATIAF/actions/workflows/structure-check.yml/badge.svg)](https://github.com/ahmadibrahim4geo/ATIAF/actions/workflows/structure-check.yml)
 
 **Advanced Thematic Imagery Analysis Framework** · MIT · Local satellite imagery analysis.
@@ -13,7 +13,22 @@
 
 One engine, **`atiaf_core` with I**, serves separate native ArcGIS Pro and QGIS adapters. Computation uses your locally downloaded/unpacked images, without provider login, API keys or automatic imagery downloads.
 
-**1.0.4.dev0 is a development recovery build.** Earlier v1.0.0 stable-readiness claims are superseded by [report 0015](Reports/0015_recovery_audit.md). Synthetic tests, native host execution, real satellite products and clean installation are separate evidence levels. See [current state](PROJECT_STATE.md).
+**1.0.6.dev0 is a development recovery build.** Earlier v1.0.0 stable-readiness claims are superseded by [report 0015](Reports/0015_recovery_audit.md). Synthetic tests, native host execution, real satellite products and clean installation are separate evidence levels. See [current state](PROJECT_STATE.md).
+
+## Latest fixes and verification
+
+Version **1.0.6.dev0** remains a development build. The owner explicitly authorized direct publication to `main` on 2026-11-27. Publication does not close the scientific audit or establish field accuracy.
+
+- **Geological Color Composites:** one ready recipe selector; AUTO uses Landsat 8/9 7-5-3. Analytical three-band RGB only; contrast/gamma/saturation enhancements and temporary previews are deferred.
+- **Output names:** optional study label in all seven tools; short names such as `Fayoum_753_20140822.tif` and `NDVI_20261105.tif`. Full scene/procedure provenance remains in metadata/reports; earlier products are preserved.
+- **Surface temperature:** NDVI is computed from bands, saved and actually used by the supported emissivity/RTE model. Atmospheric inputs are required when the method needs them; official Level-2 ST is not corrected twice.
+- **Pro and quality fixes:** dependency loading at tool invocation, corrected legacy cloud-confidence masking, and protection for existing rasters/companion metadata.
+- **Scientific audit, QA:** `Full_Strict` is now the default in the shared workflow and both host adapters. `Cloud_Only_Arid` remains an explicit exploratory choice. Water protection no longer admits Fill or Snow; disabling optional QA still excludes available Fill, saturation and structural NoData flags. QA choices and source files are included in spectral-index fingerprints.
+- **Scientific audit, formulas:** the ambiguous legacy `NDSI_SALINITY` method is gated without rewriting old outputs. The new `NDSI_SALINITY_FAO_V1` Red/NIR proxy is limited to eligible Landsat 8/9 C2 L2 surface-reflectance products; on identical valid pixels it equals `-NDVI`, and does not measure salt concentration. The thermal helper now uses the shared base NDVI calculation.
+
+Latest observed verification: **212 headless tests and 12 native QGIS tests passed**. A full real Landsat 9 readback of the FAO proxy had **zero mask and numerical tolerance disagreements** across 58,992,861 pixels; read-only Landsat 8/9 QA-bit comparisons also agreed with independent expressions. Earlier [report 0035](Reports/0035_usability_real_imagery_review_and_local_delivery.md) recorded 10 native Pro checks, 13 QGIS checks and nine independently reviewed real products; those earlier host counts were **not rerun** for this change. Pro `arcpy` import stalled in the current audit; browser interaction testing also failed to expose its local endpoint. Field accuracy, real Sentinel-2/ASTER support, clean installation and an interactive Pro journey remain unverified.
+
+See [scientific remediation report 0039](Reports/0039_qa_salinity_and_ndvi_scientific_remediation.md), [current project state](PROJECT_STATE.md) and the [active audit plan](Development_Plans/Active/PLAN-0021_ATIAF_Scientific_and_Technical_Audit_Remediation.md). Refresh/reopen tool dialogs after updating the source. Existing ZIP/wheel files are earlier builds, not packages for this source revision.
 
 ## At a glance
 
@@ -29,8 +44,8 @@ One engine, **`atiaf_core` with I**, serves separate native ArcGIS Pro and QGIS 
 ## First run
 
 1. Keep the repository together. In Pro open [ATIAF.pyt](ArcGIS%20Pro%20Tools/ATIAF.pyt) for English or [ATIAF_AR.pyt](ArcGIS%20Pro%20Tools/ATIAF_AR.pyt) for Arabic. [Installation](documentation/en/INSTALLATION.md).
-2. For QGIS build with `python tools/build_qgis_plugin.py`, install `QGIS Tools/Distribution/ATIAF-QGIS-1.0.4.dev0.zip` using the native plugin manager, enable ATIAF and reopen old dialogs. Source stays under QGIS Tools/atiaf; the ZIP bundles core and bilingual HTML help. Tool language follows QGIS.
-3. Follow **sensor/product → input → QA → optional mosaic → explicit calculations → optional polygon AOI → native projected metre CRS → optional map loading → output folder LAST**. No calculations are selected by default.
+2. For QGIS build with `python tools/build_qgis_plugin.py`, install `QGIS Tools/Distribution/ATIAF-QGIS-1.0.6.dev0.zip` using the native plugin manager, enable ATIAF and reopen old dialogs. Source stays under QGIS Tools/atiaf; the ZIP bundles core and bilingual HTML help. Tool language follows QGIS.
+3. Follow **sensor/product → input → QA → optional mosaic → explicit calculations → optional polygon AOI → native projected metre CRS → optional map loading → output folder LAST**. Calculation boxes start empty except the basic geological recipe selector, whose default is AUTO.
 4. For NDVI select Landsat C2 L2 SR with red, NIR and QA assets. Check NDVI, leave mosaic off and AOI empty, reuse a suitable known source CRS, and inspect the raster plus `Results/Reports/index.html`.
 
 ### Obtain the QGIS package
@@ -49,41 +64,15 @@ The builder preserves existing packages. Use `--output` with a new filename for 
 
 ## Seven independent tools
 
-| Tool | Choices | Highlights & Recent Enhancements |
-|---|---|---|
-| Spectral Indices | 30 individual optical methods including NDVI, SAVI, EVI, MNDWI, NDMI, NDBI, NBR, and 6 new ENVI 6.3 indices (`MTVI2`, `MCARI2`, `NDRE2`, `CIGREEN`, `CIREDEDGE`, `NDSI_SALINITY`) | Calibrated reflectance and QA; negative optical reflectance clamped to prevent zero division over dark water |
-| Surface Temperature | Simplified single-click LST in Celsius or Kelvin with automatic background intermediate NDVI calculation | Defaulted RTE and Planck parameters; intermediate NDVI automatically saved to `Results/Vegetation/NDVI/` |
-| Thermal & Urban | UTFVI/classification, hotspots, or both | Official LST; urban heat island diagnostics |
-| Environmental & Drought | TM/ETM+ broadband albedo, vegetation drought proxies | Multi-generation Landsat calibration |
-| Geological & Mineral | 10 mineral alteration ratios and indices including Ferric Iron, Clay Alteration, and 4 ENVI alteration indices (`FEAI`, `FEI`, `FESI`, `LATI`) | High-sensitivity hydrothermal alteration and rock discrimination |
-| Temporal & Change | Multi-epoch NDVI, NBR or LST difference | Ordered date differencing (T2 - T1) with matching sensor and level |
-| [Geological Color Composites](documentation/en/GEOLOGICAL_COLOR_COMPOSITES.md) | Direct RGB (`7-5-3`, `7-6-2`, `3-2-1`) and Ratio RGB (`CRC1`, `CRC2`) presets | Dual outputs: high-precision Float32 Analytical GeoTIFF and 8-bit 2% stretched Display GeoTIFF |
+Spectral Indices, Surface Temperature, Thermal & Urban, Environmental & Drought, Geological & Mineral, Temporal Change and [Geological Color Composites](documentation/en/GEOLOGICAL_COLOR_COMPOSITES.md) share metadata discovery, QA, AOI, CRS and output rules. Eligibility depends on actual bands, product level and required inputs; a catalog entry is not universal sensor support.
 
-### Intelligent QA Mask Engine & White Holes Elimination
-ATIAF now features an intelligent, multi-mode quality assessment mask engine (`Cloud_Only_Arid`, `Full_Strict`, `Water_Protected`, `None`):
-- **`Cloud_Only_Arid` (Default):** Specifically engineered for arid, rocky, and desert geomorphology (Middle East, North Africa, and global drylands). It strictly masks opaque clouds (bit 3) and snow (bit 5) while bypassing CFMask false-positive cirrus (bit 2) and terrain shadow (bit 4) flags. This **completely eliminates "missing cells / white holes"** over bright desert mountains (23,676 rock pixels recovered in empirical testing) and deep river channels.
-- **`Full_Strict`:** Preserves strict masking for high-latitude oceanic imagery.
-- **`Water_Protected`:** Shields water bodies from encroachment by dilation or shadow buffers.
+Geological composites use ready recipes, AUTO default 7-5-3 for Landsat 8/9, and save analytical Float32 RGB without automatic enhanced display or temporary preview. Optional study labels produce short `[study_]method_YYYYMMDD.tif` names in all seven tools. Full provenance stays in metadata/reports; previous products are preserved.
 
-### Multi-Generation Satellite Support
-- Full automated support for **Landsat 9 & 8 Collection 2 Level-2** surface reflectance and surface temperature.
-- Full compatibility with **legacy Landsat 4/5/7/8 Level-1 (Pre-Collection and Collection 1)** scenes via calibrated TOA reflectance (`allow_toa=True`) and thermal radiance extraction.
-- **Sentinel-2 L2A & L1C** and **ASTER** physical band discovery.
+NDVI is the first/default supported thermal vegetation driver: calculated from bands, saved and actually used. Real local atmosphere and justified emissivity inputs are required for Level-1 derivation. Official L2 ST is scaled once. Signed optical calibration is preserved; masks/invalid denominators correctly create NoData. QA modes trade exclusions, not prove recovered geology.
 
-## Output Structure & File Guide
+## Validation and evidence
 
-Outputs are organized cleanly without UUID clutter:
-- **`[StudyArea_]Method_Date.tif`:** Analytical Float32 GeoTIFF containing true physical values (reflectance, temperature in Celsius, mineral ratios) for scientific analysis and modeling.
-- **`[StudyArea_]Method_Date_DISPLAY.tif`:** 3-band Byte RGB GeoTIFF with natural 2% contrast stretch for instant map visualization.
-- **`[StudyArea_]Method_Date.preview.png / .html`:** Standalone graphics and interactive Leaflet map for offline browser viewing.
-- **`report.ar.html` & `report.en.html`:** Complete bilingual run reports documenting formulas, sensor metadata, calibration parameters, and statistics.
-- **`Processing_Manifest.json` & `Quality_Assessment.csv`:** Full machine-readable lineage, valid pixel counts, and cloud/clear metrics.
-
-## Validation and Evidence
-
-- **192 automated unit tests passing (100%)** in 8.3 seconds.
-- **Real dual-scene validation:** Empirically verified on modern Landsat 9 C2 L2 (`LC09_L2SP_174043_...`) and legacy Landsat 8 L1T (`LC81760392014234LGN00`), proving zero NaN corruption and 99.88% reduction in missing pixels in rocky terrain.
-- See detailed evidence in [Report 0032](Reports/0032_advanced_envi_indices_and_qa_mask_engine.md) and [Report 0031](Reports/0031_comprehensive_usability_geological_and_envi_integration.md).
+Current evidence is tracked in [numbered reports](Reports/INDEX.md) and [project state](PROJECT_STATE.md). Independent r3 arithmetic/mask tests covered nine outputs from the two supplied L8 L1T/L9 L2 scenes; PLAN-0021 adds bounded QA-bit and FAO-proxy full-raster checks. Native host execution, interactive GUI, field lithology/temperature and clean-machine installation remain distinct checks. No blanket sensor support, no universal geological colors, no zero-NoData or field-accuracy guarantee.
 
 ## Development
 
@@ -115,4 +104,4 @@ All tools append to shared `Work/` and `Results/`, preserve earlier products, an
 Original code is MIT. Supplied logo/banner are used at the owner's request; the banner illustrates a workflow and is not runtime evidence. No bulk Index DataBase or external formula catalog is redistributed. [Licenses](development_resources/THIRD_PARTY_LICENSE_POLICY.md) · [Sources](development_resources/SOURCES.md) · [Agent contract](AGENTS.md).
 
 
-Legacy imagery/output audit1.0.4.dev0: shared metadata/QA/calibration, diagnostic NDVI_TOA, readable outputs and independent unchanged-CRC1 evidence. See [audit delivery0029](Reports/0029_legacy_imagery_audit_fixes_and_validation.md); current sensor support is limited by its explicit real/fixture matrix. Supplied plans move into numbered plan folders, with pristine references only in Source_Archive.
+Historical legacy imagery/output audit (report0029): shared metadata/QA/calibration, diagnostic NDVI_TOA, readable outputs and independent unchanged-CRC1 evidence. See [audit delivery0029](Reports/0029_legacy_imagery_audit_fixes_and_validation.md); current sensor support is limited by its explicit real/fixture matrix. Supplied plans move into numbered plan folders, with pristine references only in Source_Archive.

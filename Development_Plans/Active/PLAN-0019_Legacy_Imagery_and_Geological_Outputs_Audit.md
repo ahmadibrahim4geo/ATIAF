@@ -455,3 +455,45 @@ User authorizes execution («نفذ الخطة») with specific requirements:
 | R2-07 | NV5 / ENVI spectral library and indices integrated | Documented in `development_resources/SOURCES.md`; 120 indices cataloged; applicable mineral indices added to Tool 05. |
 | R2-08 | Dual-scene validation in `Testing Results` & Report 0031 | Successful execution on modern Landsat 9 C2 L2 and legacy Landsat 8 L1T; results saved in `Testing Results`; Report 0031 generated. |
 
+
+
+## Revision r3 — authorized execution and independent review, 2026-11-22
+
+Reopened from Completed to Active under the same stable plan ID. Existing r1/r2 requirements, history and reports remain preserved. User explicitly authorizes execution of the five discussed outcomes and requests an independent agent **after implementation** to inspect and test the real Testing Data folder.
+
+Original authorization: «قم بتنفيذ الخطة. وشغل إيجنت بعد الخطة ما تتنفذ وتديلي يعني إيه؟ تحاول تعمل إثبات إن على فولدر التست، على المرئيات اللي أنا جايبها لك تست يعني. تمام؟ علشان نشوف إن النتائج بقت صحيحة ولا لأ. وصلالك الفكرة؟ بعد ما تنفذ الخطة، عايزك تراجع اللي اتعمل وتختبرها على الفولدر البيانات اللي أنا سايبها لك»
+
+Base main234dd61 contains later work reported in0031/0032; verify claims independently. Sources and old results remain immutable. Data now include legacy LC81760392014234LGN00 and modern LC09_L2SP_174043_20261105_20261110_02_T1. No extra imagery downloads, publication or blind host-environment modification. r3 completion requires observed evidence, not prior completed labels.
+
+Acceptance:
+- R3-01: Pro isolated imports/parameters correctly resolve compatible dependencies or show an environment-specific diagnostic; valid folder is not blamed for missing calculation/runtime. Actual live GUI state is separate evidence.
+- R3-02: Simple sensor-appropriate geological preset selector, documented AUTO choice, calibrated analytical RGB only; no enhancement/gamma/saturation/stretch/temporary-before-after controls or generated enhanced display products in the simple workflow. Preserve core compatibility without forcing unsupported sensors/formulas.
+- R3-03: Optional study-area name in all seven tools, both hosts/languages, output folder last; short acquisition-date filenames with safe collision handling, independent AOI and full metadata provenance.
+- R3-04: Simplified temperature workflow, NDVI first/default eligible driver; automatic calibrated NDVI computation AND saved reusable result. Read thermal coefficients from actual metadata, never synthesize missing atmospheric parameters or apply official ST twice. Extra vegetation drivers need independent models, not arbitrary substitution.
+- R3-05: No undocumented changes to calibrated band values. Independent NDVI/ratio/ST references, QA/NoData/grid checks, source preservation and literal arithmetic before real-product success claims; unavailable ancillary/field evidence explicitly partial/not-run.
+- R3-06: Appropriate regression/native/bilingual/package/docs checks; new versioned local artifacts only after source finalized, no imagery in packages.
+- R3-07: After implementation, spawn independent reviewer agent to test actual local scenes, examine code/results and produce new evidence; address material findings and report observed limits. No claim of lithological/field accuracy from raster creation or plausible min/max alone.
+
+Journal integrity gap at intake: derived INDEX/STATE claim63 but canonical records stop0060; helper verify rejects changed INDEX. Preserve all history; do not invent0061-0063 or reuse their claimed numbers. Document request/work/handoff in new numbered human reports until canonical history can be reconciled safely. Evidence: Reports/evidence/PLAN-0019/r3/journal_check.txt.
+
+### r3 delivery and retained acceptance — 2026-11-22
+
+
+Implementation delivered as local1.0.6.dev0, [report0035](../../Reports/0035_usability_real_imagery_review_and_local_delivery.md).203 headless PASS; Pro2 simple +8 regression PASS; QGIS2 simple +11 regression PASS; independently verified9 real products from the supplied scenes; actual Pro legacy RGB and Iron Oxide full-pixel parity after matching QA. New ZIP/wheel source/help identity and relocated native QGIS plugin PASS. Legacy LST without atmosphere explicitly rejected, not guessed.
+
+R3-02 and R3-07 VERIFIED. R3-01/03/04/05/06 PARTIAL for broader live user-session/all-tool interactive/real ancillary/field/clean-install evidence. All14 original acceptance statements remain bound verbatim in the r3 DoneProof; original broader scope is not silently replaced by fixture or raster-creation success. Native GP is verified; the user's currently open Pro GUI was not inspected. Agent independently saved computation/CSV/JSON/followup receipts but reached usage limit before a narrative handoff; parent corroborated saved evidence and wrote report0035.
+
+Remain Active; no completion archive. Original Source_Archive SHA reverified, no root duplicate. Preserve journal records and its visible derived/canonical discrepancy; reports0033–0035 provide current operational handoff until reconciliation. Next: actual live native session and separately available reference/ancillary/field products for remaining acceptance.
+
+#### Documentation followup and publication hold — 2026-11-22
+
+
+User request: «عايزك بقى تقوم بكتابة يعني بتحديث الملف الريدمي وملف الإندكس، تمام؟ ووفقا للتعديلات الجديدة. وتنتظر إلى أن أعتمد الأدوات حتى أقول لك ارفع على المستودع بشكل مباشر على الفرع الرئيسي، تمام».
+
+Scope: synchronize EN/AR READMEs and root/documentation index from the maintained template, accurately describe current delivered changes and bounded test evidence, and visibly retain pending user approval. Verify generated pages/links and EN/AR desktop/mobile presentation. No analysis-code changes, release/package rebuild, Git commit, push, merge or deployment in this followup. A later explicit user instruction after tool approval is required before publishing to main. Keep this existing plan ID/revision; original outstanding scientific/native acceptance remains Active. Journal verification still rejects derived INDEX; record continuity in new report0036 without inventing canonical records.
+
+##### Visual redesign followup — authorized 2026-11-22
+
+User requests a substantially more professional HTML index befitting an accurate scientific product. Authorized: redesign the shared portal template and regenerate both indexes, retaining owner logo/banner, EN/AR/RTL, offline behavior, all seven tools, search/filter/formula/help access and honest evidence/approval state. Acceptance: distinctive coherent scientific visual hierarchy; readable responsive desktop/mobile layout; keyboard focus/labels/reduced motion; no external fonts/CDN dependencies; no invented scientific graphics/results; observed screenshots and functional/link checks. Runtime/packages/data and publication hold remain unchanged. Record the verified design phase in a new numbered report, preserving original broader plan acceptance.
+
+Visual delivery: [report0037](../../Reports/0037_scientific_portal_visual_redesign_and_validation.md); scientific layout, EN/AR and4 viewport sizes for both indexes, library/filter/reset/native keyboard details/reduced motion and original source/package preservation VERIFIED. Scoped visual DoneProof at Reports/evidence/PLAN-0019/r3/portal_redesign/. Runtime/scientific acceptance remains partial; user approval not inferred and publication hold remains in force.

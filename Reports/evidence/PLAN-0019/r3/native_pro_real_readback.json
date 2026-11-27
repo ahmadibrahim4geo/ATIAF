@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "host": "C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe",
+  "products": [
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\native_pro_0b34d3ae\\LC81760392014234LGN00\\Results\\Geological_Color_Composites\\Direct_RGB\\L89_753\\Analytical\\ProLegacy_753_20140822.tif",
+      "kind": "DIRECT",
+      "full_pixel_parity": true,
+      "reference": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_DIRECT\\LC81760392014234LGN00\\Results\\Geological_Color_Composites\\Direct_RGB\\L89_753\\Analytical\\ReviewLegacy_753_20140822.tif",
+      "crs": "EPSG:32636",
+      "shape": [
+        7861,
+        7711
+      ]
+    },
+    {
+      "path": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\native_pro_0b34d3ae\\LC81760392014234LGN00\\Results\\Geological_Analysis\\Iron_Oxide\\ProLegacy_Iron_Oxide_20140822.tif",
+      "kind": "IRON",
+      "full_pixel_parity": true,
+      "reference": "{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\reviewer\\review_20261122_155038_afb415\\legacy_IRON\\LC81760392014234LGN00\\Results\\Geological_Analysis\\Iron_Oxide\\ReviewLegacy_Iron_Oxide_20140822.tif",
+      "crs": "EPSG:32636",
+      "shape": [
+        7861,
+        7711
+      ]
+    }
+  ]
+}

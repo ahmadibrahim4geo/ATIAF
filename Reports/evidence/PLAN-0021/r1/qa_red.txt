@@ -1,0 +1,66 @@
+test_none_mode_still_rejects_structural_invalidity (test_scientific_audit_qa.ScientificAuditQATests.test_none_mode_still_rejects_structural_invalidity) ... FAIL
+test_strict_mode_masks_c2_quality_flags (test_scientific_audit_qa.ScientificAuditQATests.test_strict_mode_masks_c2_quality_flags) ... ok
+test_water_protection_never_revives_fill_snow_or_cloud (test_scientific_audit_qa.ScientificAuditQATests.test_water_protection_never_revives_fill_snow_or_cloud) ... FAIL
+
+======================================================================
+FAIL: test_none_mode_still_rejects_structural_invalidity (test_scientific_audit_qa.ScientificAuditQATests.test_none_mode_still_rejects_structural_invalidity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_scientific_audit_qa.py", line 28, in test_none_mode_still_rejects_structural_invalidity
+    np.testing.assert_array_equal(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        Q.clear_for_schema(np.array([0, 1, 2], dtype=np.uint16), 'QA_RADSAT', 'None'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        [True, False, False],
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 3 (66.7%)
+Mismatch at indices:
+ [1]: True (ACTUAL), False (DESIRED)
+ [2]: True (ACTUAL), False (DESIRED)
+ ACTUAL: array([ True,  True,  True])
+ DESIRED: array([ True, False, False])
+
+======================================================================
+FAIL: test_water_protection_never_revives_fill_snow_or_cloud (test_scientific_audit_qa.ScientificAuditQATests.test_water_protection_never_revives_fill_snow_or_cloud)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_scientific_audit_qa.py", line 25, in test_water_protection_never_revives_fill_snow_or_cloud
+    np.testing.assert_array_equal(Q.clear_for_schema(qa, 'QA_PIXEL', 'Water_Protected'), expected)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 6 (33.3%)
+Mismatch at indices:
+ [1]: True (ACTUAL), False (DESIRED)
+ [2]: True (ACTUAL), False (DESIRED)
+ ACTUAL: array([ True,  True,  True, False,  True,  True])
+ DESIRED: array([ True, False, False, False,  True,  True])
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.020s
+
+FAILED (failures=2)

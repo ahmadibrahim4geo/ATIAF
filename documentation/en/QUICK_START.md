@@ -27,3 +27,5 @@ For a first NDVI run use red and NIR surface reflectance with QA. `(NIR-Red)/(NI
 
 
 Archived Landsat: AUTO reads actual generation/level metadata. Only explicitly enabled diagnostic NDVI_TOA and calibrated RGB can use TOA; SR-dependent methods remain gated. See [legacy product/output guide](GEOLOGICAL_COLOR_COMPOSITES.md) and [compatibility audit](../../Reports/PLAN-0019_Audit/01_Sensor_Product_Compatibility_Matrix.md).
+
+Geological Color Composites is the seventh tool: select a ready composition (AUTO defaults to Landsat 8/9 7-5-3), rather than calculation checkboxes. No enhanced display or temporary preview is generated. Optional Study Area Name is available in all seven tools. See [composition guide](GEOLOGICAL_COLOR_COMPOSITES.md).

@@ -57,7 +57,7 @@ class HistoricalProducts(unittest.TestCase):
         folder=self.landsat(); scene=discover(folder)[0]
         self.assertTrue(unavailable_reason('spectral_indices','NDVI',scene))
         result=run_tool('spectral_indices',folder,['NDVI'],options={'allow_toa':True})
-        self.assertIn('NDVI_TOA',Path(result['OUTPUT_RASTERS'][0]).name)
+        self.assertEqual(Path(result['OUTPUT_RASTERS'][0]).name,'NDVI_20140822.tif')
         expected=(.4-.36)/(.4+.36)
         with rasterio.open(result['OUTPUT_RASTERS'][0]) as ds: self.assertAlmostEqual(float(ds.read(1)[2,2]),expected,places=6)
         self.assertTrue(unavailable_reason('surface_temperature','LST',scene,{'allow_toa':True}))

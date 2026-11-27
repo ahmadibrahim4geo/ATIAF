@@ -1,0 +1,11 @@
+ERROR 1: Unable to load CF-1 standard name database C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Library\share\gdal\cf_standard_name_table.db. CF-1 lookups will fail.
+LC81760392014234LGN00
+{LOCAL_WORKSPACE}\ATIAF\Testing Results\PLAN-0019_r3\native_pro_0b34d3ae\LC81760392014234LGN00\Results\Geological_Color_Composites\Direct_RGB\L89_753\Analytical\ProLegacy_753_20140822.tif
+LC81760392014234LGN00
+{LOCAL_WORKSPACE}\ATIAF\Testing Results\PLAN-0019_r3\native_pro_0b34d3ae\LC81760392014234LGN00\Results\Geological_Analysis\Iron_Oxide\ProLegacy_Iron_Oxide_20140822.tif
+ERROR 1: Unable to load CF-1 standard name database C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Library\share\gdal\cf_standard_name_table.db. CF-1 lookups will fail.
+PASS: native Pro full-pixel parity, RGB and Iron Oxide on actual legacy input
+Start Time: 22 ������, 2026 06:13:15 �
+LC81760392014234LGN00
+{LOCAL_WORKSPACE}\ATIAF\Testing Results\PLAN-0019_r3\native_pro_0b34d3ae\LC81760392014234LGN00\Results\Geological_Analysis\Iron_Oxide\ProLegacy_Iron_Oxide_20140822.tif
+Succeeded at 22 ������, 2026 06:13:18 � (Elapsed Time: 3.27 seconds)

@@ -99,12 +99,19 @@ class WorkspaceManager:
         cat_dir = results_dir / category / method_name
         cat_dir.mkdir(parents=True, exist_ok=True)
 
+        return cls.named_output(cat_dir,method_name,scene_id,is_clip,date_str,study_area,aoi_slug)
+
+    @classmethod
+    def named_output(cls,directory,method_name,scene_id,is_clip=False,date_str=None,study_area=None,aoi_slug=None):
+        """Shared short basename for every computational engine; provenance stays in metadata."""
+        cat_dir=Path(directory)
+        cat_dir.mkdir(parents=True,exist_ok=True)
         opts = RUN_OPTIONS.get() or {}
         user_opts = opts.get('user_options') or {}
 
         # Resolve optional study area name
         study = study_area or opts.get('study_area_name') or user_opts.get('study_area_name') or ''
-        study_clean = re.sub(r'[^\w-]', '_', str(study).strip()) if study else ''
+        study_clean = re.sub(r'[^\w-]', '_', str(study).strip())[:48].strip('_') if study else ''
 
         # Resolve acquisition date string (YYYYMMDD)
         if not date_str:
@@ -122,7 +129,7 @@ class WorkspaceManager:
                 if m_date:
                     date_str = m_date.group(1)
                 else:
-                    m_julian = re.search(r'L[CTEOM]\d{2}\d{4}(20\d{2})(\d{3})', scene_id)
+                    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
                     if m_julian:
                         try:
                             year, jday = int(m_julian.group(1)), int(m_julian.group(2))
@@ -134,12 +141,11 @@ class WorkspaceManager:
         parts = []
         if study_clean:
             parts.append(study_clean)
-        parts.append(method_name)
+        parts.append(method_name.removesuffix('_TOA'))
         if date_str:
             parts.append(date_str)
         else:
-            short_id = scene_id[:12] if scene_id else 'SCENE'
-            parts.append(short_id)
+            parts.append('UNDATED')
 
         if is_clip:
             slug = aoi_slug or "CLIP"

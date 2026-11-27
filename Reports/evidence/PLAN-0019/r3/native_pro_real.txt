@@ -1,0 +1,41 @@
+ERROR 1: Unable to load CF-1 standard name database C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Library\share\gdal\cf_standard_name_table.db. CF-1 lookups will fail.
+LC81760392014234LGN00
+{LOCAL_WORKSPACE}\ATIAF\Testing Results\PLAN-0019_r3\native_pro_23e1b0ea\LC81760392014234LGN00\Results\Geological_Color_Composites\Direct_RGB\L89_753\Analytical\ProLegacy_753_20140822.tif
+LC81760392014234LGN00
+{LOCAL_WORKSPACE}\ATIAF\Testing Results\PLAN-0019_r3\native_pro_23e1b0ea\LC81760392014234LGN00\Results\Geological_Analysis\Iron_Oxide\ProLegacy_Iron_Oxide_20140822.tif
+ERROR 1: Unable to load CF-1 standard name database C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Library\share\gdal\cf_standard_name_table.db. CF-1 lookups will fail.
+Traceback (most recent call last):
+  File "<string>", line 11, in <module>
+    np.testing.assert_array_equal(actual.read(window=window),expected.read(window=window))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Lib\site-packages\numpy\_utils\__init__.py", line 85, in wrapper
+    return fun(*args, **kwargs)
+  File "C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Lib\site-packages\numpy\testing\_private\utils.py", line 1020, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Lib\site-packages\numpy\testing\_private\utils.py", line 775, in assert_array_compare
+    flagged = func_assert_same_pos(x, y, func=isnan, hasval='nan')
+  File "C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Lib\site-packages\numpy\testing\_private\utils.py", line 744, in func_assert_same_pos
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+nan location mismatch:
+ ACTUAL: array([[[     nan,      nan,      nan, ...,      nan,      nan,
+              nan],
+        [     nan,      nan,      nan, ...,      nan,      nan,...
+ DESIRED: array([[[     nan,      nan,      nan, ...,      nan,      nan,
+              nan],
+        [     nan,      nan,      nan, ...,      nan,      nan,...
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\Reports\evidence\PLAN-0019\r3\native_pro_real.py", line 27, in <module>
+    subprocess.run([sys.executable,'-c',code,str(out),str(Path(__file__).parent)],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['C:\\Program Files\\ArcGIS\\Pro\\bin\\Python\\envs\\arcgispro-py3\\python.exe', '-c', "import sys,json,rasterio,numpy as np\nfrom pathlib import Path\nroot=Path(sys.argv[1]);evidence=Path(sys.argv[2]);rows=[]\nreview=json.loads((evidence/'reviewer/review_20261122_155038_afb415/review_results.json').read_text('utf-8'))\nfor path in root.rglob('*.tif'):\n kind='DIRECT' if '_753_' in path.name else 'IRON'\n ref=next(r for r in review['results'] if r['kind']==kind and r['scene']=='LC81760392014234LGN00')\n with rasterio.open(path) as actual,rasterio.open(ref['path']) as expected:\n  assert (actual.crs,actual.transform,actual.shape,actual.count)==(expected.crs,expected.transform,expected.shape,expected.count)\n  for _,window in actual.block_windows(1):\n   np.testing.assert_array_equal(actual.read(window=window),expected.read(window=window))\n  rows.append(dict(path=str(path),kind=kind,full_pixel_parity=True,reference=ref['path'],crs=str(actual.crs),shape=actual.shape))\n(evidence/'native_pro_real_readback.json').write_text(json.dumps(dict(status='pass',host=sys.executable,products=rows),indent=2),'utf-8')\nprint('PASS: native Pro full-pixel parity, RGB and Iron Oxide on actual legacy input')\n", '{LOCAL_WORKSPACE}\\ATIAF\\Testing Results\\PLAN-0019_r3\\native_pro_23e1b0ea', '{LOCAL_WORKSPACE}\\ATIAF\\Reports\\evidence\\PLAN-0019\\r3']' returned non-zero exit status 1.

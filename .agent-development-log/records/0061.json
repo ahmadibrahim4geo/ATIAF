@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "sequence": 61,
+  "timestamp_utc": "2026-11-27T09:20:28+00:00",
+  "kind": "request",
+  "status": "approved",
+  "summary": "Intake PLAN-0021 scientific and technical audit remediation",
+  "details": "User supplied the Arabic audit remediation plan. Registered r1 in Active, preserved byte-identical original and SHA256, retained dirty working tree and publication hold. First target: reproducible baseline, defect matrix, confirmed P0 remediation; no scientific completion claim yet. Journal derived 0061-0063 lacked canonical records and were preserved as evidence before repair.",
+  "references": [],
+  "task_id": "PLAN-0021",
+  "plan_revision": "r1",
+  "changed_files": [
+    "Development_Plans/Active/PLAN-0021_ATIAF_Scientific_and_Technical_Audit_Remediation.md",
+    "Development_Plans/INDEX.md"
+  ],
+  "tests": [
+    "Original plan SHA256 296239903FEE01FAD0718C0B5B72A4FAB0642C0DCED8EAAB4EE4AA639474ECE7; journal verify 60 canonical records after derived repair"
+  ],
+  "test_result": "passed",
+  "commit": "",
+  "previous_hash": "c8dc3fa9458e3d206ca02b18dd7dc039e2fc6c14bb0bec135b921966dfd56eea",
+  "hash": "5e53de368931ecafab46f7bbf0f5f4c4c349b216d9f9a595533c2b2307fd859b"
+}

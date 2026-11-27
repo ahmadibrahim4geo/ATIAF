@@ -1,7 +1,16 @@
 {
   "schema_version": "0.1",
-  "checked_at": "2026-11-13",
+  "checked_at": "2026-11-27",
   "sources": [
+    {
+      "id": "fao_gssmap_salinity_red_nir",
+      "url": "https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf",
+      "publisher": "FAO Global Soil Partnership",
+      "role": "Table 3.2 example NDSI=(Red-NIR)/(Red+NIR); candidate salinity covariate, not universal EC calibration",
+      "source_version_or_commit": "GSSmap Technical Manual Table 3.2; indexed table text checked, full 17.9 MB PDF fetch unavailable in this session",
+      "license_review": "Reference link only; no document or data redistributed",
+      "access_date": "2026-11-27"
+    },
     {
       "id": "usgs_c2_l2",
       "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products",

@@ -1,0 +1,21 @@
+{
+  "scene_id": "LC09_L2SP_174043_20261105_20261110_02_T1",
+  "method": "NDSI_SALINITY_FAO_V1",
+  "product_level": "L2_SR",
+  "output_relative": "Testing Results/PLAN-0021/LC09_L2SP_174043_20261105_20261110_02_T1/Results/Spectral_Indices/Soil/NDSI_SALINITY_FAO_V1/NDSI_SALINITY_FAO_V1_20261105.tif",
+  "crs": "EPSG:32636",
+  "shape": [
+    7751,
+    7611
+  ],
+  "tolerance": "1e-5 + 2e-5 * abs(Float64 oracle)",
+  "max_abs_error": 8.392129779016821e-07,
+  "counts": {
+    "total": 58992861,
+    "valid": 40616289,
+    "invalid": 18376572,
+    "mask_disagreements": 0,
+    "numeric_disagreements": 0
+  },
+  "scientific_scope": "formula and full-raster QA parity; no soil salinity/EC field validation"
+}

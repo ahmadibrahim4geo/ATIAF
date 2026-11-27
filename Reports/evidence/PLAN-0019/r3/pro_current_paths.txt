@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,site,importlib.util,json; s=importlib.util.find_spec(rasterio); print(json.dumps(dict(executable=sys.executable,version=sys.version,usersite=site.getusersitepackages(),rasterio=s.origin if s else None)))
+                                                                    ^^^^^^^^
+NameError: name 'rasterio' is not defined

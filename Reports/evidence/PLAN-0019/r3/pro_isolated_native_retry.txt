@@ -1,0 +1,14 @@
+setUpClass (__main__.SimplePro) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.SimplePro)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\native_arcgis\test_simple_user_workflow.py", line 14, in setUpClass
+    import rasterio,numpy
+ModuleNotFoundError: No module named 'rasterio'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.641s
+
+FAILED (errors=1)

@@ -1,0 +1,10 @@
+PASS: nine real products reopened; CSV values, metadata UTF8, original source stats/MTL hashes, plan source SHA and packages corroborated
+ReviewLegacy_753_20140822.tif 2679 5.057496399452077e-08
+ReviewLegacy_CRC1_20140822.tif 2679 1.3850575730778303e-06
+ReviewLegacy_NDVI_20140822.tif 2679 1.612491058455845e-07
+ReviewLegacy_Iron_Oxide_20140822.tif 2679 3.811076796367274e-07
+ReviewModern_753_20261105.tif 2755 4.6634674066847737e-08
+ReviewModern_CRC1_20261105.tif 2754 3.18603108651061e-06
+ReviewModern_NDVI_20261105.tif 2755 4.810778538033578e-07
+ReviewModern_Iron_Oxide_20261105.tif 2754 1.1633893799434247e-06
+ReviewModern_LST_CELSIUS_20261105.tif 2755 2.7631328066490823e-05

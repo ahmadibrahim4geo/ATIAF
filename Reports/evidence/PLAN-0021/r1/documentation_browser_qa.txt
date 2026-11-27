@@ -1,0 +1,5 @@
+desktop {"allPass":false,"error":"Error: Headless browser did not expose a local test endpoint"}
+mobile {"allPass":false,"error":"Error: Headless browser did not expose a local test endpoint"}
+small-phone {"allPass":false,"error":"Error: Headless browser did not expose a local test endpoint"}
+landscape {"allPass":false,"error":"Error: Headless browser did not expose a local test endpoint"}
+SOURCE documentation/index.html SCREENSHOTS {LOCAL_WORKSPACE}\ATIAF\dist\documentation-check-1795771872454

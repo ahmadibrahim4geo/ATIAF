@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "sequence": 62,
+  "timestamp_utc": "2026-11-27T09:23:14+00:00",
+  "kind": "verification",
+  "status": "in_progress",
+  "summary": "PLAN-0021 baseline and source defect matrix recorded",
+  "details": "Report 0038 records the reproducible headless baseline, confirmed source behavior, primary QA source, limitations and next QA tests. The prior derived journal mismatch and archive-link artifact were preserved and corrected without touching canonical records.",
+  "references": [
+    61
+  ],
+  "task_id": "PLAN-0021",
+  "plan_revision": "r1",
+  "changed_files": [
+    "Reports/0038_scientific_audit_baseline_and_reproduction.md",
+    "Reports/evidence/PLAN-0021/r1/defect_matrix.csv"
+  ],
+  "tests": [
+    "python -m unittest discover tests: 203 OK; journal verify 61 canonical records; no native GIS run"
+  ],
+  "test_result": "passed",
+  "commit": "",
+  "previous_hash": "5e53de368931ecafab46f7bbf0f5f4c4c349b216d9f9a595533c2b2307fd859b",
+  "hash": "933c98d1fb8c0194d9655f259cd352e626616669f6779450b41c25683e3de1bc"
+}

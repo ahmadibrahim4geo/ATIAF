@@ -181,8 +181,8 @@ def validate_request(input_folder,selected,sensor='AUTO',options=None,apply_qa=T
     valid_keys = {p['id'] for p in PRESETS} | {'DIRECT_RGB', 'RATIO_RGB'}
     if not selected or any(x not in valid_keys for x in selected):
         raise ValueError('Composite select at least one composite preset or method; no preset is selected by default')
-    config=render.settings(options)
-    if options.get('preset_file') and options.get('restore_preset_display'):
+    config=dict(mode='native_rgb',enhancement='none') if options.get('basic_output') else render.settings(options)
+    if not options.get('basic_output') and options.get('preset_file') and options.get('restore_preset_display'):
         saved=read_json(options['preset_file']).get('display',{})
         settings_options=dict(display_mode='custom',display_gamma=saved.get('gamma'),
             display_clip=saved.get('clip_percent_each_tail'),display_saturation=saved.get('saturation'),
@@ -294,18 +294,12 @@ def _compute(plan,blocks):
         if a.get('valid_min') is not None: valid&=raw>=a['valid_min']
         if a.get('valid_max') is not None: valid&=raw<=a['valid_max']
         val = raw.astype('float32')*a['scale']+a['offset']
-        val = np.where(np.isfinite(val) & (val < 0.0001), 0.0001, val)
         bands[name]=np.where(valid,val,np.nan)
     result=np.stack([calculate(e,bands,plan['epsilon']) for e in plan['preset']['channels']])
     if '__LEGACY_BQA' in blocks:
         q=blocks['__LEGACY_BQA'].astype('uint16')
-        from atiaf_core.execution_context import RUN_OPTIONS
-        opts = RUN_OPTIONS.get() or {}
-        user_opts = opts.get('user_options') or {}
-        mode = opts.get('qa_mask_mode') or user_opts.get('qa_mask_mode') or 'Cloud_Only_Arid'
-        clear=((q&7)==0)
-        if mode not in ('Cloud_Only_Arid', 'arid', 'cloud_only'):
-            for shift in (10,12,14): clear&=((q>>shift)&3)<2
+        from atiaf_core.raster.masks import QualityMaskEngine
+        clear=QualityMaskEngine.clear_for_schema(q,'BQA_PRECOLLECTION')
         result[:,~clear]=np.nan
     return result
 
@@ -402,9 +396,25 @@ def channel_statistics(path):
     return result
 
 
+def new_product_path(directory,base):
+    """An orphaned report/metadata/preview also owns its basename."""
+    number=1
+    while True:
+        stem=base if number==1 else base+f'_v{number:02d}'
+        companions=[directory/'Analytical'/(stem+'.tif'),directory/'Analytical'/(stem+'_CLIP.tif'),
+            directory/'Metadata'/(stem+'.json'),directory/'QA_Reports'/(stem+'_Report.json'),
+            directory/'Display'/(stem+'.preview.html'),directory/'Display'/(stem+'.preview.png'),
+            directory/'Display'/(stem+'_DISPLAY.tif'),directory/'Display'/(stem+'_CLIP_DISPLAY.tif')]
+        if not any(p.exists() for p in companions): return companions[0]
+        number+=1
+
+
 def run(input_folder,selected,sensor='AUTO',options=None,apply_qa=True,mosaic=False,output_crs=None,
         output_folder=None,aoi_geometry=None,aoi_crs=None,language='en',canceled=lambda:False,progress=lambda m:None,**unused):
     options=dict(options or {})
+    options.setdefault('basic_output',True)
+    basic=bool(options['basic_output'])
+    if basic: options.update(save_display=False,preview_only=False)
     plans=validate_request(input_folder,selected,sensor,options,apply_qa,mosaic,output_crs)
     if aoi_geometry is not None and (not aoi_crs or aoi_geometry.is_empty or not aoi_geometry.is_valid or aoi_geometry.geom_type not in ('Polygon','MultiPolygon')):
         raise ValueError('AOI requires a valid nonempty polygon and source CRS')
@@ -450,7 +460,7 @@ def run(input_folder,selected,sensor='AUTO',options=None,apply_qa=True,mosaic=Fa
             category='Direct_RGB' if method=='DIRECT_RGB' else 'Band_Ratio_RGB'
             run_id=uuid.uuid4().hex[:12]
             directory=results/'Geological_Color_Composites'/category/preset['id']
-            for folder in ('Analytical','Display','Metadata','QA_Reports'): (directory/folder).mkdir(parents=True,exist_ok=True)
+            for folder in (('Analytical','Metadata','QA_Reports') if basic else ('Analytical','Display','Metadata','QA_Reports')): (directory/folder).mkdir(parents=True,exist_ok=True)
             
             # Clean short filename: [<study_area>_]<preset_slug>_<date>
             study_name = options.get('study_area_name') or ''
@@ -482,32 +492,34 @@ def run(input_folder,selected,sensor='AUTO',options=None,apply_qa=True,mosaic=Fa
             parts = []
             if study_clean:
                 parts.append(study_clean)
-            parts.append(actual_satellite)
             parts.append(preset_slug)
             parts.append(date_str)
             base = '_'.join(parts)
 
-            path=WorkspaceManager.unique_path(directory/'Analytical'/(base+'.tif'))
+            path=new_product_path(directory,base)
+            base=path.stem  # Share the reserved version across all companion artifacts.
             quality=_write(plan,path)
             saved=path
             if aoi_geometry is not None:
                 saved=WorkspaceManager.unique_path(path.with_name(path.stem+'_CLIP.tif'))
                 clip_rgb(path,saved,aoi_geometry,aoi_crs)
-            sample=render.raster_sample(saved)
-            config=dict(plan['config'],channel_limits=render.limits(sample,plan['config']),
-                        method=method,channels=preset['channels'],preset_id=preset['id'],scientific_source=preset['source'])
-            with rasterio.open(saved) as saved_ds:
-                config['output_grid']=dict(crs=saved_ds.crs.to_string(),width=saved_ds.width,height=saved_ds.height,
-                    transform=list(saved_ds.transform),pixel_size=list(map(abs,saved_ds.res)))
-            preview_path=directory/'Display'/(base+'.preview.html'); preview_path.write_text(render.preview_html(sample,config,preset[language],language),'utf-8')
-            preview_path.with_suffix('.png').write_bytes(render.png_bytes(sample,config))
-            previews.append(str(preview_path))
-            display_path=None
-            if options.get('save_display',True):
-                disp_target=directory/'Display'/(base+('_CLIP' if saved!=path else '')+'_DISPLAY.tif')
-                display_path=WorkspaceManager.unique_path(disp_target)
-                _display(saved,display_path,config)
-                display_outputs.append(str(display_path))
+            config=dict(plan['config']);preview_path=None;display_path=None
+            if not basic:
+                sample=render.raster_sample(saved)
+                config=dict(plan['config'],channel_limits=render.limits(sample,plan['config']),
+                            method=method,channels=preset['channels'],preset_id=preset['id'],scientific_source=preset['source'])
+                with rasterio.open(saved) as saved_ds:
+                    config['output_grid']=dict(crs=saved_ds.crs.to_string(),width=saved_ds.width,height=saved_ds.height,
+                        transform=list(saved_ds.transform),pixel_size=list(map(abs,saved_ds.res)))
+                preview_path=directory/'Display'/(base+'.preview.html'); preview_path.write_text(render.preview_html(sample,config,preset[language],language),'utf-8')
+                preview_path.with_suffix('.png').write_bytes(render.png_bytes(sample,config))
+                previews.append(str(preview_path))
+                display_path=None
+                if options.get('save_display',True):
+                    disp_target=directory/'Display'/(base+('_CLIP' if saved!=path else '')+'_DISPLAY.tif')
+                    display_path=WorkspaceManager.unique_path(disp_target)
+                    _display(saved,display_path,config)
+                    display_outputs.append(str(display_path))
             intermediates=[]
             if options.get('save_intermediates'):
                 channel_dir=work/('Geology_'+preset['id'])/run_id/'Intermediate_Rasters'
@@ -523,8 +535,9 @@ def run(input_folder,selected,sensor='AUTO',options=None,apply_qa=True,mosaic=Fa
                       sources={k:{**a,'path':str(a['path'])} for k,a in plan['assets'].items()},
                       reference_band=next(iter(plan['assets'])),resampling='nearest',epsilon=plan['epsilon'],
                       qa_applied=apply_qa,qa_schema=plan['data']['qa_schema'] or list(scene.quality_masks),
+                      qa_mask_mode=(options.get('qa_mask_mode') or 'Full_Strict') if apply_qa else 'Disabled',
                       warnings=plan['data']['warnings'],disclaimer=DISCLAIMER[language],classification=False,
-                      preview=str(preview_path),display_path=str(display_path) if display_path else None,
+                      preview=str(preview_path) if preview_path else None,display_path=str(display_path) if display_path else None,
                       acquisition_date=scene.metadata.acquisition_date.isoformat() if scene.metadata.acquisition_date else None)
             for key,source in meta['sources'].items():
                 source.update(scientific_band_id=key,nominal_center_wavelength_nm=CENTERS_NM[plan['data']['family']].get(key),
@@ -548,7 +561,8 @@ def run(input_folder,selected,sensor='AUTO',options=None,apply_qa=True,mosaic=Fa
             with rasterio.open(saved) as ds:
                 meta['output_grid']=dict(crs=ds.crs.to_string(),transform=list(ds.transform),width=ds.width,height=ds.height,nodata='NaN')
             metadata_path=directory/'Metadata'/(base+'.json')
-            metadata_path.write_text(json.dumps(meta,ensure_ascii=False,indent=2,allow_nan=False),'utf-8')
+            with metadata_path.open('x',encoding='utf-8') as stream:
+                json.dump(meta,stream,ensure_ascii=False,indent=2,allow_nan=False)
             record=dict(product_name=preset['id']+'_'+method,full_path=str(path),clipped_path=str(saved) if saved!=path else None,
                         unit=meta['analytical_unit'],valid_pixels=quality['valid_pixels'],metadata_path=str(metadata_path),composite=meta)
             run_dir=WorkspaceManager.create_run_manifest(reports,scene.metadata.scene_id,'07_Geological_Color_Composites',
@@ -556,8 +570,8 @@ def run(input_folder,selected,sensor='AUTO',options=None,apply_qa=True,mosaic=Fa
                 [record],quality,[DISCLAIMER[language]]+plan['data']['warnings'],extra_metadata=meta)
             (Path(run_dir)/'Composite_Preset.json').write_text(json.dumps(dict(format='atiaf_composite_preset_v1',
                 presets=[p['preset'] for p in plans if p['data']['scene'].scene_path==scene.scene_path],display=config),ensure_ascii=False,indent=2),'utf-8')
-            (directory/'QA_Reports'/'Report_Location.json').write_text(json.dumps(dict(report_folder=str(run_dir),
-                metadata=str(metadata_path),classification=False),indent=2),'utf-8')
+            with (directory/'QA_Reports'/(base+'_Report.json')).open('x',encoding='utf-8') as stream:
+                json.dump(dict(report_folder=str(run_dir),metadata=str(metadata_path),classification=False),stream,indent=2)
             outputs.append(str(saved)); manifests.append(str(run_dir))
             grouped.setdefault(method,[]).append((scene,path))
         finally:
@@ -570,13 +584,15 @@ def run(input_folder,selected,sensor='AUTO',options=None,apply_qa=True,mosaic=Fa
             if aoi_geometry is not None:
                 saved=merged.with_name(merged.stem+'_CLIP.tif'); clip_rgb(merged,saved,aoi_geometry,aoi_crs)
             outputs.append(str(saved))
-            sample=render.raster_sample(saved)
-            config=dict(plans[0]['config'],channel_limits=render.limits(sample,plans[0]['config']))
+            sample=render.raster_sample(saved) if not basic else None
+            config=dict(plans[0]['config'])
+            if not basic: config['channel_limits']=render.limits(sample,plans[0]['config'])
             if options.get('save_display',True):
                 display=saved.with_name(saved.stem+'_DISPLAY.tif'); _display(saved,display,config)
                 display_outputs.append(str(display))
-            preview_path=merged.with_suffix('.preview.html')
-            preview_path.write_text(render.preview_html(sample,config,method,language),'utf-8'); previews.append(str(preview_path))
+            if not basic:
+                preview_path=merged.with_suffix('.preview.html')
+                preview_path.write_text(render.preview_html(sample,config,method,language),'utf-8'); previews.append(str(preview_path))
             reports=Path(output_folder or input_folder)/'Results'/'Reports'
             reports.mkdir(parents=True,exist_ok=True)
             manifests.append(str(WorkspaceManager.create_run_manifest(reports,'Mosaic','07_Geological_Color_Composites',

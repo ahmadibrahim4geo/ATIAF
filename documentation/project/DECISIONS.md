@@ -54,3 +54,15 @@
 - D-033: PLAN-0019 independently audits legacy imagery/results. Retain CRC1 equation/order unless evidence proves a defect. Shared metadata/calibration/QA fixes and clearer outputs/display/interpretation are authorized; explicit TOA differs from SR. Fixture/native evidence cannot certify missing products or mineral classes. Local 1.0.4.dev0 is development only; no publication, forced download or upstream skill edit.
 
 نقل الخطة يحفظ ملف عمل مرقم داخل مجلد الخطط، ولا يترك نسخة توهم بأنها لم تنفذ. لا يبرر التدقيق تبديل المعادلات دون دليل، ولا إغلاق الخطة قبل التحقق من جميع بنودها.
+
+## 2026-11-22 authorized usability execution — PLAN-0019 r3
+
+- D-034: Latest user execution request authorizes the discussed basic ready-composition UI, short study/method/acquisition-date names, automatic saved NDVI thermal input and independent real-data reviewer after implementation. D-031's public enhanced-display/preview controls are deferred. Basic recipes apply necessary metadata calibration/QA automatically and record TOA explicitly; no atmospheric correction is implied. Additional vegetation drivers require their own justified thermal equations. Retain actual sensor/field/host evidence limits and old results.
+
+اعتمد المستخدم تنفيذ التبسيط ثم المراجعة بإيجنت مستقل على مرئيات الاختبار. أُجلت تحسينات العرض والمعاينة، وتبقى المعايرة والجودة والتوثيق العلمي ضرورية. لا تعوض سهولة الواجهة غياب بيانات الغلاف الجوي أو التحقق الحقلي.
+
+## 2026-11-22 documentation followup and publication hold
+
+- D-035: User requests updated EN/AR README and index for current changes, and explicitly reserves publication until after owner tool approval and a subsequent direct instruction to upload to main. Documentation changes are local; no publication, commit, merge or deployment is authorized by this followup. Preserve this hold in current state and handoffs.
+
+تحديث التوثيق لا يعني اعتماد الأدوات. ينتظر الرفع اعتماد صاحب المشروع ثم طلبه الصريح بالنشر على الفرع الرئيسي.

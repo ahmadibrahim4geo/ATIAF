@@ -17,7 +17,18 @@ try:
 except ImportError:
     arcpy = None
 from atiaf_core.tool_contract import CATALOG, SENSORS, title, label, help_text
-from atiaf_core.ui_schema import fields, ui_rows, group_name
+from atiaf_core.ui_schema import fields, ui_rows, group_name, field_active
+
+
+def ensure_engine_paths():
+    """Restore this interpreter's compatible user-site at each Pro GP invocation.
+
+    Pro may reset sys.path after reading toolbox metadata. No package is installed
+    and no global environment setting is changed here.
+    """
+    candidate=site.getusersitepackages()
+    if isinstance(candidate,str) and Path(candidate).is_dir() and candidate not in sys.path:
+        sys.path.append(candidate)
 
 
 class NativeTool:
@@ -50,16 +61,16 @@ class NativeTool:
             p = self._field(spec)
             params.append(p)
         qa_param = param('apply_qa_mask', 'GPBoolean', default=True)
-        qa_mode = param('qa_mask_mode', 'GPString', default='Cloud_Only_Arid')
+        qa_mode = param('qa_mask_mode', 'GPString', default='Full_Strict')
         qa_mode.filter.type = 'ValueList'
         qa_mode_choices = [
-            ('Cloud_Only_Arid', 'Arid Region / Cloud Only (Recommended)', 'المناطق الجافة والصحراوية / سحب فقط (موصى به)'),
-            ('Full_Strict', 'Full Strict (Clouds, Cirrus, Shadows)', 'حجب صارم كامل (سحب وسمحاق وظلال)'),
+            ('Cloud_Only_Arid', 'Arid exploratory (may retain cloud/shadow pixels)', 'وضع جاف استكشافي (قد يُبقي خلايا السحب والظلال)'),
+            ('Full_Strict', 'Conservative (Clouds, Cirrus, Shadows) — Recommended', 'قناع محافظ (السحب والسمحاق والظلال) — موصى به'),
             ('Water_Protected', 'Water-Protected (Preserve Water & Coasts)', 'حماية المسطحات المائية والشواطئ'),
             ('None', 'None (Cloud-free scene)', 'بدون قناع (مرئية خالية من السحب)'),
         ]
         qa_mode.filter.list = [c[2 if self.language == 'ar' else 1] for c in qa_mode_choices]
-        qa_mode.value = qa_mode_choices[0][2 if self.language == 'ar' else 1]
+        qa_mode.value = qa_mode_choices[1][2 if self.language == 'ar' else 1]
         params.extend([qa_param, qa_mode, param('enable_mosaic', 'GPBoolean', default=False)])
         for row in ui_rows(self.tool_id):
             p = arcpy.Parameter(name='calc_' + row['id'], displayName=f"{row['id']} — {row[self.language]}",
@@ -93,7 +104,7 @@ class NativeTool:
     def _values(self, p):
         result = {}
         for spec in fields(self.tool_id):
-            if spec['when'] and not p[spec['when']].value:
+            if not field_active(spec,{k:bool(v.value) for k,v in p.items()}):
                 continue
             v = p[spec['name']]
             value = bool(v.value) if spec['kind'] == 'bool' else v.valueAsText
@@ -107,8 +118,8 @@ class NativeTool:
         if 'qa_mask_mode' in p and p['qa_mask_mode'].valueAsText:
             val_text = p['qa_mask_mode'].valueAsText
             for code, en_name, ar_name in [
-                ('Cloud_Only_Arid', 'Arid Region / Cloud Only (Recommended)', 'المناطق الجافة والصحراوية / سحب فقط (موصى به)'),
-                ('Full_Strict', 'Full Strict (Clouds, Cirrus, Shadows)', 'حجب صارم كامل (سحب وسمحاق وظلال)'),
+                ('Cloud_Only_Arid', 'Arid exploratory (may retain cloud/shadow pixels)', 'وضع جاف استكشافي (قد يُبقي خلايا السحب والظلال)'),
+                ('Full_Strict', 'Conservative (Clouds, Cirrus, Shadows) — Recommended', 'قناع محافظ (السحب والسمحاق والظلال) — موصى به'),
                 ('Water_Protected', 'Water-Protected (Preserve Water & Coasts)', 'حماية المسطحات المائية والشواطئ'),
                 ('None', 'None (Cloud-free scene)', 'بدون قناع (مرئية خالية من السحب)'),
             ]:
@@ -130,9 +141,10 @@ class NativeTool:
         if 'qa_mask_mode' in p and 'apply_qa_mask' in p:
             p['qa_mask_mode'].enabled = bool(p['apply_qa_mask'].value)
         for spec in fields(self.tool_id):
-            p[spec['name']].enabled = not spec['when'] or bool(p[spec['when']].value)
+            p[spec['name']].enabled = field_active(spec,{k:bool(v.value) for k,v in p.items()})
 
     def updateMessages(self, parameters):
+        ensure_engine_paths()
         p = {x.name: x for x in parameters}
         for item in parameters:
             item.clearMessage()
@@ -143,7 +155,8 @@ class NativeTool:
             values = self._values(p)
             if self.tool_id == 'geological_composites':
                 from atiaf_core.composites.engine import validate_request
-                selected = [r['id'] for r in ui_rows(self.tool_id) if p['calc_' + r['id']].value]
+                from atiaf_core.basic_composites import basic_request
+                selected, values = basic_request(values)
                 if selected:
                     validate_request(p['input_folder'].valueAsText, selected, p['sensor_product'].valueAsText or 'AUTO',
                         values, bool(p['apply_qa_mask'].value), bool(p['enable_mosaic'].value), self._crs(p['output_crs']))
@@ -167,7 +180,7 @@ class NativeTool:
             if selected:
                 preflight(self.tool_id, scenes, selected, bool(p['apply_qa_mask'].value), bool(p['enable_mosaic'].value), crs, values)
         except ImportError as exc:
-            p['input_folder'].setErrorMessage(self._error(f'Missing dependency: {exc}. See documentation/en/INSTALLATION.md'))
+            p['sensor_product'].setErrorMessage(self._error(f'Missing dependency: {exc}. See documentation/en/INSTALLATION.md'))
         except Exception as exc:
             p['input_folder'].setErrorMessage(self._error(str(exc)))
 
@@ -186,6 +199,7 @@ class NativeTool:
         return sr.exportToString().split(';')[0]
 
     def execute(self, parameters, messages):
+        ensure_engine_paths()
         from atiaf_core.workflow import run_tool
         p = {x.name: x for x in parameters}
         aoi, aoi_crs = None, None
@@ -202,8 +216,12 @@ class NativeTool:
                     raise ValueError('AOI is empty; supply a valid polygon')
                 aoi = unary_union(shapes)
             selected = [r['id'] for r in ui_rows(self.tool_id) if p['calc_' + r['id']].value]
+            values=self._values(p)
+            if self.tool_id=='geological_composites':
+                from atiaf_core.basic_composites import basic_request
+                selected,values=basic_request(values)
             result = run_tool(self.tool_id, p['input_folder'].valueAsText, selected,
-                              sensor=p['sensor_product'].valueAsText or 'AUTO', options=self._values(p),
+                              sensor=p['sensor_product'].valueAsText or 'AUTO', options=values,
                               apply_qa=bool(p['apply_qa_mask'].value), mosaic=bool(p['enable_mosaic'].value),
                               aoi_geometry=aoi, aoi_crs=aoi_crs, output_crs=self._crs(p['output_crs']),
                               output_folder=p['output_folder'].valueAsText,

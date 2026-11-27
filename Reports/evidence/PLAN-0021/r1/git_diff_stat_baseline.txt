@@ -1,0 +1,74 @@
+ .agent-development-log/INDEX.md                    |   4 +-
+ .agent-development-log/STATE.md                    |   8 +-
+ .agent-development-log/reports/0061.md             |  22 +-
+ .agent-development-log/reports/0062.md             |  24 --
+ .agent-development-log/reports/0063.md             |  55 ---
+ ArcGIS Pro Tools/atiaf_arcgis.py                   |  30 +-
+ CHANGELOG.md                                       |  14 +
+ ..._Legacy_Imagery_and_Geological_Outputs_Audit.md | 457 ---------------------
+ ...nced_ENVI_and_Geoscience_Indices_Integration.md |   2 +-
+ Development_Plans/INDEX.md                         |  10 +-
+ PROJECT_STATE.md                                   |  19 +-
+ QGIS Tools/Distribution/README.md                  |   2 +-
+ QGIS Tools/atiaf/algorithms/common.py              |  17 +-
+ QGIS Tools/atiaf/algorithms/parameters_panel.py    |  28 +-
+ QGIS Tools/atiaf/metadata.txt                      |   2 +-
+ README.ar.md                                       |  65 ++-
+ README.md                                          |  67 ++-
+ ...29_legacy_imagery_audit_fixes_and_validation.md |   2 +-
+ ...ial_feedback_and_proposed_usability_revision.md |   2 +-
+ Reports/INDEX.md                                   |   7 +-
+ atiaf_core/__init__.py                             |   2 +-
+ atiaf_core/composites/engine.py                    |  88 ++--
+ atiaf_core/environment/engine.py                   |  10 +-
+ atiaf_core/geology/engine.py                       |   4 -
+ atiaf_core/indices/engine.py                       |   4 -
+ atiaf_core/raster/masks.py                         |  19 +-
+ atiaf_core/raster/safe_io.py                       |  20 +-
+ atiaf_core/raster/windowed.py                      |   3 +-
+ atiaf_core/raster/workspace.py                     |  16 +-
+ atiaf_core/temperature/ndvi_retrieval.py           | 157 ++++---
+ atiaf_core/temporal/engine.py                      |  14 +-
+ atiaf_core/ui_schema.py                            |  64 ++-
+ atiaf_core/urban/engine.py                         |  12 +-
+ atiaf_core/workflow.py                             |   5 +-
+ documentation/ar/GEOLOGICAL_COLOR_COMPOSITES.html  |  45 +-
+ documentation/ar/GEOLOGICAL_COLOR_COMPOSITES.md    |  61 +--
+ documentation/ar/INSTALLATION.html                 |   4 +-
+ documentation/ar/INSTALLATION.md                   |   4 +-
+ documentation/ar/QUICK_START.html                  |   3 +-
+ documentation/ar/QUICK_START.md                    |   2 +
+ documentation/ar/SURFACE_TEMPERATURE.html          |   6 +-
+ documentation/ar/SURFACE_TEMPERATURE.md            |   8 +
+ documentation/ar/TOOL_UI_AND_WORKSPACE.html        |   5 +-
+ documentation/ar/TOOL_UI_AND_WORKSPACE.md          |   6 +
+ documentation/en/GEOLOGICAL_COLOR_COMPOSITES.html  |  45 +-
+ documentation/en/GEOLOGICAL_COLOR_COMPOSITES.md    |  61 +--
+ documentation/en/INSTALLATION.html                 |   4 +-
+ documentation/en/INSTALLATION.md                   |   4 +-
+ documentation/en/QUICK_START.html                  |   3 +-
+ documentation/en/QUICK_START.md                    |   2 +
+ documentation/en/SURFACE_TEMPERATURE.html          |   5 +-
+ documentation/en/SURFACE_TEMPERATURE.md            |   6 +
+ documentation/en/TOOL_UI_AND_WORKSPACE.html        |   5 +-
+ documentation/en/TOOL_UI_AND_WORKSPACE.md          |   6 +
+ documentation/index.html                           | 165 +++++---
+ documentation/project/DECISIONS.md                 |  12 +
+ documentation/project/PROJECT_SPECIFICATION.md     |   4 +
+ documentation/project/PROJECT_SPECIFICATION_AR.md  |   4 +
+ documentation/site_template.html                   |  80 ++--
+ index.html                                         | 165 +++++---
+ pyproject.toml                                     |   2 +-
+ scientific_library/composites/support.json         |   7 +-
+ tests/native_arcgis/test_arcgis_workflow.py        |   2 +-
+ tests/native_arcgis/test_composites.py             |  53 +--
+ tests/native_qgis/test_composites.py               | 119 ++----
+ tests/native_qgis/test_packaged_plugin.py          |   3 +-
+ tests/native_qgis/test_qgis_provider.py            |   2 +-
+ tests/test_geological_composites.py                |   7 +-
+ tests/test_legacy_profiles_and_audit.py            |   2 +-
+ tests/test_workflow_repair.py                      |   4 +-
+ tools/build_documentation.py                       |   6 +-
+ tools/test_documentation.mjs                       |  37 +-
+ tools/verify_legacy_ndvi.py                        |   2 +-
+ 73 files changed, 887 insertions(+), 1329 deletions(-)

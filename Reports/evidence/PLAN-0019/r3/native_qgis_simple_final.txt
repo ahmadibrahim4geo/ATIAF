@@ -1,0 +1,19 @@
+test_recipes_native_both_languages_and_queued_rgb (__main__.NativeSimpleComposites.test_recipes_native_both_languages_and_queued_rgb) ... ERROR 5: Native_753_20230520.tif, band 1: dfMax should be strictly greater than dfMin
+ERROR 5: Native_753_20230520.tif, band 2: dfMax should be strictly greater than dfMin
+ERROR 5: Native_753_20230520.tif, band 3: dfMax should be strictly greater than dfMin
+ERROR 5: Native_CRC1_20230520.tif, band 1: dfMax should be strictly greater than dfMin
+ERROR 5: Native_CRC1_20230520.tif, band 2: dfMax should be strictly greater than dfMin
+ERROR 5: Native_CRC1_20230520.tif, band 3: dfMax should be strictly greater than dfMin
+ERROR 5: Native_753_20230520.tif, band 1: dfMax should be strictly greater than dfMin
+ERROR 5: Native_753_20230520.tif, band 2: dfMax should be strictly greater than dfMin
+ERROR 5: Native_753_20230520.tif, band 3: dfMax should be strictly greater than dfMin
+ERROR 5: Native_CRC1_20230520.tif, band 1: dfMax should be strictly greater than dfMin
+ERROR 5: Native_CRC1_20230520.tif, band 2: dfMax should be strictly greater than dfMin
+ERROR 5: Native_CRC1_20230520.tif, band 3: dfMax should be strictly greater than dfMin
+ok
+test_simple_panel_has_no_enhancement_or_preview_controls (__main__.NativeSimpleComposites.test_simple_panel_has_no_enhancement_or_preview_controls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 6.775s
+
+OK

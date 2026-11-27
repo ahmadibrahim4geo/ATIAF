@@ -1,27 +1,23 @@
 # Project development state — agent handoff
 
 Read with INDEX.md and the linked reports. Independently inspect code and tests.
-Recorded steps: 63
+Recorded steps: 66
 
 ## Latest records
 
-- #0054 [in_progress] Deliver legacy imagery audit report0029 and local1.0.4.dev0; retain four partial acceptance criteria (related: #0053)
-- #0055 [proposed] Discuss actual Pro trial errors, short user filenames and NDVI-first vegetation-driven thermal UI (related: #0054)
-- #0056 [in_progress] Clarify automatic NDVI thermal assistance and explain current geological composite controls before implementation (related: #0055)
 - #0057 [in_progress] Prioritize basic band composition; defer enhancement UI and clarify direct versus ratio method (related: #0056)
 - #0058 [proposed] Comprehensive plan discussion: Pro environment, short naming, simple LST and geological composites (related: #0057)
 - #0059 [in_progress] Execute PLAN-0019 r2: usability, geological composites, legacy support, ENVI integration and dual-scene testing (related: #0058)
 - #0060 [completed] Deliver PLAN-0019 r2: 8-pillar usability, geological presets, multi-generation support, ENVI indices and dual-scene validation report 0031 (related: #0059)
-- #0061 [active] Intaking PLAN-0020: Advanced ENVI & geoscience indices integration and intelligent QA mask engine (related: #0060)
-- #0062 [in_progress] Executing PLAN-0020: Granular QA masks, negative reflectance safety, and ENVI/geoscience indices (related: #0061)
-- #0063 [completed] Deliver PLAN-0020: Intelligent QA mask engine, elimination of white holes, ENVI indices, and dual-scene validation report 0032 (related: #0061, #0062)
+- #0061 [approved] Intake PLAN-0021 scientific and technical audit remediation
+- #0062 [in_progress] PLAN-0021 baseline and source defect matrix recorded (related: #0061)
+- #0063 [in_progress] PLAN-0021 bounded QA, FAO proxy, NDVI and fingerprint remediation (related: #0061 #0062)
+- #0064 [in_progress] PLAN-0021 remains Active with 13 partial acceptance criteria (related: #0063)
+- #0065 [approved] PLAN-0021 r2 direct-main publication authorized (related: #0064)
+- #0066 [in_progress] PLAN-0021 r2 README and portal preflight verified for direct-main publication (related: #0065)
 
 ## Open/blocked records (confirm whether still applicable)
 
-- #0033: proposed — Record discussion requirements: manual band UI and QGIS-owned distribution
-- #0034: proposed — Research additional indices; group calculations and clarify LST controls
-- #0035: in_progress — Recorded r3 index research and grouped calculation/temperature requirements
-- #0036: proposed — Clarify NDVI-assisted LST requirement and Sentinel-1 scope
 - #0037: in_progress — Recorded NDVI-assisted LST gap and honest Sentinel-1 status
 - #0038: proposed — Require bilingual interpretation and sourced locally adjustable index classes
 - #0039: in_progress — Recorded r5 output interpretation and locally adjustable classification scope
@@ -38,3 +34,7 @@ Recorded steps: 63
 - #0057: in_progress — Prioritize basic band composition; defer enhancement UI and clarify direct versus ratio method
 - #0058: proposed — Comprehensive plan discussion: Pro environment, short naming, simple LST and geological composites
 - #0059: in_progress — Execute PLAN-0019 r2: usability, geological composites, legacy support, ENVI integration and dual-scene testing
+- #0062: in_progress — PLAN-0021 baseline and source defect matrix recorded
+- #0063: in_progress — PLAN-0021 bounded QA, FAO proxy, NDVI and fingerprint remediation
+- #0064: in_progress — PLAN-0021 remains Active with 13 partial acceptance criteria
+- #0066: in_progress — PLAN-0021 r2 README and portal preflight verified for direct-main publication

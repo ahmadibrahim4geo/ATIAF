@@ -1,0 +1,38 @@
+test_ambiguous_salinity_formula_is_gated_without_rewriting_legacy (test_scientific_audit_qa.ScientificAuditQATests.test_ambiguous_salinity_formula_is_gated_without_rewriting_legacy) ... ok
+test_fingerprint_changes_with_quality_policy (test_scientific_audit_qa.ScientificAuditQATests.test_fingerprint_changes_with_quality_policy) ... ok
+test_none_mode_still_rejects_structural_invalidity (test_scientific_audit_qa.ScientificAuditQATests.test_none_mode_still_rejects_structural_invalidity) ... ok
+test_strict_mode_masks_c2_quality_flags (test_scientific_audit_qa.ScientificAuditQATests.test_strict_mode_masks_c2_quality_flags) ... ok
+test_thermal_base_ndvi_uses_the_shared_formula (test_scientific_audit_qa.ScientificAuditQATests.test_thermal_base_ndvi_uses_the_shared_formula) ... FAIL
+test_water_protection_never_revives_fill_snow_or_cloud (test_scientific_audit_qa.ScientificAuditQATests.test_water_protection_never_revives_fill_snow_or_cloud) ... ok
+test_workflow_default_and_disabled_optional_qa_preserve_hard_invalid (test_scientific_audit_qa.ScientificAuditQATests.test_workflow_default_and_disabled_optional_qa_preserve_hard_invalid) ... ok
+
+======================================================================
+FAIL: test_thermal_base_ndvi_uses_the_shared_formula (test_scientific_audit_qa.ScientificAuditQATests.test_thermal_base_ndvi_uses_the_shared_formula)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_scientific_audit_qa.py", line 101, in test_thermal_base_ndvi_uses_the_shared_formula
+    np.testing.assert_array_equal(np.isnan(actual), np.isnan(expected))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 2 / 3 (66.7%)
+Mismatch at indices:
+ [0, 0]: True (ACTUAL), False (DESIRED)
+ [0, 2]: True (ACTUAL), False (DESIRED)
+ ACTUAL: array([[ True,  True,  True]])
+ DESIRED: array([[False,  True, False]])
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.517s
+
+FAILED (failures=1)

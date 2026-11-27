@@ -1,0 +1,8 @@
+test_none_mode_still_rejects_structural_invalidity (test_scientific_audit_qa.ScientificAuditQATests.test_none_mode_still_rejects_structural_invalidity) ... ok
+test_strict_mode_masks_c2_quality_flags (test_scientific_audit_qa.ScientificAuditQATests.test_strict_mode_masks_c2_quality_flags) ... ok
+test_water_protection_never_revives_fill_snow_or_cloud (test_scientific_audit_qa.ScientificAuditQATests.test_water_protection_never_revives_fill_snow_or_cloud) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.011s
+
+OK

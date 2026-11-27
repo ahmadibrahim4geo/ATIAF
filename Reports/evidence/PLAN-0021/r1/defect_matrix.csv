@@ -1,0 +1,17 @@
+id,priority,baseline_status,current_evidence,next_verification
+ATF-01,P0,PARTIAL,"Conservative Full_Strict is now default; arid remains explicit exploratory. Landsat9 bit-oracle comparison found 27788 arid-only pixels with zero mask-code disagreement",Independent labeled cloud/shadow/desert/water samples and full sensor QA policy
+ATF-02,P0,PARTIAL,"Current production engines no longer call global epsilon clamp; masks.py still exposes clamp_negative helper",Independent signed/zero/near-zero formula oracle and raster comparison
+ATF-03,P0,PARTIAL,"Current ndvi_retrieval.py reads scene THERMAL K1/K2; legacy metadata/platform/band verification pending",L8/L9/TM/ETM+ metadata fixtures and real products
+ATF-04,P0,PARTIAL,"Current NDVI RTE requires explicit atmosphere/emissivity/provenance; official ST separate",Independent thermal oracle plus QA and real-product checks
+ATF-05,P0,PARTIAL,"Legacy SWIR1/NIR gated; new FAO Red/NIR method has distinct ID, synthetic and full real L9 numerical/QA oracle; old outputs preserved",No field salinity/EC calibration; L8 real and Pro native per-method checks pending
+ATF-06,P1,PARTIAL,"RED tests reproduced water+fill/snow revival and None-mode saturation admission; fixes pass synthetic truth table",All schemas/band-specific saturation and real/native quality verification
+ATF-07,P1,PARTIAL,"Thermal helper now calls shared Tool01 NDVI formula; RED near-zero divergence then GREEN parity",Per-pixel real Tool01/Tool02 grid and QA parity plus external NDVI checks
+ATF-08,P1,PARTIAL,"Current NDVI run no longer swallows write exception; failure/recovery matrix untested",Fault injection and output preservation
+ATF-09,P1,PARTIAL,"Spectral-index fingerprint now includes mode, QA/metadata sources, product semantics, engine/method revision and CRS; RED/GREEN policy test",Other engines and source/parameter/concurrent-run fingerprint tests
+ATF-10,P1,OPEN,"65-definition catalog and attribution require method-by-method review",Scientific methods/calibration matrix and primary source audit
+ATF-11,P1,OPEN,"Existing support claims exceed observed sensor/host combinations",Sensor/product/method/host evidence matrix
+ATF-12,P1,OPEN,"CRS/grid/mosaic/temporal behavior not fully independently reproduced",Known-grid oracle and real scene comparison
+ATF-13,P1,CONFIRMED,"203 existing headless tests pass but scientific/native/real acceptance is incomplete",Independent formula and raster/native/real test matrix
+ATF-14,P1,OPEN,"pyproject declares Python >=3.9; workflow coverage must be compared with supported runtimes",CI and metadata matrix
+ATF-15,P2,CONFIRMED,"report 0032 broad completion/white-hole wording exceeds coverage evidence; report 0035 already narrows claims",New correction report and synchronized EN/AR docs
+ATF-16,P2,OPEN,"Local development packages exist; clean installation and persistent release remain unverified",Isolated clean installs and package hash/readback

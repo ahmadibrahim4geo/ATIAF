@@ -1,0 +1,12 @@
+test_ambiguous_salinity_formula_is_gated_without_rewriting_legacy (test_scientific_audit_qa.ScientificAuditQATests.test_ambiguous_salinity_formula_is_gated_without_rewriting_legacy) ... ok
+test_fingerprint_changes_with_quality_policy (test_scientific_audit_qa.ScientificAuditQATests.test_fingerprint_changes_with_quality_policy) ... ok
+test_none_mode_still_rejects_structural_invalidity (test_scientific_audit_qa.ScientificAuditQATests.test_none_mode_still_rejects_structural_invalidity) ... ok
+test_strict_mode_masks_c2_quality_flags (test_scientific_audit_qa.ScientificAuditQATests.test_strict_mode_masks_c2_quality_flags) ... ok
+test_thermal_base_ndvi_uses_the_shared_formula (test_scientific_audit_qa.ScientificAuditQATests.test_thermal_base_ndvi_uses_the_shared_formula) ... ok
+test_water_protection_never_revives_fill_snow_or_cloud (test_scientific_audit_qa.ScientificAuditQATests.test_water_protection_never_revives_fill_snow_or_cloud) ... ok
+test_workflow_default_and_disabled_optional_qa_preserve_hard_invalid (test_scientific_audit_qa.ScientificAuditQATests.test_workflow_default_and_disabled_optional_qa_preserve_hard_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.503s
+
+OK

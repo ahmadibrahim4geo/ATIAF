@@ -1,11 +1,13 @@
 {
-  "date": "2026-11-15",
-  "scope": "Runtime inventory and observed evidence; original candidate/sensor registries remain proposal baselines. No full mission/product support claim.",
-  "real_product_validation": "NOT_RUN",
+  "date": "2026-11-27",
+  "scope": "Runtime inventory and observed evidence; original candidate/sensor registries remain proposal baselines. PLAN-0021 adds bounded QA and FAO proxy evidence; no full mission/product or field support claim.",
+  "real_product_validation": "PARTIAL_LANDSAT_8_9_ONLY",
   "clean_machine_validation": "NOT_RUN",
   "profiles_observed": [
     "Synthetic Landsat 8 C2 L2 SR/ST",
-    "Synthetic Landsat 7 C2 L2 SR/ST"
+    "Synthetic Landsat 7 C2 L2 SR/ST",
+    "Real Landsat 8 legacy L1T and Landsat 9 C2 L2 SR/ST (limited methods)",
+    "NDSI_SALINITY_FAO_V1 full-raster numeric/QA oracle on real Landsat 9 C2 L2 SR; no field salinity validation"
   ],
   "tools": {
     "spectral_indices": [
@@ -98,6 +100,18 @@
         "availability": "CONDITIONAL_PREFLIGHT_REQUIRED",
         "native_fixture_evidence": "Not asserted individually by this repair",
         "source": "atiaf_core/tool_contract.py; workflow.py; runtime numerical registry"
+      },
+      {
+        "id": "NDSI_SALINITY",
+        "availability": "GATED_UNVERIFIED_LEGACY_FORMULA",
+        "native_fixture_evidence": "Not asserted; legacy compute retained for historical interpretation only",
+        "source": "PLAN-0021 ATF-05; FAO GSSmap Table 3.2 conflicts with this ID's old SWIR1/NIR formula"
+      },
+      {
+        "id": "NDSI_SALINITY_FAO_V1",
+        "availability": "CONDITIONAL_LANDSAT_8_9_C2_L2_SR_ONLY",
+        "native_fixture_evidence": "Not yet tested in GIS host; synthetic workflow and full-raster real L9 independent numerical/QA readback pass",
+        "source": "FAO GSSmap Technical Manual Table 3.2; Reports/evidence/PLAN-0021/r1/fao_real_readback.json; no EC/field accuracy"
       },
       {
         "id": "MSAVI",
@@ -292,6 +306,6 @@
       }
     ]
   },
-  "development_version": "1.0.2.dev0",
-  "consolidated_scope": "Manual band UI, thematic groups, local NDVI classes, user-parameterized NDVI/RTE retrieval and bilingual interpretation; real-product validation NOT_RUN"
+  "development_version": "1.0.6.dev0",
+  "consolidated_scope": "PLAN-0021 partial QA and salinity-formula correction; real Landsat 9 numeric readback is limited to tested methods and does not establish native host or field acceptance"
 }

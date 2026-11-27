@@ -29,7 +29,7 @@ def verify(scene,output,receipt,host,language):
     else:
         from atiaf_core.workflow import run_tool
         result=run_tool('spectral_indices',scene,['NDVI'],options={'allow_toa':True},output_folder=output,language=language)
-    path=Path(result['OUTPUT_RASTERS'][0]);assert 'NDVI_TOA' in path.name
+    path=Path(result['OUTPUT_RASTERS'][0]);assert path.parent.name=='NDVI_TOA'
     m=dict(re.findall(r'^\s*([A-Z0-9_]+)\s*=\s*"?([^"\r\n]+?)"?\s*$',next(scene.glob('*_MTL.txt')).read_text('utf-8'),re.M))
     with rasterio.open(path) as ds:
         rng=np.random.default_rng(9814)

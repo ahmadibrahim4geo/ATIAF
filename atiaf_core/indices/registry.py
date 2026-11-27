@@ -84,6 +84,13 @@ def calc_ndsi_salinity(bands, **unused):
     return _safe_divide(s1 - n, s1 + n)
 
 
+def calc_ndsi_salinity_fao_v1(bands, **unused):
+    """FAO GSSmap Table 3.2 Red/NIR example; proxy, not calibrated salinity."""
+    red, nir = bands[BandRole.RED], bands[BandRole.NIR]
+    valid = np.isfinite(red) & np.isfinite(nir) & (red >= 0) & (nir >= 0) & ((red + nir) > 0)
+    return np.where(valid, _safe_divide(red - nir, red + nir), np.nan)
+
+
 def calc_gndvi(bands: Dict[BandRole, np.ndarray], **_) -> np.ndarray:
     nir = bands[BandRole.NIR]
     green = bands[BandRole.GREEN]
@@ -492,11 +499,14 @@ _FUNCS = {
     'CIGREEN': calc_cigreen,
     'CIREDEDGE': calc_cirededge,
     'NDSI_SALINITY': calc_ndsi_salinity,
+    'NDSI_SALINITY_FAO_V1': calc_ndsi_salinity_fao_v1,
 }
 for row in DEFINITIONS:
     INDEX_CATALOG[row['id']] = SpectralIndexDefinition(
         id=row['id'], acronym=row['id'], name_en=row['en'], name_ar=row['ar'], category=row['category'],
         required_roles=[BandRole(r) for r in row['roles']],
         compute_fn=_FUNCS[row['id']], formula_text=row['formula'],
-        valid_range=(-float('inf'), float('inf')), citation=row['citation'],
-        notes='Numerical implementation; real-product sensor validation remains separate')
+        valid_range=row.get('valid_range', (-float('inf'), float('inf'))), citation=row['citation'],
+        notes=('Unverified legacy formula; new runs gated pending method review' if row.get('status') == 'EXPERIMENTAL_UNVERIFIED_FORMULA'
+               else 'FAO Red/NIR example; equals negative NDVI on the same inputs; full-raster L9 numerical check, not calibrated salinity' if row.get('status') == 'FAO_FORMULA_NUMERICALLY_CHECKED_L9_REAL_L8_SYNTHETIC'
+               else 'Numerical implementation; real-product sensor validation remains separate'))

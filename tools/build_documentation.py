@@ -67,13 +67,15 @@ def render_markdown(text):
 def main():
     folder = ROOT/'documentation'
     template = (folder/'site_template.html').read_text('utf-8')
+    template = template.replace('__PORTAL_CSS__', (folder/'portal.css').read_text('utf-8'))
+    template = template.replace('__PORTAL_JS__', (folder/'portal.js').read_text('utf-8'))
     portal = template.replace('__CALCULATIONS__', json.dumps(CATALOG, ensure_ascii=False).replace('</', '<\\/'))
     portal = portal.replace('__VERSION__', __version__)
     portal = portal.replace('__TITLES__', json.dumps(TITLES, ensure_ascii=False).replace('</', '<\\/'))
-    (folder/'index.html').write_text(portal, 'utf-8')
+    (folder/'index.html').write_text(portal.replace('__DOC_BASE__', ''), 'utf-8')
     root_portal = re.sub(r'(href|src)="(assets/|ar/|en/|project/)', r'\1="documentation/\2', portal)
     root_portal = root_portal.replace('href="../', 'href="').replace("a.href=lang+", "a.href='documentation/'+lang+")
-    (ROOT/'index.html').write_text(root_portal, 'utf-8')
+    (ROOT/'index.html').write_text(root_portal.replace('__DOC_BASE__', 'documentation/'), 'utf-8')
     for language in ('en', 'ar'):
         cards = ['# ' + ('Calculation catalog' if language == 'en' else 'دليل الحسابات'),
                  ('Local implementation definitions; conditional availability is not real-product validation. '

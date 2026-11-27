@@ -154,7 +154,8 @@ class ConsolidatedChanges(unittest.TestCase):
                     for lang in ('en','ar'):
                         self.assertTrue(all(item[lang][key] for key in ('meaning','range','units','caution')))
                     self.assertIn('STANDARD',item['classification_status'])
-        self.assertIn('No universal fixed',CATALOG['spectral_indices'][-2]['interpretation']['en']['range'])
+        ci = next(row for row in CATALOG['spectral_indices'] if row['id'] == 'CIREDEDGE')
+        self.assertIn('No universal fixed', ci['interpretation']['en']['range'])
     def test_generated_catalogs_retain_interpretation_and_local_class_warning(self):
         root=Path(__file__).resolve().parents[1]
         for lang,warning in [('en','NOT an international standard'),('ar','وليست معيارًا دوليًا')]:

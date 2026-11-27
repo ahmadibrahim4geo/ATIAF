@@ -1,0 +1,957 @@
+test_advanced_modalities (unittest.loader._FailedTest.test_advanced_modalities) ... ERROR
+test_consolidated_changes (unittest.loader._FailedTest.test_consolidated_changes) ... ERROR
+test_expanded_catalog_environment (unittest.loader._FailedTest.test_expanded_catalog_environment) ... ERROR
+test_geological_composites (unittest.loader._FailedTest.test_geological_composites) ... ERROR
+test_collection1_l1_qa_schema_not_precollection (test_legacy_profiles_and_audit.HistoricalProducts.test_collection1_l1_qa_schema_not_precollection) ... ok
+test_collection1_sr_never_uses_collection2_offset (test_legacy_profiles_and_audit.HistoricalProducts.test_collection1_sr_never_uses_collection2_offset) ... ok
+test_collection2_l1_and_l2_keep_distinct_physical_scaling (test_legacy_profiles_and_audit.HistoricalProducts.test_collection2_l1_and_l2_keep_distinct_physical_scaling) ... ok
+test_companion_espa_and_mtl_identity_checked (test_legacy_profiles_and_audit.HistoricalProducts.test_companion_espa_and_mtl_identity_checked) ... ok
+test_explicit_espa_sr_band_metadata (test_legacy_profiles_and_audit.HistoricalProducts.test_explicit_espa_sr_band_metadata) ... ok
+test_generation_mixture_not_silently_mosaicked (test_legacy_profiles_and_audit.HistoricalProducts.test_generation_mixture_not_silently_mosaicked) ... ERROR
+test_legacy_identity_not_inferred_from_folder_name (test_legacy_profiles_and_audit.HistoricalProducts.test_legacy_identity_not_inferred_from_folder_name) ... ok
+test_legacy_ndvi_is_opt_in_and_named_toa (test_legacy_profiles_and_audit.HistoricalProducts.test_legacy_ndvi_is_opt_in_and_named_toa) ... ERROR
+test_metadata_conflict_and_missing_coefficients_fail_safe (test_legacy_profiles_and_audit.HistoricalProducts.test_metadata_conflict_and_missing_coefficients_fail_safe) ... ok
+test_metadata_path_and_xml_entity_rejections (test_legacy_profiles_and_audit.HistoricalProducts.test_metadata_path_and_xml_entity_rejections) ... ok
+test_missing_rgb_band_fails_before_writes (test_legacy_profiles_and_audit.HistoricalProducts.test_missing_rgb_band_fails_before_writes) ... ERROR
+test_mss123_uses_bands4_to7_without_thermal (test_legacy_profiles_and_audit.HistoricalProducts.test_mss123_uses_bands4_to7_without_thermal) ... ok
+test_mss45_uses_different_band_numbers_and_no_swir (test_legacy_profiles_and_audit.HistoricalProducts.test_mss45_uses_different_band_numbers_and_no_swir) ... ok
+test_mtl_xml_and_json (test_legacy_profiles_and_audit.HistoricalProducts.test_mtl_xml_and_json) ... ok
+test_sentinel_missing_available_band_offset_and_quantification_rejected (test_legacy_profiles_and_audit.HistoricalProducts.test_sentinel_missing_available_band_offset_and_quantification_rejected) ... ok
+test_sentinel_old_baseline_zero_offset_and_missing_modern_offset_rejected (test_legacy_profiles_and_audit.HistoricalProducts.test_sentinel_old_baseline_zero_offset_and_missing_modern_offset_rejected) ... ok
+test_sentinel_per_band_offset_quantum_and_namespace (test_legacy_profiles_and_audit.HistoricalProducts.test_sentinel_per_band_offset_quantum_and_namespace) ... ok
+test_tm_etm_roles_and_slc_dates (test_legacy_profiles_and_audit.HistoricalProducts.test_tm_etm_roles_and_slc_dates) ... ok
+test_mosaic_temporal (unittest.loader._FailedTest.test_mosaic_temporal) ... ERROR
+test_geospatial_packages_available (test_package_and_registries.TestEnvironmentLibraries.test_geospatial_packages_available)
+Verifies core standalone Python libraries needed for headless calculations. ... ok
+test_json_files_well_formed (test_package_and_registries.TestRepositoryStructure.test_json_files_well_formed) ... ok
+test_link_checks_use_project_relative_exclusions (test_package_and_registries.TestRepositoryStructure.test_link_checks_use_project_relative_exclusions) ... ok
+test_no_broken_local_markdown_links (test_package_and_registries.TestRepositoryStructure.test_no_broken_local_markdown_links) ... FAIL
+test_required_files_exist (test_package_and_registries.TestRepositoryStructure.test_required_files_exist) ... ok
+test_candidate_indices (test_package_and_registries.TestScientificRegistries.test_candidate_indices) ... ok
+test_sensor_registry (test_package_and_registries.TestScientificRegistries.test_sensor_registry) ... ok
+test_docs_index_html (test_packaging.TestPackagingAndReleaseReadiness.test_docs_index_html) ... ok
+test_pyproject_toml_structure (test_packaging.TestPackagingAndReleaseReadiness.test_pyproject_toml_structure) ... ok
+test_readme_and_changelog (test_packaging.TestPackagingAndReleaseReadiness.test_readme_and_changelog) ... ok
+test_run_diagnostics_cli (test_packaging.TestPackagingAndReleaseReadiness.test_run_diagnostics_cli)
+Verifies that the CLI diagnostics utility runs and returns 0 errors. ... FAIL
+test_aster_post_2008_swir_degradation (test_product_recognition.TestAsterRecognition.test_aster_post_2008_swir_degradation) ... ok
+test_aster_pre_2008_valid_swir (test_product_recognition.TestAsterRecognition.test_aster_pre_2008_valid_swir) ... ok
+test_landsat7_slc_off_warning (test_product_recognition.TestLandsatRecognition.test_landsat7_slc_off_warning) ... ok
+test_landsat8_c2_l2_discovery (test_product_recognition.TestLandsatRecognition.test_landsat8_c2_l2_discovery) ... ok
+test_manual_band_mapper (test_product_recognition.TestManualBandMapping.test_manual_band_mapper) ... ok
+test_parent_directory_scan_ignores_work_results (test_product_recognition.TestSceneScanner.test_parent_directory_scan_ignores_work_results) ... ok
+test_single_scene_scan (test_product_recognition.TestSceneScanner.test_single_scene_scan) ... ok
+test_sentinel2_l1c_toa_warning (test_product_recognition.TestSentinel2Recognition.test_sentinel2_l1c_toa_warning) ... ok
+test_sentinel2_l2a_safe (test_product_recognition.TestSentinel2Recognition.test_sentinel2_l2a_safe) ... ok
+test_algorithm_names_and_display_names (test_qgis_adapter.TestQGISAlgorithmDefinitions.test_algorithm_names_and_display_names) ... ok
+test_canonical_parameter_names (test_qgis_adapter.TestQGISAlgorithmDefinitions.test_canonical_parameter_names) ... ok
+test_create_instance (test_qgis_adapter.TestQGISAlgorithmDefinitions.test_create_instance) ... ok
+test_metadata_conforms_to_qgis_standard (test_qgis_adapter.TestQGISMetadata.test_metadata_conforms_to_qgis_standard) ... ok
+test_metadata_file_exists (test_qgis_adapter.TestQGISMetadata.test_metadata_file_exists) ... ok
+test_class_factory (test_qgis_adapter.TestQGISPluginLifecycle.test_class_factory) ... ok
+test_provider_algorithms_instantiation (test_qgis_adapter.TestQGISPluginLifecycle.test_provider_algorithms_instantiation) ... ok
+test_provider_identity (test_qgis_adapter.TestQGISPluginLifecycle.test_provider_identity) ... ok
+test_raster_core (unittest.loader._FailedTest.test_raster_core) ... ERROR
+test_reports_html (unittest.loader._FailedTest.test_reports_html) ... ERROR
+test_spectral_indices (unittest.loader._FailedTest.test_spectral_indices) ... ERROR
+test_temperature_geology (unittest.loader._FailedTest.test_temperature_geology) ... ERROR
+test_no_duplicate_implementation_package (test_workflow_repair.TestNativeDialogContractWithDouble.test_no_duplicate_implementation_package) ... ok
+test_six_tools_order_empty_defaults_and_language (test_workflow_repair.TestNativeDialogContractWithDouble.test_six_tools_order_empty_defaults_and_language) ... FAIL
+test_actual_crs_reprojection (test_workflow_repair.TestWorkflowRepair.test_actual_crs_reprojection) ... ERROR
+test_auto_profile_rejects_potential_double_scaling (test_workflow_repair.TestWorkflowRepair.test_auto_profile_rejects_potential_double_scaling) ... ERROR
+test_cancellation_preserves_sources_and_leaves_no_partial_raster (test_workflow_repair.TestWorkflowRepair.test_cancellation_preserves_sources_and_leaves_no_partial_raster) ... ERROR
+test_cross_date_mosaic_rejected (test_workflow_repair.TestWorkflowRepair.test_cross_date_mosaic_rejected) ... ERROR
+test_default_destination_and_immutable_reruns (test_workflow_repair.TestWorkflowRepair.test_default_destination_and_immutable_reruns) ... ERROR
+test_degrees_and_feet_rejected (test_workflow_repair.TestWorkflowRepair.test_degrees_and_feet_rejected) ... 
+  test_degrees_and_feet_rejected (test_workflow_repair.TestWorkflowRepair.test_degrees_and_feet_rejected) (crs='EPSG:4326') ... ERROR
+  test_degrees_and_feet_rejected (test_workflow_repair.TestWorkflowRepair.test_degrees_and_feet_rejected) (crs='EPSG:2227') ... ERROR
+test_empty_selection_fails_without_outputs (test_workflow_repair.TestWorkflowRepair.test_empty_selection_fails_without_outputs) ... ERROR
+test_environment_and_geology (test_workflow_repair.TestWorkflowRepair.test_environment_and_geology) ... ERROR
+test_expert_invalid_wavelength_and_traversal_are_rejected (test_workflow_repair.TestWorkflowRepair.test_expert_invalid_wavelength_and_traversal_are_rejected) ... ERROR
+test_expert_mapping_is_executed_and_recorded (test_workflow_repair.TestWorkflowRepair.test_expert_mapping_is_executed_and_recorded) ... ERROR
+test_invalid_aoi_does_not_silently_process_full_extent (test_workflow_repair.TestWorkflowRepair.test_invalid_aoi_does_not_silently_process_full_extent) ... ERROR
+test_manifest_includes_exact_sources_and_options (test_workflow_repair.TestWorkflowRepair.test_manifest_includes_exact_sources_and_options) ... ERROR
+test_missing_dependencies_do_not_erase_arcgis_calculations (test_workflow_repair.TestWorkflowRepair.test_missing_dependencies_do_not_erase_arcgis_calculations) ... FAIL
+test_missing_qa_explicit_optout (test_workflow_repair.TestWorkflowRepair.test_missing_qa_explicit_optout) ... ERROR
+test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) ... 
+  test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='TVDI') ... ERROR
+  test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='SUHI') ... ERROR
+  test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='TCB') ... ERROR
+  test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='ALBEDO') ... ERROR
+test_polygon_clip_independent_of_mosaic (test_workflow_repair.TestWorkflowRepair.test_polygon_clip_independent_of_mosaic) ... ERROR
+test_quality_nodata_and_saturation (test_workflow_repair.TestWorkflowRepair.test_quality_nodata_and_saturation) ... ERROR
+test_raw_dn_valid_range_is_applied (test_workflow_repair.TestWorkflowRepair.test_raw_dn_valid_range_is_applied) ... ERROR
+test_same_date_mosaic_and_prior_outputs_preserved (test_workflow_repair.TestWorkflowRepair.test_same_date_mosaic_and_prior_outputs_preserved) ... ERROR
+test_sensor_mismatch_fails_without_outputs (test_workflow_repair.TestWorkflowRepair.test_sensor_mismatch_fails_without_outputs) ... ERROR
+test_temperature_unit_and_urban_selection (test_workflow_repair.TestWorkflowRepair.test_temperature_unit_and_urban_selection) ... ERROR
+test_temporal_computes_selected_metric (test_workflow_repair.TestWorkflowRepair.test_temporal_computes_selected_metric) ... ERROR
+test_unsafe_metadata_scene_id_is_rejected (test_workflow_repair.TestWorkflowRepair.test_unsafe_metadata_scene_id_is_rejected) ... ERROR
+
+======================================================================
+ERROR: test_advanced_modalities (unittest.loader._FailedTest.test_advanced_modalities)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_advanced_modalities
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_advanced_modalities.py", line 30, in <module>
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 9, in <module>
+    from atiaf_core.raster.clip import PolygonClipEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_consolidated_changes (unittest.loader._FailedTest.test_consolidated_changes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_consolidated_changes
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_consolidated_changes.py", line 11, in <module>
+    from atiaf_core.temperature.ndvi_retrieval import retrieve, validate
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\temperature\__init__.py", line 4, in <module>
+    from atiaf_core.temperature.engine import SurfaceTemperatureEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\temperature\engine.py", line 11, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_expanded_catalog_environment (unittest.loader._FailedTest.test_expanded_catalog_environment)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_expanded_catalog_environment
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_expanded_catalog_environment.py", line 8, in <module>
+    from atiaf_core.environment import EnvironmentalDroughtEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\environment\__init__.py", line 3, in <module>
+    from atiaf_core.environment.engine import EnvironmentalDroughtEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\environment\engine.py", line 7, in <module>
+    from atiaf_core.raster.safe_io import atomic_raster
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_geological_composites (unittest.loader._FailedTest.test_geological_composites)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_geological_composites
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_geological_composites.py", line 12, in <module>
+    from atiaf_core.composites.engine import validate_request, scientific_id
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\composites\engine.py", line 25, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_generation_mixture_not_silently_mosaicked (test_legacy_profiles_and_audit.HistoricalProducts.test_generation_mixture_not_silently_mosaicked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_legacy_profiles_and_audit.py", line 165, in test_generation_mixture_not_silently_mosaicked
+    run_tool('geological_composites',self.root,['DIRECT_RGB'],mosaic=True,options={'allow_toa':True})
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 212, in run_tool
+    from atiaf_core.composites.engine import run
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\composites\engine.py", line 25, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_legacy_ndvi_is_opt_in_and_named_toa (test_legacy_profiles_and_audit.HistoricalProducts.test_legacy_ndvi_is_opt_in_and_named_toa)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_legacy_profiles_and_audit.py", line 59, in test_legacy_ndvi_is_opt_in_and_named_toa
+    result=run_tool('spectral_indices',folder,['NDVI'],options={'allow_toa':True})
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_missing_rgb_band_fails_before_writes (test_legacy_profiles_and_audit.HistoricalProducts.test_missing_rgb_band_fails_before_writes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_legacy_profiles_and_audit.py", line 150, in test_missing_rgb_band_fails_before_writes
+    run_tool('geological_composites',folder,['RATIO_RGB'],options={'allow_toa':True})
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 212, in run_tool
+    from atiaf_core.composites.engine import run
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\composites\engine.py", line 25, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_mosaic_temporal (unittest.loader._FailedTest.test_mosaic_temporal)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mosaic_temporal
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_mosaic_temporal.py", line 21, in <module>
+    from atiaf_core.mosaic import MosaicStrategy, QualityMosaicEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\mosaic\__init__.py", line 3, in <module>
+    from atiaf_core.mosaic.engine import QualityMosaicEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\mosaic\engine.py", line 9, in <module>
+    from atiaf_core.raster.safe_io import atomic_raster
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_raster_core (unittest.loader._FailedTest.test_raster_core)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_raster_core
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_raster_core.py", line 15, in <module>
+    from atiaf_core.raster import (
+    ...<6 lines>...
+    )
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_reports_html (unittest.loader._FailedTest.test_reports_html)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_reports_html
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_reports_html.py", line 10, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_spectral_indices (unittest.loader._FailedTest.test_spectral_indices)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spectral_indices
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_spectral_indices.py", line 13, in <module>
+    from atiaf_core.indices import INDEX_CATALOG, SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_temperature_geology (unittest.loader._FailedTest.test_temperature_geology)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_temperature_geology
+Traceback (most recent call last):
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 433, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "{LOCAL_USER}\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\loader.py", line 374, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_temperature_geology.py", line 14, in <module>
+    from atiaf_core.geology import GEOLOGICAL_CATALOG, GeologicalAnalysisEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\geology\__init__.py", line 3, in <module>
+    from atiaf_core.geology.engine import GeologicalAnalysisEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\geology\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+
+======================================================================
+ERROR: test_actual_crs_reprojection (test_workflow_repair.TestWorkflowRepair.test_actual_crs_reprojection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 71, in test_actual_crs_reprojection
+    with rasterio.open(self.run_spectral(output_crs='EPSG:32635')['OUTPUT_RASTERS'][0]) as ds:
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_auto_profile_rejects_potential_double_scaling (test_workflow_repair.TestWorkflowRepair.test_auto_profile_rejects_potential_double_scaling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 68, in test_auto_profile_rejects_potential_double_scaling
+    self.run_spectral()
+    ~~~~~~~~~~~~~~~~~^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_cancellation_preserves_sources_and_leaves_no_partial_raster (test_workflow_repair.TestWorkflowRepair.test_cancellation_preserves_sources_and_leaves_no_partial_raster)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 203, in test_cancellation_preserves_sources_and_leaves_no_partial_raster
+    self.run_spectral(canceled=canceled)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_cross_date_mosaic_rejected (test_workflow_repair.TestWorkflowRepair.test_cross_date_mosaic_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 144, in test_cross_date_mosaic_rejected
+    run_tool('spectral_indices', self.root, ['NDVI'], mosaic=True)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_default_destination_and_immutable_reruns (test_workflow_repair.TestWorkflowRepair.test_default_destination_and_immutable_reruns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 33, in test_default_destination_and_immutable_reruns
+    first = Path(self.run_spectral(output_folder=self.scene)['OUTPUT_RASTERS'][0])
+                 ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_degrees_and_feet_rejected (test_workflow_repair.TestWorkflowRepair.test_degrees_and_feet_rejected) (crs='EPSG:4326')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 95, in test_degrees_and_feet_rejected
+    self.run_spectral(output_crs=crs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_degrees_and_feet_rejected (test_workflow_repair.TestWorkflowRepair.test_degrees_and_feet_rejected) (crs='EPSG:2227')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 95, in test_degrees_and_feet_rejected
+    self.run_spectral(output_crs=crs)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_empty_selection_fails_without_outputs (test_workflow_repair.TestWorkflowRepair.test_empty_selection_fails_without_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 84, in test_empty_selection_fails_without_outputs
+    run_tool('spectral_indices', self.scene, [])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_environment_and_geology (test_workflow_repair.TestWorkflowRepair.test_environment_and_geology)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 129, in test_environment_and_geology
+    self.assertTrue(run_tool('environmental_drought', l7, ['ALBEDO'])['OUTPUT_RASTERS'])
+                    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_expert_invalid_wavelength_and_traversal_are_rejected (test_workflow_repair.TestWorkflowRepair.test_expert_invalid_wavelength_and_traversal_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 190, in test_expert_invalid_wavelength_and_traversal_are_rejected
+    self.run_spectral(sensor='EXPERT', expert_mapping=path, apply_qa=False)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_expert_mapping_is_executed_and_recorded (test_workflow_repair.TestWorkflowRepair.test_expert_mapping_is_executed_and_recorded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 178, in test_expert_mapping_is_executed_and_recorded
+    result = self.run_spectral(sensor='EXPERT', expert_mapping=path, apply_qa=False)
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_invalid_aoi_does_not_silently_process_full_extent (test_workflow_repair.TestWorkflowRepair.test_invalid_aoi_does_not_silently_process_full_extent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 99, in test_invalid_aoi_does_not_silently_process_full_extent
+    self.run_spectral(aoi_geometry=Polygon())
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_manifest_includes_exact_sources_and_options (test_workflow_repair.TestWorkflowRepair.test_manifest_includes_exact_sources_and_options)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 156, in test_manifest_includes_exact_sources_and_options
+    result = self.run_spectral(output_crs='EPSG:32636')
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_missing_qa_explicit_optout (test_workflow_repair.TestWorkflowRepair.test_missing_qa_explicit_optout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 105, in test_missing_qa_explicit_optout
+    self.run_spectral()
+    ~~~~~~~~~~~~~~~~~^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='TVDI')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 115, in test_physics_gates_show_reasons
+    run_tool(tool, self.scene, [calc])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='SUHI')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 115, in test_physics_gates_show_reasons
+    run_tool(tool, self.scene, [calc])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='TCB')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 115, in test_physics_gates_show_reasons
+    run_tool(tool, self.scene, [calc])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_physics_gates_show_reasons (test_workflow_repair.TestWorkflowRepair.test_physics_gates_show_reasons) (calc='ALBEDO')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 115, in test_physics_gates_show_reasons
+    run_tool(tool, self.scene, [calc])
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_polygon_clip_independent_of_mosaic (test_workflow_repair.TestWorkflowRepair.test_polygon_clip_independent_of_mosaic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 77, in test_polygon_clip_independent_of_mosaic
+    with rasterio.open(self.run_spectral(aoi_geometry=polygon, aoi_crs='EPSG:32636')['OUTPUT_RASTERS'][0]) as ds:
+                       ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_quality_nodata_and_saturation (test_workflow_repair.TestWorkflowRepair.test_quality_nodata_and_saturation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 43, in test_quality_nodata_and_saturation
+    with rasterio.open(self.run_spectral()['OUTPUT_RASTERS'][0]) as ds:
+                       ~~~~~~~~~~~~~~~~~^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_raw_dn_valid_range_is_applied (test_workflow_repair.TestWorkflowRepair.test_raw_dn_valid_range_is_applied)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 56, in test_raw_dn_valid_range_is_applied
+    with rasterio.open(self.run_spectral()['OUTPUT_RASTERS'][0]) as ds:
+                       ~~~~~~~~~~~~~~~~~^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_same_date_mosaic_and_prior_outputs_preserved (test_workflow_repair.TestWorkflowRepair.test_same_date_mosaic_and_prior_outputs_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 148, in test_same_date_mosaic_and_prior_outputs_preserved
+    first = run_tool('spectral_indices', self.root, ['NDVI'], mosaic=True)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_sensor_mismatch_fails_without_outputs (test_workflow_repair.TestWorkflowRepair.test_sensor_mismatch_fails_without_outputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 89, in test_sensor_mismatch_fails_without_outputs
+    self.run_spectral(sensor='SENTINEL_2_L2A')
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_temperature_unit_and_urban_selection (test_workflow_repair.TestWorkflowRepair.test_temperature_unit_and_urban_selection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 118, in test_temperature_unit_and_urban_selection
+    result = run_tool('surface_temperature', self.scene, ['LST_CELSIUS'])
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_temporal_computes_selected_metric (test_workflow_repair.TestWorkflowRepair.test_temporal_computes_selected_metric)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 136, in test_temporal_computes_selected_metric
+    result = run_tool('temporal_change', self.scene, ['NDVI'], second_folder=second)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+ERROR: test_unsafe_metadata_scene_id_is_rejected (test_workflow_repair.TestWorkflowRepair.test_unsafe_metadata_scene_id_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 214, in test_unsafe_metadata_scene_id_is_rejected
+    self.run_spectral()
+    ~~~~~~~~~~~~~~~~~^^
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 30, in run_spectral
+    return run_tool('spectral_indices', self.scene, ['NDVI'], **kwargs)
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\workflow.py", line 217, in run_tool
+    from atiaf_core.indices import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\__init__.py", line 3, in <module>
+    from atiaf_core.indices.engine import SpectralIndicesEngine
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\indices\engine.py", line 12, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\__init__.py", line 7, in <module>
+    from atiaf_core.raster.workspace import WorkspaceManager
+  File "{LOCAL_WORKSPACE}\ATIAF\atiaf_core\raster\workspace.py", line 132
+    m_julian = re.fullmatch(r'L[CTEOM]\d\d{6}(\d{4})(\d{3})[A-Z0-9]{3}\d{2}', scene_id)
+    ^^^^^^^^
+IndentationError: expected an indented block after 'else' statement on line 131
+
+======================================================================
+FAIL: test_no_broken_local_markdown_links (test_package_and_registries.TestRepositoryStructure.test_no_broken_local_markdown_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_package_and_registries.py", line 53, in test_no_broken_local_markdown_links
+    self.assertEqual(broken_links(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['Reports\\0029_legacy_imagery_audit_fixes[437 chars].md'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'Reports\\0029_legacy_imagery_audit_fixes_and_validation.md -> ../Development_Plans/Completed/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md'
+
++ []
+- ['Reports\\0029_legacy_imagery_audit_fixes_and_validation.md -> '
+-  '../Development_Plans/Completed/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md',
+-  'Reports\\0030_user_trial_feedback_and_proposed_usability_revision.md -> '
+-  '../Development_Plans/Completed/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md',
+-  'Development_Plans\\Completed\\PLAN-0020_Advanced_ENVI_and_Geoscience_Indices_Integration.md '
+-  '-> ../Completed/PLAN-0019_Legacy_Imagery_and_Geological_Outputs_Audit.md']
+
+======================================================================
+FAIL: test_run_diagnostics_cli (test_packaging.TestPackagingAndReleaseReadiness.test_run_diagnostics_cli)
+Verifies that the CLI diagnostics utility runs and returns 0 errors.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_packaging.py", line 53, in test_run_diagnostics_cli
+    self.assertEqual(res, 0, "run_diagnostics returned non-zero error count")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : run_diagnostics returned non-zero error count
+
+======================================================================
+FAIL: test_six_tools_order_empty_defaults_and_language (test_workflow_repair.TestNativeDialogContractWithDouble.test_six_tools_order_empty_defaults_and_language)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 276, in test_six_tools_order_empty_defaults_and_language
+    self.assertTrue(checks)
+    ~~~~~~~~~~~~~~~^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_missing_dependencies_do_not_erase_arcgis_calculations (test_workflow_repair.TestWorkflowRepair.test_missing_dependencies_do_not_erase_arcgis_calculations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "{LOCAL_WORKSPACE}\ATIAF\tests\test_workflow_repair.py", line 241, in test_missing_dependencies_do_not_erase_arcgis_calculations
+    self.assertEqual(result.returncode, 0, result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 20, in <module>
+    assert any(p.name.startswith('calc_') for p in params),key
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: geological_composites
+
+
+----------------------------------------------------------------------
+Ran 80 tests in 4.432s
+
+FAILED (failures=4, errors=38)

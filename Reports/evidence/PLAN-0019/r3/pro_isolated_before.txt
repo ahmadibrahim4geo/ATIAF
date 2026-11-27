@@ -1,0 +1,6 @@
+ATIAF environment check (read-only): C:\Program Files\ArcGIS\Pro\bin\Python\envs\arcgispro-py3\python.exe
+numpy 2.2.0
+UNAVAILABLE: rasterio ModuleNotFoundError
+UNAVAILABLE: shapely ModuleNotFoundError
+UNAVAILABLE: pyproj ModuleNotFoundError
+No packages installed. See documentation/en/INSTALLATION.md or documentation/ar/INSTALLATION.md.

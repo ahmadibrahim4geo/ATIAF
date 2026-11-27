@@ -10,6 +10,11 @@ from atiaf_core.raster.clip import PolygonClipEngine
 from atiaf_core.raster.masks import QualityMaskEngine
 from atiaf_core.raster.windowed import WindowedRasterEngine
 from atiaf_core.raster.workspace import WorkspaceManager
+from atiaf_core.execution_context import RUN_OPTIONS
+from atiaf_core import __version__
+
+
+INDEX_ENGINE_METHOD_REVISION = 'qa-policy-2026-11-27'
 
 
 class SpectralIndicesEngine:
@@ -96,14 +101,23 @@ class SpectralIndicesEngine:
             )
 
             # Check cache fingerprint
+            # WindowedRasterEngine also applies every available workflow hard QA
+            # layer; all such sources must participate in this product identity.
             band_paths_for_hash = [scene.bands[r].file_path for r in index_def.required_roles]
-            if qa_mask_asset:
-                band_paths_for_hash.append(qa_mask_asset.file_path)
+            band_paths_for_hash.extend(asset.file_path for asset in scene.quality_masks.values())
+            if scene.metadata.metadata_file:
+                band_paths_for_hash.append(scene.metadata.metadata_file)
+            active_mode = (QualityMaskEngine.resolve_mode() or 'Full_Strict') if apply_qa_mask else 'None'
 
             fingerprint = WorkspaceManager.compute_cache_fingerprint(
                 source_paths=band_paths_for_hash,
                 method_name=idx_id,
-                parameters={"apply_qa_mask": apply_qa_mask, "constants": custom_constants},
+                parameters={"apply_qa_mask": apply_qa_mask, "qa_mask_mode": active_mode,
+                            "qa_schemas": sorted(scene.quality_masks), "constants": custom_constants,
+                            "product_level": scene.metadata.product_level.value,
+                            "radiometric_unit": scene.metadata.radiometric_unit,
+                            "engine_version": __version__, "method_revision": INDEX_ENGINE_METHOD_REVISION},
+                target_crs_str=RUN_OPTIONS.get().get('output_crs'),
             )
 
             # Map inputs for windowed processor
@@ -128,10 +142,6 @@ class SpectralIndicesEngine:
                         scaled[raw < asset.valid_min] = np.nan
                     if asset.valid_max is not None:
                         scaled[raw > asset.valid_max] = np.nan
-                    # Negative reflectance clamping for optical reflective bands
-                    if r != BandRole.THERMAL_1 and r != BandRole.THERMAL_2:
-                        valid_px = np.isfinite(scaled)
-                        scaled[valid_px & (scaled < 0.0001)] = 0.0001
                     scaled_bands[r] = scaled
 
                 # 2. Compute clear mask if QA is enabled
@@ -214,6 +224,9 @@ class SpectralIndicesEngine:
             parameters={
                 "selected_indices": selected_index_ids,
                 "apply_qa_mask": apply_qa_mask,
+                "qa_mask_mode": (QualityMaskEngine.resolve_mode() or 'Full_Strict') if apply_qa_mask else 'None',
+                "qa_schemas": sorted(scene.quality_masks),
+                "method_revision": INDEX_ENGINE_METHOD_REVISION,
                 "has_aoi": aoi_geometry is not None,
                 "custom_constants": custom_constants,
             },

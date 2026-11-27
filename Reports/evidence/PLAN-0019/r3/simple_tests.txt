@@ -1,0 +1,13 @@
+test_advanced_controls_follow_both_toggles (test_simple_user_workflow.SimpleUserWorkflow.test_advanced_controls_follow_both_toggles) ... ok
+test_atomic_commit_never_overwrites_a_competing_writer (test_simple_user_workflow.SimpleUserWorkflow.test_atomic_commit_never_overwrites_a_competing_writer) ... ok
+test_auto_ndvi_saved_and_actually_used_in_temperature (test_simple_user_workflow.SimpleUserWorkflow.test_auto_ndvi_saved_and_actually_used_in_temperature) ... ok
+test_basic_core_default_and_preserve_calibrated_negative_values (test_simple_user_workflow.SimpleUserWorkflow.test_basic_core_default_and_preserve_calibrated_negative_values) ... ok
+test_basic_output_never_samples_or_generates_enhancement (test_simple_user_workflow.SimpleUserWorkflow.test_basic_output_never_samples_or_generates_enhancement) ... ok
+test_no_fabricated_atmosphere_or_platform_planck_constants (test_simple_user_workflow.SimpleUserWorkflow.test_no_fabricated_atmosphere_or_platform_planck_constants) ... ok
+test_only_ready_recipe_no_enhancement_fields (test_simple_user_workflow.SimpleUserWorkflow.test_only_ready_recipe_no_enhancement_fields) ... ok
+test_unchanged_sidecars_and_short_versions (test_simple_user_workflow.SimpleUserWorkflow.test_unchanged_sidecars_and_short_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.899s
+
+OK

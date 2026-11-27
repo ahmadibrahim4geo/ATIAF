@@ -1,0 +1,17 @@
+{
+  "legacy_arid_literal_fixture_pass": true,
+  "legacy_full_qa_oracle": {
+    "pixels": 60616171,
+    "arid_clear": 40394368,
+    "strict_clear": 40394219,
+    "arid_oracle_mismatch": 0,
+    "strict_oracle_mismatch": 0,
+    "flagged_cloud_retained": 0
+  },
+  "orphan_metadata_test": {
+    "orphaned_metadata_preserved": true,
+    "result_basename": "Orphan_753_20230520_v02.tif",
+    "before_sha256": "539119754b070b4bda3893875998e185dd8d1580ad842c3fbadd6058f5c26583",
+    "after_sha256": "539119754b070b4bda3893875998e185dd8d1580ad842c3fbadd6058f5c26583"
+  }
+}

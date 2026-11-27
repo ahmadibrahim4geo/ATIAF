@@ -1,5 +1,33 @@
 # Change log
 
+## Unreleased — 2026-11-27 documentation and direct-main publication authorization
+
+- Updated English and Arabic README and both generated documentation indexes to describe the bounded QA/formula fixes, latest 212 headless and 12 native QGIS checks, earlier Pro evidence, and remaining scientific/native limits. The owner explicitly authorized direct publication to `main`; this does not declare stable release or complete PLAN-0021 acceptance.
+- حُدثت ملفات القراءة والفهرسان بالعربية والإنجليزية بنتائج الإصلاحات المثبتة وحدود التحقق، مع تفويض صريح بالنشر على `main` دون إعلان إصدار مستقر أو إغلاق خطة التدقيق.
+
+## Unreleased — 2026-11-27 PLAN-0021 QA audit correction
+
+- New runs default to conservative `Full_Strict` QA across shared workflow and both GIS adapters. The arid mode remains explicit and exploratory. Water protection now relaxes only shadow/dilation over water; Fill/Snow/Cloud remain excluded. `None` and disabled optional QA still preserve available hard Fill/saturation/SCL NoData exclusions. Synthetic QA truth-table tests reproduced and then verified the fixes; real-scene accuracy and full method audit remain open. No version change or publication.
+- Spectral-index provenance fingerprints now distinguish QA mode and include available QA/metadata sources, product semantics, engine and method revision, and output CRS; no cache reuse is claimed.
+- New `NDSI_SALINITY` runs are gated because the legacy SWIR1/NIR calculation conflicts with historical documentation and published definitions. Its existing outputs and exact legacy compute function are preserved; the dialog and bilingual help mark the formula unverified. No replacement formula or salinity accuracy is asserted.
+- The thermal helper's base NDVI now calls Tool 01's shared formula after the same calibrated Red/NIR input checks. Thermal-specific negative-NDVI exclusion remains a separate emissivity-model step.
+- Added the explicitly versioned FAO Red/NIR salinity proxy `NDSI_SALINITY_FAO_V1`, limited to Landsat 8/9 C2 L2 SR. It equals negative NDVI on matching valid pixels and is not field-calibrated salinity or EC. A full Landsat 9 raster passed an independent DN/QA numeric oracle; older ambiguous `NDSI_SALINITY` remains gated and prior outputs are untouched.
+- صار قناع الجودة المحافظ افتراضيًا للتشغيل الجديد. يقتصر تخفيف حماية الماء على الظل وتوسع السحب، مع استمرار استبعاد الملء والثلج والسحب والإشباع المتاح حتى عند تعطيل الحجب الاختياري. ثبت الإصلاح باختبارات صناعية؛ ولا يُدعى تحقق ميداني أو نشر.
+
+## Unreleased — 2026-11-22 scientific documentation portal
+
+- Redesigned bilingual index with a scientific editorial layout, seven tool cards, searchable/filterable method reference, native disclosure details and a separate evidence section. Responsive EN/AR, keyboard/reduced-motion and root/documentation paths checked; report0037 records scope. Processing engine and existing packages unchanged; publication awaits user approval and explicit instruction.
+- إعادة تصميم واجهة التوثيق العلمية بالعربية والإنجليزية مع تنظيم الأدوات والمعادلات والأدلة واختبارات الموبايل ولوحة المفاتيح. التعديل محلي ولا يعني اعتماد الأدوات أو الإذن بالنشر.
+
+## 1.0.6.dev0 — 2026-11-22 PLAN-0019 r3 local usability/science corrections
+
+- Simplified native geological recipe selection; analytical RGB only, no enhanced display or temporary-preview controls. Pro restores its compatible existing user-site path on validation/execution after host path resets; no package installation.
+- Short acquisition-date/study-area filenames across all seven tools; versioned RGB metadata and atomic raster commit preserve existing/orphan/concurrent results.
+- NDVI is computed, saved and read back for the explicit thermal model. Metadata Planck constants replace fabricated defaults; real atmospheric/emissivity requirements remain gated. Official ST is never corrected twice.
+- Removed the silent optical floor0.0001; preserve signed calibrated reflectance. Legacy arid QA retains medium/high cloud/snow exclusions, and shared decoding respects explicit mask modes.
+- Supersedes the earlier 1.0.5.dev0 statements below about eliminating all holes, recovered rocks, zero NaN, and default atmospheric constants. Those statements are historical, not current scientific guarantees. NoData/NaN is correct for invalid pixels, and no field rock or temperature accuracy is established.
+- تبسيط التراكيب والأسماء وحساب NDVI الفعلي، وإصلاح اعتماديات تشغيل الأداة وأقنعة السحب دون افتراض مدخلات جوية أو تغيير الانعكاس السالب. النتائج العددية لا تثبت صحة صخرية أو حرارية ميدانية.
+
 ## 1.0.5.dev0 — 2026-11-17 Intelligent QA Mask Engine & Advanced ENVI Indices Integration
 
 - Intelligent Quality Mask Engine: 4 granular operational modes (`Cloud_Only_Arid` default, `Full_Strict`, `Water_Protected`, `None`). Completely eliminates "missing cells / white holes" over desert mountains (23,676 rock pixels recovered) and deep river channels.

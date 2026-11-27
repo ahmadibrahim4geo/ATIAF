@@ -1,0 +1,38 @@
+[
+  {
+    "total": 60616171,
+    "fill": 20055332,
+    "dilated": 0,
+    "cirrus": 0,
+    "cloud": 0,
+    "shadow": 0,
+    "snow": 0,
+    "water": 0,
+    "saturated": 0,
+    "strict_valid": 40394219,
+    "arid_valid": 40394368,
+    "arid_only": 149,
+    "oracle_disagreements": 0,
+    "schema": "BQA_PRECOLLECTION",
+    "scene_id": "LC81760392014234LGN00",
+    "overlapping_flag_counts_warning": "Individual flag counts overlap and must not be added."
+  },
+  {
+    "total": 58992861,
+    "fill": 18347586,
+    "dilated": 2152,
+    "cirrus": 23689,
+    "cloud": 1174,
+    "shadow": 2466,
+    "snow": 0,
+    "water": 334635,
+    "saturated": 23,
+    "strict_valid": 40616290,
+    "arid_valid": 40644078,
+    "arid_only": 27788,
+    "oracle_disagreements": 0,
+    "schema": "QA_PIXEL",
+    "scene_id": "LC09_L2SP_174043_20261105_20261110_02_T1",
+    "overlapping_flag_counts_warning": "Individual flag counts overlap and must not be added."
+  }
+]

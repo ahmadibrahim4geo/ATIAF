@@ -320,12 +320,21 @@
 <p><strong>التصنيف:</strong> لم يثبت معيار تصنيف عالمي منطبق؛ أي فئات محلية اختيارية تحتاج مبررًا وتسجيلًا.</p>
 <p><a href="https://science.nasa.gov/earth/earth-observatory/measuring-vegetation-ndvi-evi/">المصدر</a></p>
 <p><a href="https://www.usgs.gov/landsat-missions/landsat-surface-reflectance-derived-spectral-indices">المصدر</a></p>
-<h3 id="NDSI_SALINITY">NDSI_SALINITY — مؤشر ملوحة التربة الفارق المعياري</h3>
+<h3 id="NDSI_SALINITY">NDSI_SALINITY — صيغة قديمة لمؤشر الملوحة (غير موثقة؛ غير متاحة)</h3>
 <p><code>(SWIR1 - NIR) / (SWIR1 + NIR)</code></p>
 <p>أدوار الباندات: swir_1, nir</p>
-<p>المرجع: Major et al. (1990) / Tripathy et al. (2012), Remote sensing of soil salinity in agricultural lands</p>
-<p><a href="https://doi.org/10.1016/j.rse.2012.03.018">مصدر الطريقة</a></p>
-<p><strong>المعنى:</strong> مؤشر الفرق المعياري للملوحة من القصير الأول والقريب؛ يبرز الترب المتملحة والقشور الملحية المكشوفة.</p>
+<p>المرجع: ATIAF legacy formula retained for old-output interpretation; primary scientific method attribution unresolved (PLAN-0021 ATF-05)</p>
+<p><strong>المعنى:</strong> تباين قديم بين القصير الأول والقريب؛ لم توثق دلالته على الملوحة أو نسبته العلمية. توقف التشغيل الجديد حتى مراجعة الطريقة، والقيم القديمة ليست توصيلًا كهربائيًا.</p>
+<p><strong>الوحدات:</strong> بلا وحدة</p>
+<p><strong>المدى:</strong> من −1 إلى 1 للمدخلات المعايرة غير السالبة والمقام غير الصفري؛ تُراجع الاستثناءات بالجودة</p>
+<p><strong>حدود التفسير:</strong> يُفسر الناتج حسب المستشعر ومستوى المنتج والموسم والغطاء والتربة والغلاف الجوي والرطوبة والدقة. النطاقات الاسترشادية ليست معيار فئات عالميًا. يلزم تحقق محلي مستقل، وغياب البيانات وأقنعة الجودة ليست فئة غطاء أرضي.</p>
+<p><strong>التصنيف:</strong> لم يثبت معيار تصنيف عالمي منطبق؛ أي فئات محلية اختيارية تحتاج مبررًا وتسجيلًا.</p>
+<h3 id="NDSI_SALINITY_FAO_V1">NDSI_SALINITY_FAO_V1 — مؤشر ملوحة استرشادي حسب الفاو 1 (يساوي سالب NDVI)</h3>
+<p><code>(Red - NIR) / (Red + NIR)</code></p>
+<p>أدوار الباندات: red, nir</p>
+<p>المرجع: FAO Global Soil Partnership, GSSmap Technical Manual, Table 3.2 (Red/NIR example); no universal electrical-conductivity calibration</p>
+<p><a href="https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf">مصدر الطريقة</a></p>
+<p><strong>المعنى:</strong> صيغة الفاو للأحمر والقريب تساوي سالب NDVI على الخلايا المعايرة نفسها. هي متغير استرشادي محتمل للملوحة وليست تركيز ملح أو توصيلًا كهربائيًا مقاسًا؛ يلزم ربط محلي بقياسات حقلية.</p>
 <p><strong>الوحدات:</strong> بلا وحدة</p>
 <p><strong>المدى:</strong> من −1 إلى 1 للمدخلات المعايرة غير السالبة والمقام غير الصفري؛ تُراجع الاستثناءات بالجودة</p>
 <p><strong>حدود التفسير:</strong> يُفسر الناتج حسب المستشعر ومستوى المنتج والموسم والغطاء والتربة والغلاف الجوي والرطوبة والدقة. النطاقات الاسترشادية ليست معيار فئات عالميًا. يلزم تحقق محلي مستقل، وغياب البيانات وأقنعة الجودة ليست فئة غطاء أرضي.</p>

@@ -1,0 +1,16 @@
+{
+  "request_id": "PLAN-0019-PORTAL-REDESIGN-20261122",
+  "revision": "r3-visual",
+  "tasks": [
+    {
+      "id": "PLAN-0019-PORTAL",
+      "acceptance_criteria": [
+        "Coherent scientific layout and original owner imagery, with honest evidence limits",
+        "EN/AR, seven tools,65 methods, search/filter/reset/card navigation and native Enter details work",
+        "No horizontal overflow on1400/390/375/844 viewports; visible focus, labels, reduced motion and selected text contrast checks pass",
+        "Root and documentation index have correct dynamic guide paths and inline offline CSS/JS without CDN/fonts",
+        "Runtime, packages, source scenes and publication boundary remain untouched by the design phase"
+      ]
+    }
+  ]
+}
